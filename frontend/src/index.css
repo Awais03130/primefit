@@ -1,0 +1,264 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/dm-sans';
+
+/* PrimeFit tokens. Electric blue carries the brand, a lavender tint holds the
+   guide's speech bubbles, and fields are soft grey fills without borders. */
+@theme {
+  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'DM Sans Variable', ui-sans-serif, sans-serif;
+
+  --color-ink: #14161f;
+  --color-ink-2: #1f2230;
+  --color-ink-3: #3a3d4a;
+  --color-steel: #5e616c;
+  --color-steel-2: #9a9da6;
+  --color-chalk: #f5f6f2;
+  --color-chalk-2: #eeefea;
+  --color-paper: #ffffff;
+  --color-rule: #e4e5e0;
+
+  --color-brand: #2238ff;
+  --color-brand-2: #1a2bd6;
+  --color-brand-3: #121c8f;
+  --color-brand-bright: #4b5dff;
+  --color-brand-light: #b9c3ff;
+  --color-brand-soft: #eaeeff;
+  --color-brand-soft-2: #dce2ff;
+  --color-pop: #ffd84d;
+  --color-coral: #f0445a;
+
+  /* Status colours (names kept so older screens keep working). */
+  --color-plate-yellow: #f5a524;
+  --color-plate-yellow-dark: #7a5000;
+  --color-plate-blue: #2238ff;
+  --color-plate-green: #16794b;
+  --color-plate-red: #c4283f;
+
+  --radius-panel: 22px;
+  --radius-field: 14px;
+
+  --shadow-card: 0 1px 2px rgb(20 22 31 / 0.04);
+  --shadow-lift: 0 2px 4px rgb(20 22 31 / 0.06), 0 22px 44px -22px rgb(34 56 255 / 0.45);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-chalk text-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  ::selection {
+    background: var(--color-brand-soft-2);
+    color: var(--color-ink);
+  }
+}
+
+@utility num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+@utility panel {
+  @apply rounded-[var(--radius-panel)] border border-rule bg-paper;
+  box-shadow: var(--shadow-card);
+}
+@utility field {
+  @apply w-full rounded-[var(--radius-field)] border-2 border-transparent bg-chalk-2 px-4 py-3 text-[16px] text-ink transition-colors placeholder:text-steel-2 disabled:text-steel;
+  &:focus {
+    @apply border-brand bg-paper outline-none;
+  }
+  &[aria-invalid='true'] {
+    @apply border-plate-red bg-paper;
+  }
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-bold transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-2;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:bg-ink-2;
+}
+@utility btn-ghost {
+  @apply btn bg-chalk-2 text-ink hover:bg-brand-soft;
+}
+@utility btn-danger {
+  @apply btn bg-[#FDECEE] text-[#B01E37] hover:bg-[#F9E0E3];
+}
+@utility btn-sm {
+  @apply px-3.5 py-2 text-sm;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-steel;
+}
+@utility hint {
+  @apply mt-1.5 text-[13px] text-steel;
+}
+@utility table-base {
+  @apply w-full text-left text-[15px];
+  & th {
+    @apply border-b border-rule px-3 py-2.5 text-[13px] font-semibold text-steel;
+  }
+  & td {
+    @apply border-b border-chalk-2 px-3 py-3 align-middle;
+  }
+  & tbody tr:hover td {
+    @apply bg-brand-soft/40;
+  }
+}
+@utility surface-brand {
+  @apply bg-brand text-white;
+}
+
+/* Landing meal demo. */
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.demo-caret {
+  animation: caret 1s steps(1) infinite;
+}
+.demo-item {
+  animation: item-in 380ms ease-out both;
+}
+
+/* Rings fill once; the guide's bubble pops in once. */
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: var(--ring-c);
+  }
+}
+.ring-anim {
+  animation: ring-fill 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes float-y {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.float-slow {
+  animation: float-y 6s ease-in-out infinite;
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.06);
+  }
+}
+.pop-in {
+  animation: pop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+.bubble-in {
+  animation: bubble-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+.typing-dot {
+  animation: typing 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-caret,
+  .demo-item,
+  .ring-anim,
+  .float-slow,
+  .pop-in,
+  .bubble-in,
+  .typing-dot {
+    animation: none;
+  }
+}
+
+/* Tables become labelled cards on phones (labels set by StackTable). */
+@media (max-width: 639.98px) {
+  .table-base.stack {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+  }
+  .table-base.stack thead {
+    display: none;
+  }
+  .table-base.stack tbody,
+  .table-base.stack tr {
+    display: block;
+  }
+  .table-base.stack tr {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-chalk-2);
+  }
+  .table-base.stack td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 2px 12px;
+    border: 0;
+    padding: 3px 0;
+    text-align: left;
+    white-space: normal;
+    min-width: 0;
+  }
+  .table-base.stack td::before {
+    content: attr(data-label);
+    flex: 0 0 96px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-steel);
+  }
+  .table-base.stack td:first-child {
+    display: block;
+    padding-bottom: 6px;
+  }
+  .table-base.stack td:first-child::before,
+  .table-base.stack td:not([data-label])::before {
+    content: none;
+  }
+  .table-base.stack td:not([data-label]):not(:first-child) {
+    gap: 6px;
+    padding-top: 8px;
+  }
+  .table-base.stack tbody tr:hover td {
+    background: transparent;
+  }
+}
