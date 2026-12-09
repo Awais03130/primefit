@@ -23,7 +23,7 @@ export function BrandMark({ className = 'h-9 w-9', inverse = false }) {
 }
 
 export function Wordmark({ className = 'text-[24px]', tone = 'text-ink' }) {
-  return <span className={`font-display font-extrabold tracking-[-0.04em] ${tone} ${className}`}>PrimeFit</span>;
+  return <span className={`font-display font-extrabold tracking-[-0.04em] ${tone} ${className}`}>MyPrimeFit</span>;
 }
 
 const NAV = {
