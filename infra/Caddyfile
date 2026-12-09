@@ -1,0 +1,11 @@
+# Caddy gets and renews HTTPS certificates automatically.
+# With Cloudflare SSL mode "Full (strict)" the Caddy certificate is what Cloudflare connects to.
+n8n.{$DOMAIN} {
+	encode gzip
+	reverse_proxy n8n:5678
+}
+
+chat.{$DOMAIN} {
+	encode gzip
+	reverse_proxy chatwoot-rails:3000
+}
