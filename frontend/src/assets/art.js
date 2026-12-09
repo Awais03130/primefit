@@ -1,4 +1,4 @@
-// Illustrations of Gymly, the guide, made with ChatGPT image generation for PrimeFit
+// Illustrations of Gymly, the guide, made with ChatGPT image generation for MyPrimeFit
 // and saved as transparent WebP.
 import welcome from './host-welcome.webp';
 import avatar from './host-avatar.webp';
