@@ -1,4 +1,4 @@
-# PrimeFit
+# MyPrimeFit
 
 AI-assisted gym and nutrition management for gyms in Pakistan. Members check in with a QR code, log meals in plain words, follow diet and workout plans that a coach approves, and ask a food assistant that only answers from their own data. Coaches see who is slipping and approve every plan and message. Owners see memberships, attendance, retention and progress.
 
