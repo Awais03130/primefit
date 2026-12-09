@@ -91,8 +91,21 @@ export const RISK = {
 
 export const RATE_LIMITS = {
   authPer15Min: 10,
+  codeChecksPer15Min: 20,
   parsesPerHour: 30,
   chatPerHour: 40,
+};
+
+// Email codes for sign-up, sign-in on a new browser and password reset.
+export const AUTH_CODES = {
+  length: 6,
+  validMinutes: 10,
+  maxWrongTries: 5,
+  resendAfterSeconds: 60,
+  maxSendsPerHour: 5,
+  // A browser stays trusted while it is used at least once in this many days.
+  trustedDeviceDays: 90,
+  maxTrustedDevices: 10,
 };
 
 export const DISCLAIMER = 'This plan is a general guide approved by your coach. It is not medical advice.';
