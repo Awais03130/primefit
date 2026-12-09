@@ -25,10 +25,11 @@ export const env = {
     apiKey: process.env.CLOUDINARY_API_KEY || '',
     apiSecret: process.env.CLOUDINARY_API_SECRET || '',
   },
-  brevo: {
-    apiKey: process.env.BREVO_API_KEY || '',
-    from: process.env.MAIL_FROM || '',
-    fromName: process.env.MAIL_FROM_NAME || 'PrimeFit',
+  mail: {
+    // Gmail address that sends every email, and its 16-letter app password (spaces are ignored).
+    user: (process.env.GMAIL_USER || '').trim(),
+    appPassword: (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, ''),
+    fromName: process.env.MAIL_FROM_NAME || 'MyPrimeFit',
   },
   n8n: {
     apiKey: process.env.N8N_API_KEY || '',
