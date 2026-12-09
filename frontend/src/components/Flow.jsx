@@ -29,22 +29,24 @@ export function FlowScreen({ say, pose = 'avatar', stagePose = 'welcome', step, 
           <Wordmark className="text-[26px]" tone="text-white" />
         </Link>
         <div className="flex flex-1 items-end justify-center px-10 pt-8">
-          <HostStage pose={stagePose} imgClass="w-[70%] max-w-[420px]">
+          <HostStage key={step ?? title ?? 'stage'} pose={stagePose} className="rise" imgClass="float-slow w-[70%] max-w-[420px]">
             {say}
           </HostStage>
         </div>
       </aside>
-      <main className="flex min-h-dvh flex-col">
+      <main className="flex min-h-dvh flex-col overflow-x-clip">
         <div className="sticky top-0 z-10 grid grid-cols-[40px_1fr_40px] items-center bg-paper/95 px-4 pb-2 pt-3 backdrop-blur sm:px-6 lg:px-12 lg:pt-8">
           {back}
           <div className="flex justify-center">{step ? <StepDashes step={step} total={total} /> : title ? <span className="font-display text-[17px] font-bold">{title}</span> : null}</div>
           <span />
         </div>
         <div className="mx-auto flex w-full max-w-[480px] flex-1 flex-col px-4 pb-4 pt-3 sm:px-6 lg:justify-center lg:pb-10">
-          <HostSays pose={pose} className="lg:hidden">
+          <HostSays key={`say-${step ?? title ?? ''}`} pose={pose} className="lg:hidden">
             {say}
           </HostSays>
-          <div className="mt-6 lg:mt-0">{children}</div>
+          <div key={`step-${step ?? title ?? ''}`} className="step-in mt-6 lg:mt-0">
+            {children}
+          </div>
           <div className="mt-auto pt-6 lg:mt-8">
             <div className="sticky bottom-0 space-y-3 bg-paper pb-[max(env(safe-area-inset-bottom),8px)] pt-2 lg:static">
               {primary}
@@ -62,11 +64,15 @@ export function SuccessScreen({ say, pose = 'cheer', card, action, link }) {
   return (
     <main className="surface-brand flex min-h-dvh flex-col items-center px-5 pb-[max(env(safe-area-inset-bottom),20px)] pt-10 sm:pt-14">
       <div className="flex w-full max-w-[440px] flex-1 flex-col">
-        <HostStage pose={pose} imgClass="w-[62%] max-w-[300px]">
+        <HostStage pose={pose} className="rise" imgClass="float-slow w-[62%] max-w-[300px]">
           {say}
         </HostStage>
-        {card && <div className="mt-5 rounded-[22px] bg-paper p-4 text-ink">{card}</div>}
-        <div className="mt-auto space-y-3 pt-8">
+        {card && (
+          <div className="rise mt-5 rounded-[22px] bg-paper p-4 text-ink" style={{ '--d': '220ms' }}>
+            {card}
+          </div>
+        )}
+        <div className="rise mt-auto space-y-3 pt-8" style={{ '--d': '360ms' }}>
           {action}
           {link && <div className="text-center text-[15px] font-semibold text-white">{link}</div>}
         </div>
@@ -90,7 +96,7 @@ export function PasswordInput({ id, value, onChange, autoComplete = 'new-passwor
 export function CheckLine({ ok, children }) {
   return (
     <li className={`flex items-center gap-2 text-[14.5px] ${ok ? 'text-ink' : 'text-steel'}`}>
-      <span className={`flex h-5 w-5 items-center justify-center rounded-full ${ok ? 'bg-plate-green text-white' : 'border-2 border-chalk-2'}`}>{ok && <Check className="h-3 w-3" strokeWidth={3.5} />}</span>
+      <span className={`flex h-5 w-5 items-center justify-center rounded-full transition-colors ${ok ? 'bg-plate-green text-white' : 'border-2 border-chalk-2'}`}>{ok && <Check className="pop-in h-3 w-3" strokeWidth={3.5} />}</span>
       {children}
     </li>
   );
@@ -103,7 +109,7 @@ export function Choice({ selected, onClick, title, sub, icon: Icon }) {
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`flex w-full items-center gap-3 rounded-[18px] border-2 px-4 py-3.5 text-left transition-colors ${selected ? 'border-brand bg-brand-soft' : 'border-transparent bg-chalk-2 hover:bg-brand-soft/60'}`}
+      className={`flex w-full items-center gap-3 rounded-[18px] border-2 px-4 py-3.5 text-left transition-all duration-200 active:scale-[0.99] ${selected ? 'border-brand bg-brand-soft' : 'border-transparent bg-chalk-2 hover:bg-brand-soft/60'}`}
     >
       {Icon && (
         <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${selected ? 'bg-brand text-white' : 'bg-paper text-brand'}`}>
@@ -114,7 +120,7 @@ export function Choice({ selected, onClick, title, sub, icon: Icon }) {
         <span className="block font-display text-[17px] font-bold">{title}</span>
         {sub && <span className="block text-[14px] text-steel">{sub}</span>}
       </span>
-      <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${selected ? 'border-brand bg-brand text-white' : 'border-steel-2'}`}>{selected && <Check className="h-3.5 w-3.5" strokeWidth={3.5} />}</span>
+      <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${selected ? 'border-brand bg-brand text-white' : 'border-steel-2'}`}>{selected && <Check className="pop-in h-3.5 w-3.5" strokeWidth={3.5} />}</span>
     </button>
   );
 }
