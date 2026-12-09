@@ -1,0 +1,73 @@
+{
+  "name": "PrimeFit hub: agent reply to WhatsApp",
+  "nodes": [
+    {
+      "id": "b8ff3362-3397-4e48-a5f9-4658e7874b7f",
+      "name": "Chatwoot event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "4b17325b-98d8-4913-89e9-df04008e52fe",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chatwoot-events",
+        "responseMode": "onReceived",
+        "options": {}
+      }
+    },
+    {
+      "id": "a7959398-0c26-4432-8618-942870482cc5",
+      "name": "Send through WAHA",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "jsCode": "\nconst env = $env;\nconst out = [];\nfor (const item of $input.all()) {\n  if ((item.json.query || {}).token !== env.HUB_WEBHOOK_TOKEN) continue;\n  const e = item.json.body || {};\n  if (e.event !== 'message_created' || e.message_type !== 'outgoing' || e.private) continue;\n  if (String(e.conversation?.inbox_id) !== String(env.CHATWOOT_WHATSAPP_INBOX_ID)) continue;\n  const phone = e.conversation?.meta?.sender?.phone_number;\n  if (!phone) continue;\n  const files = (e.attachments || []).map((a) => a.data_url).filter(Boolean);\n  const text = [e.content, ...files].filter(Boolean).join('\\n');\n  if (!text) continue;\n  await this.helpers.httpRequest({\n    method: 'POST',\n    url: 'http://waha:3000/api/sendText',\n    headers: { 'X-Api-Key': env.WAHA_API_KEY, 'Content-Type': 'application/json' },\n    json: true,\n    body: { session: 'default', chatId: `${phone.replace(/[^0-9]/g, '')}@c.us`, text },\n  });\n  out.push({ json: { phone, sent: true } });\n}\nreturn out;\n"
+      }
+    },
+    {
+      "id": "4f8a0ff4-b894-4657-af3f-0c10576a1a78",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -260
+      ],
+      "parameters": {
+        "content": "## Agent reply to WhatsApp\nChatwoot account webhook (event: message created) posts here with ?token=HUB_WEBHOOK_TOKEN. Public replies in the WhatsApp inbox are sent to the member through WAHA.",
+        "height": 200,
+        "width": 520
+      }
+    }
+  ],
+  "connections": {
+    "Chatwoot event": {
+      "main": [
+        [
+          {
+            "node": "Send through WAHA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

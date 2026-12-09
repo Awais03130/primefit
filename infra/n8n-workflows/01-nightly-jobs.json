@@ -1,0 +1,95 @@
+{
+  "name": "PrimeFit: nightly membership status and risk scores",
+  "nodes": [
+    {
+      "id": "11ac7f2f-bd73-4130-892b-726cccf6607a",
+      "name": "Every night 00:05",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "5 0 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "95e91f47-9955-439e-adfd-1462151f262c",
+      "name": "Run nightly jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/nightly",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.PRIMEFIT_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={}"
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "a10afcbf-4b08-4d0c-b882-4ceb57d29fa0",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -260
+      ],
+      "parameters": {
+        "content": "## Nightly jobs\nRuns at 00:05 Asia/Karachi. Expires memberships past their end date and recomputes every member's risk score. This replaces node-cron, which does not run while the free Render service is asleep.",
+        "height": 200,
+        "width": 520
+      }
+    }
+  ],
+  "connections": {
+    "Every night 00:05": {
+      "main": [
+        [
+          {
+            "node": "Run nightly jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

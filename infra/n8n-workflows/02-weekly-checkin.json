@@ -1,0 +1,259 @@
+{
+  "name": "PrimeFit: weekly check-in email",
+  "nodes": [
+    {
+      "id": "96c9b483-d553-43f4-93ba-bfd9cfe07fda",
+      "name": "Monday 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e0c173ad-9c40-40af-b06a-fc2f09d970d1",
+      "name": "Get active members",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/active-members",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.PRIMEFIT_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "189075bc-ebff-48c4-8ffd-9fb8650e0a54",
+      "name": "One item per member",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "options": {}
+      }
+    },
+    {
+      "id": "eb3a60c5-3014-444f-ac29-0b91c23104ff",
+      "name": "Compose email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "\nconst esc = (s) => String(s ?? '').replace(/[&<>\"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' })[c]);\nconst layout = (title, body, cta) => `<!doctype html><html><body style=\"margin:0;background:#EEF0EC;font-family:Arial,Helvetica,sans-serif;color:#1C2127\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" style=\"padding:24px 12px\">\n<table role=\"presentation\" width=\"100%\" style=\"max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden\">\n<tr><td style=\"background:#1C2127;padding:18px 24px;color:#ffffff;font-size:20px;font-weight:700\">PrimeFit</td></tr>\n<tr><td style=\"padding:28px 24px;font-size:16px;line-height:1.55\"><h1 style=\"font-size:22px;margin:0 0 12px\">${esc(title)}</h1>${body}\n${cta ? `<p style=\"margin:28px 0 0\"><a href=\"${esc(cta.url)}\" style=\"background:#F2B705;color:#1C2127;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px;display:inline-block\">${esc(cta.label)}</a></p>` : ''}\n</td></tr><tr><td style=\"padding:16px 24px;font-size:12px;color:#5B6670;border-top:1px solid #E3E6E1\">Sent by PrimeFit for your gym.</td></tr></table></td></tr></table></body></html>`;\nconst app = $env.APP_URL || '';\n\nconst m = $json;\nconst line = m.visitsThisWeek >= 3\n  ? `You came in ${m.visitsThisWeek} times this week. Keep the streak going.`\n  : m.visitsThisWeek > 0\n    ? `You came in ${m.visitsThisWeek} time${m.visitsThisWeek === 1 ? '' : 's'} this week. Can you add one more session?`\n    : 'We did not see you at the gym this week. Your plan is waiting for you.';\nreturn { json: { to: m.email, name: m.name, type: 'weekly_checkin', subject: `${m.firstName}, your week at PrimeFit`,\n  html: layout(`Hi ${m.firstName}`, `<p>${esc(line)}</p><p>Log your meals today and check your next workout targets. ${esc(m.coachName)} can see your progress.</p>`, { label: 'Open PrimeFit', url: app + '/app' }) } };\n",
+        "mode": "runOnceForEachItem"
+      }
+    },
+    {
+      "id": "e975bac6-4140-4300-b732-dfbaa160ae68",
+      "name": "Send with Brevo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/smtp/email",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api-key",
+              "value": "={{ $env.BREVO_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ sender: { email: $env.MAIL_FROM, name: $env.MAIL_FROM_NAME || 'PrimeFit' }, to: [{ email: $json.to, name: $json.name }], ...($json.replyTo ? { replyTo: { email: $json.replyTo } } : {}), subject: $json.subject, htmlContent: $json.html }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7c208f9b-b808-4e1f-886c-b2df06edb968",
+      "name": "Log sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        -100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/email-log",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.PRIMEFIT_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: $('Compose email').item.json.to, type: $('Compose email').item.json.type, status: 'sent' }) }}"
+      }
+    },
+    {
+      "id": "38fc7fd8-d464-4cc8-b562-c46caa8c43ab",
+      "name": "Log failed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/email-log",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.PRIMEFIT_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: $('Compose email').item.json.to, type: $('Compose email').item.json.type, status: 'failed', error: String($json.error?.message || $json.error || 'Brevo error').slice(0, 280) }) }}"
+      }
+    },
+    {
+      "id": "6798c423-0e04-4f2d-b82c-033f17824142",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -260
+      ],
+      "parameters": {
+        "content": "## Weekly check-in\nEvery Monday at 09:00 each member with an active membership gets a personalised email based on this week's visits.",
+        "height": 200,
+        "width": 520
+      }
+    }
+  ],
+  "connections": {
+    "Monday 09:00": {
+      "main": [
+        [
+          {
+            "node": "Get active members",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get active members": {
+      "main": [
+        [
+          {
+            "node": "One item per member",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per member": {
+      "main": [
+        [
+          {
+            "node": "Compose email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose email": {
+      "main": [
+        [
+          {
+            "node": "Send with Brevo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send with Brevo": {
+      "main": [
+        [
+          {
+            "node": "Log sent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

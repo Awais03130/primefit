@@ -1,0 +1,326 @@
+{
+  "name": "PrimeFit: at-risk alert to coaches",
+  "nodes": [
+    {
+      "id": "42892585-cd7c-4cd7-a80a-d6520d8adbed",
+      "name": "Daily 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "f35e5df9-4b7e-4505-83aa-fd8070dfd46b",
+      "name": "Get high-risk members",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/at-risk",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.PRIMEFIT_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "60ef7aa2-de76-4cf2-ac07-e48d40bc5c9c",
+      "name": "Collect member ids",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "\nconst ids = ($json.items || []).map((m) => m.memberId);\nif (!ids.length) return [];\nreturn [{ json: { memberIds: ids } }];\n"
+      }
+    },
+    {
+      "id": "b6d0ab68-3991-4edb-a451-dad53b2a2c2b",
+      "name": "Create outreach drafts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/outreach-drafts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.PRIMEFIT_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ memberIds: $json.memberIds }) }}"
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "10c0f05c-f78e-472e-8303-8418c3e1a37f",
+      "name": "One item per coach",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "coaches",
+        "options": {}
+      }
+    },
+    {
+      "id": "4305de0d-7230-446b-8d56-e629eccbfed9",
+      "name": "Compose coach email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ],
+      "parameters": {
+        "jsCode": "\nconst esc = (s) => String(s ?? '').replace(/[&<>\"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' })[c]);\nconst layout = (title, body, cta) => `<!doctype html><html><body style=\"margin:0;background:#EEF0EC;font-family:Arial,Helvetica,sans-serif;color:#1C2127\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" style=\"padding:24px 12px\">\n<table role=\"presentation\" width=\"100%\" style=\"max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden\">\n<tr><td style=\"background:#1C2127;padding:18px 24px;color:#ffffff;font-size:20px;font-weight:700\">PrimeFit</td></tr>\n<tr><td style=\"padding:28px 24px;font-size:16px;line-height:1.55\"><h1 style=\"font-size:22px;margin:0 0 12px\">${esc(title)}</h1>${body}\n${cta ? `<p style=\"margin:28px 0 0\"><a href=\"${esc(cta.url)}\" style=\"background:#F2B705;color:#1C2127;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px;display:inline-block\">${esc(cta.label)}</a></p>` : ''}\n</td></tr><tr><td style=\"padding:16px 24px;font-size:12px;color:#5B6670;border-top:1px solid #E3E6E1\">Sent by PrimeFit for your gym.</td></tr></table></td></tr></table></body></html>`;\nconst app = $env.APP_URL || '';\n\nconst c = $json;\nconst rows = c.drafts.map((d) => `<li><b>${esc(d.memberName)}</b>: ${esc(d.reason)}</li>`).join('');\nreturn { json: { to: c.coachEmail, name: c.coachName, type: 'coach_drafts', subject: `${c.drafts.length} check-in message${c.drafts.length > 1 ? 's' : ''} waiting for your approval`,\n  html: layout(`Hi ${c.coachName.split(' ')[0]}`, `<p>These members became high risk. A check-in message is drafted for each one. Nothing is sent until you approve it.</p><ul>${rows}</ul>`, { label: 'Review messages', url: app + '/staff/outreach' }) } };\n",
+        "mode": "runOnceForEachItem"
+      }
+    },
+    {
+      "id": "7d78bb6a-8727-452d-b26f-283988c6acb7",
+      "name": "Send with Brevo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/smtp/email",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api-key",
+              "value": "={{ $env.BREVO_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ sender: { email: $env.MAIL_FROM, name: $env.MAIL_FROM_NAME || 'PrimeFit' }, to: [{ email: $json.to, name: $json.name }], ...($json.replyTo ? { replyTo: { email: $json.replyTo } } : {}), subject: $json.subject, htmlContent: $json.html }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "79f2fe3f-42e0-490d-8386-142b0f2bc216",
+      "name": "Log sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        -100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/email-log",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.PRIMEFIT_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: $('Compose coach email').item.json.to, type: $('Compose coach email').item.json.type, status: 'sent' }) }}"
+      }
+    },
+    {
+      "id": "628b712f-556d-4384-a78d-d38c385d592e",
+      "name": "Log failed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/email-log",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.PRIMEFIT_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: $('Compose coach email').item.json.to, type: $('Compose coach email').item.json.type, status: 'failed', error: String($json.error?.message || $json.error || 'Brevo error').slice(0, 280) }) }}"
+      }
+    },
+    {
+      "id": "b845fc3b-dba5-46f7-9d4b-c0f44879800d",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -260
+      ],
+      "parameters": {
+        "content": "## At-risk alert\nDaily at 08:00, after the nightly risk scores. Creates a draft check-in message for each high-risk member (skipping anyone messaged in the last 7 days) and emails each coach that drafts are waiting.",
+        "height": 200,
+        "width": 520
+      }
+    }
+  ],
+  "connections": {
+    "Daily 08:00": {
+      "main": [
+        [
+          {
+            "node": "Get high-risk members",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get high-risk members": {
+      "main": [
+        [
+          {
+            "node": "Collect member ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect member ids": {
+      "main": [
+        [
+          {
+            "node": "Create outreach drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create outreach drafts": {
+      "main": [
+        [
+          {
+            "node": "One item per coach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per coach": {
+      "main": [
+        [
+          {
+            "node": "Compose coach email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose coach email": {
+      "main": [
+        [
+          {
+            "node": "Send with Brevo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send with Brevo": {
+      "main": [
+        [
+          {
+            "node": "Log sent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
