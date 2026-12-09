@@ -15,12 +15,37 @@ const userSchema = new Schema(
     memberCode: { type: String, unique: true, sparse: true },
     coachId: { ...ref('User'), index: true },
     isDemo: { type: Boolean, default: false },
-    resetTokenHash: { type: String, select: false },
-    resetTokenExpires: { type: Date, select: false },
+    // false until the member types the code from their sign-up email. Accounts made before
+    // codes existed, and accounts the owner creates, have no value and count as verified.
+    emailVerified: { type: Boolean },
+    // Browsers that passed an email code. Only a SHA-256 hash of each browser's token is kept.
+    trustedDevices: {
+      type: [{ _id: false, hash: String, label: String, createdAt: Date, lastUsedAt: Date }],
+      select: false,
+      default: undefined,
+    },
   },
   ts,
 );
 userSchema.index({ name: 'text', email: 'text', phone: 'text', memberCode: 'text' });
+
+// One active 6-digit code per user and purpose. The code itself is never stored, only an HMAC.
+const authCodeSchema = new Schema(
+  {
+    userId: { ...ref('User'), required: true },
+    purpose: { type: String, enum: ['signup', 'login', 'reset'], required: true },
+    codeHash: { type: String, required: true },
+    attempts: { type: Number, default: 0 },
+    expiresAt: { type: Date, required: true },
+    sentAt: { type: Date, required: true },
+    sendsThisHour: { type: Number, default: 1 },
+    hourStartedAt: { type: Date, required: true },
+  },
+  ts,
+);
+authCodeSchema.index({ userId: 1, purpose: 1 }, { unique: true });
+// Mongo removes old codes about a day after they expire.
+authCodeSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 24 * 60 * 60 });
 
 const profileSchema = new Schema(
   {
@@ -347,3 +372,4 @@ export const ChatMessage = model('ChatMessage', chatMessageSchema);
 export const Upload = model('Upload', uploadSchema);
 export const EmailLog = model('EmailLog', emailLogSchema);
 export const AiCallLog = model('AiCallLog', aiCallLogSchema);
+export const AuthCode = model('AuthCode', authCodeSchema);
