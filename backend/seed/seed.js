@@ -105,7 +105,7 @@ async function main() {
   const foodByName = new Map(foods.map((f) => [f.name, f]));
   const exercises = await Exercise.find({}).lean();
 
-  const owner = await User.create({ name: 'Imran Siddiqui', email: 'owner@primefit.demo', passwordHash, role: 'owner', phone: '0300-1112233', isDemo: true });
+  const owner = await User.create({ name: 'MyPrimeFit', email: 'owner@primefit.demo', passwordHash, role: 'owner', phone: '0300-1112233', isDemo: true });
   const coaches = await User.insertMany([
     { name: 'Rafay', email: 'coach@primefit.demo', passwordHash, role: 'coach', phone: '0301-2223344', isDemo: true },
     { name: 'Faisal Iqbal', email: 'coach.faisal@primefit.demo', passwordHash, role: 'coach', phone: '0302-3334455', isDemo: true },
