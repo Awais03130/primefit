@@ -87,7 +87,7 @@ export default function Profile() {
   return (
     <div>
       <PageHeader title="Profile and goals" description="Your coach uses these details to build and approve your plans." />
-      {location.state?.welcome && <Notice tone="ok" className="mb-5">Welcome to PrimeFit. Fill in your details below to get a diet and workout plan.</Notice>}
+      {location.state?.welcome && <Notice tone="ok" className="mb-5">Welcome to MyPrimeFit. Fill in your details below to get a diet and workout plan.</Notice>}
       <form onSubmit={save} className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="space-y-5">
           {saveError && <ErrorNote message={saveError} />}

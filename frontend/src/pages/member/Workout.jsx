@@ -213,12 +213,12 @@ export default function Workout() {
       {!plan ? (
         pending?.status === 'draft' ? (
           <Empty title="Your coach is checking your plan">
-            PrimeFit picked a template from your training days. You will see it here, and get an email, as soon as your coach approves it.
+            MyPrimeFit picked a template from your training days. You will see it here, and get an email, as soon as your coach approves it.
           </Empty>
         ) : (
           !pending && (
           <Empty title="No workout plan yet" action={<button type="button" className="btn-primary" disabled={busy} onClick={request}>Request a plan</button>}>
-            PrimeFit picks a template from your training days per week (3 full body, 4 upper and lower, 5–6 push, pull, legs) and your coach approves it.
+            MyPrimeFit picks a template from your training days per week (3 full body, 4 upper and lower, 5–6 push, pull, legs) and your coach approves it.
           </Empty>
           )
         )

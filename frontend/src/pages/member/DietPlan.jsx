@@ -162,7 +162,7 @@ export default function DietPlan() {
       ) : (
         !pending && (
           <Empty title="No diet plan yet" action={<button type="button" className="btn-primary" disabled={busy} onClick={request}>{busy ? 'Building…' : 'Request a plan'}</button>}>
-            PrimeFit builds a 7-day plan from your profile and sends it to your coach for approval. You will see it here once it is approved.
+            MyPrimeFit builds a 7-day plan from your profile and sends it to your coach for approval. You will see it here once it is approved.
           </Empty>
         )
       )}
