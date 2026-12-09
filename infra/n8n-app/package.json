@@ -1,0 +1,15 @@
+{
+  "name": "myprimefit-n8n",
+  "private": true,
+  "description": "n8n for MyPrimeFit, run as a Hostinger Node.js web app",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "n8n": "2.50.7"
+  }
+}
