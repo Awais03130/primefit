@@ -85,7 +85,7 @@ export function HostSays({ children, pose = 'avatar', className = '', size = 'md
       <img src={HOST[pose]} alt="" className={`${img} shrink-0 select-none object-cover object-top`} />
       <div className="bubble-in relative min-w-0 rounded-[22px] bg-brand-soft px-4 py-3 sm:px-5 sm:py-3.5">
         <span className="absolute -left-[7px] top-6 h-0 w-0 border-y-[8px] border-r-[9px] border-y-transparent border-r-brand-soft" aria-hidden="true" />
-        <p className="font-display text-[16.5px] font-bold leading-snug text-ink sm:text-[18px]">
+        <p className="font-display text-[16.5px] font-bold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[18px]">
           <TypeText>{children}</TypeText>
         </p>
       </div>
@@ -102,7 +102,7 @@ export function HostStage({ children, pose = 'welcome', className = '', imgClass
     <div className={`flex flex-col items-center ${className}`} style={style}>
       <div className="bubble-in relative w-full max-w-[420px] rounded-[26px] bg-paper px-5 py-4 text-left shadow-[0_18px_40px_-20px_rgba(0,0,0,0.5)]">
         <p className="text-[13px] font-semibold text-brand">{HOST_ROLE}</p>
-        <p className="mt-0.5 font-display text-[21px] font-bold leading-[1.18] tracking-[-0.01em] text-ink sm:text-[24px]">
+        <p className="mt-0.5 font-display text-[21px] font-bold leading-[1.18] tracking-[-0.01em] text-ink [overflow-wrap:anywhere] sm:text-[24px]">
           <TypeText>{children}</TypeText>
         </p>
         <span className="absolute -bottom-[13px] left-1/2 h-0 w-0 -translate-x-1/2 border-x-[13px] border-t-[14px] border-x-transparent border-t-paper" aria-hidden="true" />
