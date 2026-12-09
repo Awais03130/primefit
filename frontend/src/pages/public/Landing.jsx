@@ -46,7 +46,7 @@ function SiteHeader() {
   return (
     <header className={`sticky top-0 z-40 bg-paper/90 backdrop-blur-md transition-shadow ${scrolled || open ? 'shadow-[0_1px_0_var(--color-rule)]' : ''}`}>
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-3 px-4 sm:px-8">
-        <Link to="/" className="flex min-w-0 items-center gap-2" aria-label="MyPrimeFit home">
+        <Link to="/" className="flex min-w-0 items-center gap-2 overflow-hidden" aria-label="MyPrimeFit home">
           <BrandMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
           <Wordmark className="text-[20px] sm:text-[23px]" />
         </Link>
@@ -61,15 +61,16 @@ function SiteHeader() {
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {user ? (
-            <Link to={homeFor(user.role)} className="btn-primary btn-sm">
-              Open MyPrimeFit
+            <Link to={homeFor(user.role)} className="btn-primary btn-sm hidden whitespace-nowrap min-[360px]:inline-flex">
+              <span className="sm:hidden">Open app</span>
+              <span className="hidden sm:inline">Open MyPrimeFit</span>
             </Link>
           ) : (
             <>
               <Link to="/login" className="btn btn-sm hidden text-ink hover:bg-chalk sm:inline-flex">
                 Sign in
               </Link>
-              <Link to="/register" className="btn-primary btn-sm hidden min-[360px]:inline-flex">
+              <Link to="/register" className="btn-primary btn-sm hidden whitespace-nowrap min-[360px]:inline-flex">
                 Get started
               </Link>
             </>
@@ -97,6 +98,13 @@ function SiteHeader() {
                 </a>
               </li>
             ))}
+            {user && (
+              <li>
+                <Link to={homeFor(user.role)} className="block py-3.5 text-[17px] font-semibold text-brand">
+                  Open MyPrimeFit
+                </Link>
+              </li>
+            )}
             {!user && (
               <>
                 <li>
