@@ -1,0 +1,236 @@
+# PrimeFit
+
+AI-assisted gym and nutrition management for gyms in Pakistan. Members check in with a QR code, log meals in plain words, follow diet and workout plans that a coach approves, and ask a food assistant that only answers from their own data. Coaches see who is slipping and approve every plan and message. Owners see memberships, attendance, retention and progress.
+
+Stack: MongoDB Atlas, Express, React (Vite), Node, Gemini API, n8n, Chatwoot and WAHA. Hosting: Hostinger (Business plan) for the website, the backend, the domain and DNS; MongoDB Atlas, Cloudinary and Brevo; one VM with Docker for n8n.
+
+```
+backend/    Express REST API, Mongoose models, rule engine, seed data, tests
+frontend/   React + Vite + Tailwind app for members, coaches and owners
+infra/      VM Docker Compose (Caddy, n8n, Chatwoot, WAHA), Caddyfile, n8n workflow exports
+```
+
+## Changes from the requirements document
+
+These were found in review and fixed while building. Everything else follows the document.
+
+| # | Requirement | Problem | What was built instead |
+|---|---|---|---|
+| 1 | MAIL-1: Nodemailer with Brevo SMTP | Render free web services block outbound SMTP ports 25, 465 and 587, so every email from the backend would time out. | The backend sends through Brevo's HTTP API (`BREVO_API_KEY`). No SMTP code exists. n8n also uses the Brevo HTTP API. |
+| 2 | MEM-2 midnight status update, RISK-3 daily recompute with node-cron | A backend that sleeps when idle (Render free, and Hostinger Web Apps too) never runs an in-process cron. | n8n (always on, on the VM) calls `POST /api/automation/nightly` at 00:05 Asia/Karachi. It expires memberships and recomputes all risk scores. Membership status is also computed from dates on every read and check-in, so nothing is wrong between runs. |
+| 3 | HUB-1 to HUB-5 marked [Must] | Chatwoot, WAHA, a paid-size VM, a domain with MX records and a spare WhatsApp number are all outside the core app and can block delivery. | Treated as [Should]. All files are delivered (compose, Caddy, three hub workflows) but the core app does not depend on them. |
+| 4 | "MongoDB Atlas only" and "do not add services" | Chatwoot needs its own Postgres and Redis. | Postgres and Redis run on the VM for Chatwoot only. The app uses only MongoDB Atlas. |
+| 5 | MAIL-1 "Remove all Gmail SMTP code" | There was no old code in a new build. | Nothing to remove; no Gmail code anywhere. |
+| 6 | Demo data | Only long-standing members would never show the "not scored" state. | The seed includes three members who joined 4, 9 and 12 days ago. |
+| 7 | Hosting on Vercel, Render and Cloudflare | The team already has a Hostinger Business plan with the domain on it. | The website (static build) and the backend (Node.js Web App) run on Hostinger, and DNS and SSL are managed there too. n8n still needs a machine that is always on, so it stays on a Docker VM. |
+
+## Run it locally
+
+Requirements: Node.js 20 or newer, and a MongoDB connection string (a free Atlas cluster or a local `mongod`).
+
+```bash
+# 1. Backend
+cd backend
+cp .env.example .env          # set MONGODB_URI and JWT_SECRET at least
+npm install
+npm run seed                  # foods, exercises and the demo gym
+npm run dev                   # http://localhost:5000/health
+
+# 2. Frontend (new terminal)
+cd frontend
+cp .env.example .env          # VITE_API_URL=http://localhost:5000
+npm install
+npm run dev                   # http://localhost:5173
+```
+
+Without a Gemini key you can set `GEMINI_MOCK=true` in `backend/.env` for local development. It uses a small offline parser so you can click through the meal logging flow. Never set it in production.
+
+### Demo accounts
+
+Every demo account uses the password you put in `DEMO_PASSWORD` in `backend/.env` before running `npm run seed`. Choose your own and keep it to yourself: it is not written anywhere in the code, and the login page shows no demo buttons, so only people you tell can sign in to the demo gym.
+
+| Role | Email |
+|---|---|
+| Owner | owner@primefit.demo |
+| Coach | coach@primefit.demo, coach.faisal@primefit.demo |
+| Member | member1@primefit.demo … member30@primefit.demo |
+
+The demo gym has 30 members with 60 days of history: steady members, members whose visits dropped (high risk), members slipping (medium risk), three new members (not scored), one expired and one frozen membership, a 17-year-old (no automatic plan), one member with an incomplete profile, pending diet and workout drafts, a rejected plan, a coach override and a stalled lift. Every demo record has `isDemo: true` and screens that show it carry a Demo data label. Running `npm run seed` again replaces demo records and never touches real ones.
+
+### Tests
+
+```bash
+cd backend && npm test
+```
+
+Unit tests cover the Mifflin-St Jeor targets, every hard safety limit, the under-18 rule, the progressive overload rule, the risk score signals and cap, restriction filtering, and the diet generator (deterministic for a seed, every day within 5 percent of calories and at least 90 percent of protein, under budget, no main dish more than twice a week, and the lowest feasible cost when the budget is too small).
+
+## Design
+
+- Palette: electric blue `#2238FF` for the brand on a near-white `#F5F6F2` page, lavender `#EAEEFF` for the guide's message bubbles, filled grey fields with no border, pill buttons, and one colour per macro (protein pink, carbs amber, fat teal). Tokens live in `frontend/src/index.css`.
+- Type: Bricolage Grotesque for headings and DM Sans for text, self-hosted through `@fontsource-variable`, so no font request leaves the app.
+- The guide: Gymly, a cartoon gym buddy, talks to the member in message bubbles (`HostSays` and `HostStage` in `components/Host.jsx`). His seven poses (welcome, wave, cheer, meal, dumbbell, clipboard, phone with QR code) were made with ChatGPT image generation for this project and saved as transparent WebP in `frontend/src/assets/host-*.webp`. `art.js` exports them as `HOST`.
+- Flows: sign up asks one question per screen (name, email, optional phone, password) with progress dashes at the top and the main button pinned to the bottom. A new member then goes to `/app/start`, a six-step setup (goal, sex and birthday, height and weight, activity, training days, meals and budget, food limits) that saves the profile with `PUT /api/profile` and requests both plans. If the weekly budget cannot cover the calories, the diet generator's lowest feasible cost sends the member back to the budget step with a suggested amount. Success screens are full blue with the guide celebrating.
+- The food assistant is a chat with Gymly: his messages are lavender bubbles with his face, the member's are blue.
+- The member home shows the week's check-ins, today's workout from the approved plan, rings for calories, protein and gym days, weight trend, BMI, today's planned meals with ticks for meals already logged, next lift targets and milestones. All of it comes from the existing API; `GET /api/dashboard/member` now also returns `week`, `workoutToday`, `sessionsThisWeek`, `body` and `totalCheckins`.
+
+### UI checks
+
+Every screen was checked for 3 roles plus 4 member states (new, incomplete profile, expired membership, active) at 320, 360, 390, 414, 768, 1024, 1280, 1440 and 1920 px wide: 351 page loads in all, including the new setup flow. The checks were Playwright for horizontal overflow, elements outside the screen, clipped text, touch targets under 24 px and console errors, and axe-core for WCAG 2.1 AA. The final run has no failures apart from food alias lists that are cut short with an ellipsis on purpose. Drawers, every modal, toasts, the login error and keyboard focus were also opened and checked at phone and desktop sizes.
+
+On phones, tables turn into labelled cards (`StackTable` in `components/ui.jsx`), modals open as bottom sheets, and the bottom tab bar keeps the main actions within thumb reach.
+
+## Business rules
+
+All numbers from section 6 live in `backend/src/config/rules.js`: activity multipliers, goal adjustments, protein per kg, fat share, hard limits, meal splits, plan tolerances, the foods the generator prefers for each meal slot, progression increments, risk points and levels, and rate limits. Change them there; nothing else hardcodes them.
+
+- Nutrition numbers come only from the food database. Gemini returns food names, quantities and units only, and the backend validates that JSON with a schema and retries once.
+- The diet plan generator is rule-based and deterministic for a given seed. It never calls an LLM.
+- Risk scores and plan adjustments are rule-based and labelled that way in the interface.
+
+## Environment variables
+
+Backend (Hostinger Web App and local), see `backend/.env.example`:
+
+| Variable | Notes |
+|---|---|
+| `PORT`, `NODE_ENV` | Locally 5000. On Hostinger, use the port the Web App settings give, if they ask for one. |
+| `MONGODB_URI` | Atlas connection string with a least-privilege user. |
+| `JWT_SECRET` | Long random string. Tokens last 12 hours. |
+| `DEMO_PASSWORD` | Only for `npm run seed`: the password of every demo account. Not needed on Hostinger. |
+| `FRONTEND_URL` | Allowed CORS origin(s), comma separated, e.g. `https://myprimefit.online`. |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | From Google AI Studio. Put the model name you choose in `GEMINI_MODEL`. |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Uploads go to the `PrimeFit` folder. |
+| `BREVO_API_KEY`, `MAIL_FROM`, `MAIL_FROM_NAME` | Replaces the SMTP variables (fix 1). `MAIL_FROM` must be a verified Brevo sender. |
+| `N8N_API_KEY` | Shared secret n8n sends as `x-api-key`. |
+| `N8N_SEND_WEBHOOK_URL` | `https://n8n.myprimefit.online/webhook/primefit-outreach-send` |
+
+Frontend (built on your computer, then uploaded): `VITE_API_URL` (for example `https://api.myprimefit.online`). It is built into the files, so set it before `npm run build`. Optionally `VITE_CHATWOOT_URL` and `VITE_CHATWOOT_WEBSITE_TOKEN` for the live chat widget.
+
+VM (`infra/.env`), see `infra/.env.example`. Besides the variables in the requirements it adds `PRIMEFIT_API_URL`, `PRIMEFIT_API_KEY` (same value as `N8N_API_KEY`), `APP_URL`, `BREVO_API_KEY`, `MAIL_FROM`, `MAIL_FROM_NAME`, `HUB_WEBHOOK_TOKEN`, `CHATWOOT_ACCOUNT_ID` and the two Chatwoot inbox ids. n8n reads them through `$env`, so you do not create credentials inside n8n.
+
+Only `.env.example` files are committed. Never paste keys into chat or into the repository.
+
+## Deploy
+
+Free tier limits and prices change. Check each provider's current pricing page before you rely on a limit.
+
+Our live addresses: `myprimefit.online` (website), `api.myprimefit.online` (backend) and `n8n.myprimefit.online` (n8n). Replace them with yours. hPanel menu names can differ slightly from the ones below.
+
+### 1. Accounts (human step)
+
+Create accounts for MongoDB Atlas, Cloudinary, Brevo and Google AI Studio. You also need a Hostinger plan that supports Node.js Web Apps (Business or Cloud), a domain connected to it, and a machine with Docker for n8n.
+
+### 2. MongoDB Atlas
+
+1. Create a free cluster.
+2. Database Access: add a user with the "Read and write to any database" role only, and a long password.
+3. Network Access: allow `0.0.0.0/0`, or only the outgoing IP of your Hostinger server if hPanel shows one.
+4. Connect > Drivers: copy the connection string, add `/primefit` before the `?`. This is `MONGODB_URI`.
+5. From your computer, with that URI and your own `DEMO_PASSWORD` in `backend/.env`, run `npm run seed` once. For a real gym with no demo data, run `npm run seed:foods` instead.
+
+### 3. Backend on Hostinger (Node.js Web App)
+
+1. hPanel > Websites > Create site > Web App. Import from GitHub (this repository) or upload a zip of the `backend` folder.
+2. Set the app's root to `backend` if the form asks, Node.js 20 or newer, install command `npm install`, start command `npm start` (entry file `src/server.js`).
+3. Environment variables: add every backend variable above. `FRONTEND_URL` is `https://myprimefit.online`.
+4. Connect the subdomain `api.myprimefit.online` to this Web App and let Hostinger issue the free SSL certificate.
+5. Open `https://api.myprimefit.online/health`. It should say `"database":"connected"`.
+
+### 4. Website on Hostinger
+
+1. On your computer: `cd frontend`, put `VITE_API_URL=https://api.myprimefit.online` in `frontend/.env`, then `npm install` and `npm run build`.
+2. hPanel > Websites > `myprimefit.online` > File Manager > `public_html`: delete the placeholder files and upload everything inside `frontend/dist`, including the hidden `.htaccess`.
+3. `.htaccess` (from `frontend/public/`) sends every path to `index.html`, so refreshing a page like `/app/diet` works.
+4. Make sure SSL is on for `myprimefit.online` (hPanel > Security > SSL) and open the site.
+
+### 5. DNS (hPanel > Domains > DNS / Nameservers)
+
+The domain uses Hostinger's nameservers, so every record is added in Hostinger's DNS zone.
+- `@` and `www` point to the website (Hostinger adds these when the domain is connected).
+- `api` points to the backend Web App (added when you connect the subdomain).
+- `n8n` (and `chat` for the optional hub): A record to the n8n machine's public IP.
+
+### 6. Brevo
+
+1. Senders, Domains: add and verify `myprimefit.online`. Add the SPF, DKIM and DMARC records Brevo shows to Hostinger's DNS zone.
+2. SMTP & API > API keys: create a key for `BREVO_API_KEY` (backend and n8n). `MAIL_FROM` is an address on the verified domain, such as `noreply@myprimefit.online`.
+
+### 7. n8n machine (Docker)
+
+n8n runs schedules all day, so it needs a machine that stays on: a Google Cloud VM (e2-medium, 4 GB, at minimum; e2-standard-2 if you also run Chatwoot) or any Ubuntu VPS with a static IP.
+1. Firewall: allow only HTTP (80), HTTPS (443) and SSH (22).
+2. Install Docker Engine and the compose plugin by following Docker's current instructions for Ubuntu.
+3. Copy the `infra` folder to the machine, then:
+   ```bash
+   cd infra
+   cp .env.example .env        # fill in every value; generate secrets with: openssl rand -hex 32
+   docker compose pull
+   docker compose up -d
+   ```
+   If you use the optional Chatwoot hub, run `docker compose run --rm chatwoot-rails bundle exec rails db:chatwoot_prepare` once before `up -d`.
+4. Open `https://n8n.myprimefit.online` and create the n8n owner account.
+
+Follow the current official Chatwoot and WAHA Docker documentation if their image names or start commands have changed since this was written.
+
+### 8. n8n workflows
+
+1. In n8n: Workflows > Import from File, once for each file in `infra/n8n-workflows/`.
+2. Open each workflow and publish it (n8n 2.x calls this Publish; older versions have an Active switch).
+3. Run "PrimeFit: nightly membership status and risk scores" once with Test workflow and check it returns `ok: true`.
+
+Workflows 01 to 06 were imported into n8n 2.50 and run against the local API while building: the nightly job, the four email workflows (including the failure branch, which logs a failed email) and the send webhook (wrong key gives 401; a Brevo failure gives 502 and the backend records the message as failed).
+
+| File | Schedule or trigger | What it does |
+|---|---|---|
+| 01-nightly-jobs | 00:05 daily | Expires memberships, recomputes risk (fix 2) |
+| 02-weekly-checkin | Monday 09:00 | AUTO-1 personalised check-in email |
+| 03-at-risk-alert | 08:00 daily | AUTO-2 drafts outreach for high-risk members, emails each coach |
+| 04-renewal-reminder | 10:00 daily | AUTO-3 email 3 days before a membership ends |
+| 05-weekly-progress-report | Sunday 19:00 | AUTO-4 weekly summary email |
+| 06-outreach-send | Webhook `primefit-outreach-send` | AUTO-5 sends a coach-approved message, answers 200 or 502 |
+| 07-hub-whatsapp-in | Webhook `waha-incoming` | HUB-2, HUB-3 |
+| 08-hub-email-in | Webhook `brevo-inbound` | HUB-3, HUB-4 |
+| 09-hub-agent-reply | Webhook `chatwoot-events` | HUB-5 |
+
+Every email the workflows send is recorded through `POST /api/automation/email-log`. Every backend automation endpoint requires the `x-api-key` header (AUTO-6), and the outreach webhook checks the same key.
+
+### 9. Support hub (optional, [Should])
+
+1. Chatwoot at `https://chat.myprimefit.online`: create the admin account. Create two inboxes of type API named "PrimeFit WhatsApp" and "PrimeFit Email". Put their ids (from the URL) and your account id into `infra/.env`. Create an access token under Profile settings and set `CHATWOOT_API_TOKEN`. Run `docker compose up -d` again.
+2. Chatwoot > Settings > Integrations > Webhooks: add `https://n8n.myprimefit.online/webhook/chatwoot-events?token=HUB_WEBHOOK_TOKEN` for "Message created".
+3. WAHA is never exposed publicly (HUB-7). Open an SSH tunnel and use the dashboard:
+   ```bash
+   ssh -L 3000:localhost:3000 USER@N8N_MACHINE_IP
+   # then open http://localhost:3000 and sign in with WAHA_DASHBOARD_USERNAME and WAHA_DASHBOARD_PASSWORD
+   ```
+   Start the `default` session and scan the QR code with a spare WhatsApp number. WAHA is unofficial, so the number can be banned.
+4. Brevo Inbound Parsing needs MX records on a domain or subdomain you control. Follow Brevo's current inbound parsing guide and set the webhook to `https://n8n.myprimefit.online/webhook/brevo-inbound?token=HUB_WEBHOOK_TOKEN`.
+
+## Assumptions
+
+- "Vegetarian" means no meat or fish; eggs and dairy are allowed. A member who avoids eggs adds "egg" to their custom restrictions.
+- Plan day 1 is Monday. Plans repeat weekly.
+- The diet generator does not use sweets, fast food, condiments or fried snacks. Members can still log them.
+- `bcryptjs` (same algorithm as `bcrypt`, pure JavaScript) is used so installs work on every machine without build tools.
+- Recharts draws the charts, `html5-qrcode` scans and `qrcode.react` draws member QR codes.
+- The check-in QR token is a signed JWT with a purpose claim, valid for 7 days and refreshed whenever the member opens the Attendance page.
+- A coach's target override applies until the member's next logged session, after which the rule takes over again.
+- Approving a diet plan whose weekly cost is over the member's budget is refused; the coach swaps foods first.
+- PDFs uploaded to Cloudinary use the `raw` resource type so they download on free accounts.
+- The coach's front desk search covers all members so any coach can check anyone in; everything else a coach sees is limited to assigned members.
+
+## Not built, or built with limits
+
+- DIET-10 [Should], export of the approved plan as a PDF in Cloudinary: not built.
+- The three support-hub workflows (07, 08, 09) import cleanly but could not be run here against live Chatwoot, WAHA and Brevo inbound services. Test them on the VM before relying on them.
+- The free WAHA edition may not support media or more than one session. Check the current WAHA docs.
+- The 248 seed foods and their PKR prices were drafted by AI and are approximate. Every food starts as Unverified. Verify values and prices in the owner's Food database screen before real use.
+
+## Known risks
+
+- Hostinger stops a Node.js Web App after a while without traffic and starts it again on the next request, so the first request can be slow. The interface shows a clear message if a request times out.
+- Chatwoot, n8n and WAHA together may run out of memory on a 4 GB VM.
+- WAHA uses an unofficial WhatsApp connection; use a spare number.
+- Brevo Inbound Parsing needs MX records on a domain you control.
+- Gemini free-tier quotas can run out. Meal parsing then falls back to manual search, and the chatbot says it cannot answer right now.
