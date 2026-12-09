@@ -2,7 +2,7 @@
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/dm-sans';
 
-/* PrimeFit tokens. Electric blue carries the brand, a lavender tint holds the
+/* MyPrimeFit tokens. Electric blue carries the brand, a lavender tint holds the
    guide's speech bubbles, and fields are soft grey fills without borders. */
 @theme {
   --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
@@ -45,6 +45,12 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 84px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     @apply bg-chalk text-ink font-sans antialiased;
