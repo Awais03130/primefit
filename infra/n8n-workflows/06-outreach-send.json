@@ -1,5 +1,5 @@
 {
-  "name": "PrimeFit: send approved check-in message",
+  "name": "MyPrimeFit: send approved check-in message",
   "nodes": [
     {
       "id": "d52fdd38-979d-4427-833f-5bf7d8360d39",
@@ -60,39 +60,38 @@
         -100
       ],
       "parameters": {
-        "jsCode": "\nconst esc = (s) => String(s ?? '').replace(/[&<>\"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' })[c]);\nconst layout = (title, body, cta) => `<!doctype html><html><body style=\"margin:0;background:#EEF0EC;font-family:Arial,Helvetica,sans-serif;color:#1C2127\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" style=\"padding:24px 12px\">\n<table role=\"presentation\" width=\"100%\" style=\"max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden\">\n<tr><td style=\"background:#1C2127;padding:18px 24px;color:#ffffff;font-size:20px;font-weight:700\">PrimeFit</td></tr>\n<tr><td style=\"padding:28px 24px;font-size:16px;line-height:1.55\"><h1 style=\"font-size:22px;margin:0 0 12px\">${esc(title)}</h1>${body}\n${cta ? `<p style=\"margin:28px 0 0\"><a href=\"${esc(cta.url)}\" style=\"background:#F2B705;color:#1C2127;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px;display:inline-block\">${esc(cta.label)}</a></p>` : ''}\n</td></tr><tr><td style=\"padding:16px 24px;font-size:12px;color:#5B6670;border-top:1px solid #E3E6E1\">Sent by PrimeFit for your gym.</td></tr></table></td></tr></table></body></html>`;\nconst app = $env.APP_URL || '';\n\nconst b = $json.body || {};\nconst paragraphs = String(b.text || '').split(/\\n+/).map((p) => `<p>${esc(p)}</p>`).join('');\nreturn { json: { to: b.to, name: b.memberName, replyTo: b.coachEmail, type: 'outreach', messageId: b.messageId,\n  subject: `A message from ${b.coachName || 'your coach'}`, html: layout(`From ${b.coachName || 'your coach'}`, paragraphs, null) } };\n",
+        "jsCode": "\nconst SITE = String($env.APP_URL || 'https://myprimefit.online').replace(/\\/$/, '');\nconst FONT = 'Arial,Helvetica,sans-serif';\nconst DISPLAY = \"'Bricolage Grotesque','Helvetica Neue',Arial,Helvetica,sans-serif\";\nconst esc = (s) => String(s ?? '').replace(/[&<>\"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' })[c]);\n// Demo accounts use the reserved .demo domain, which has no inboxes.\nconst isDemo = (to) => /\\.demo$/i.test(String(to || '').trim());\nconst box = (label, html) => `<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin:18px 0 0\"><tr><td style=\"background:#F5F6F2;border-radius:16px;padding:14px 18px;font-family:${FONT};font-size:15px;line-height:1.55;color:#3A3D4A\">${label ? `<span style=\"display:block;font-size:12.5px;font-weight:700;color:#2238FF;margin:0 0 4px\">${esc(label)}</span>` : ''}${html}</td></tr></table>`;\nconst layout = ({ preheader = '', pose = 'avatar', say, title, body, cta, note }) => {\n  const bubble = say ? `<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td width=\"64\" style=\"width:64px;vertical-align:top\"><img src=\"${SITE}/email/gymly-${pose}.png\" width=\"64\" height=\"64\" alt=\"Gymly\" style=\"display:block;border:0;width:64px;height:64px\"></td><td style=\"vertical-align:top;padding-left:10px\"><div class=\"say\" style=\"background:#EAEEFF;border-radius:18px;padding:12px 16px;font-family:${DISPLAY};font-size:16.5px;line-height:1.4;font-weight:700;color:#14161F\"><span style=\"display:block;font-family:${FONT};font-size:12px;font-weight:700;color:#2238FF;margin:0 0 3px\">Gymly, your gym buddy</span>${esc(say)}</div></td></tr></table>` : '';\n  const button = cta ? `<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" class=\"btn\" style=\"margin:26px 0 0\"><tr><td style=\"border-radius:999px;background:#2238FF\"><a href=\"${esc(cta.url)}\" style=\"display:inline-block;padding:14px 28px;font-family:${FONT};font-size:16px;font-weight:700;line-height:1.2;color:#FFFFFF;text-decoration:none;border-radius:999px\">${esc(cta.label)}</a></td></tr></table>` : '';\n  return `<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"color-scheme\" content=\"light only\"><title>${esc(title)}</title><style>@media (max-width:620px){.px{padding-left:20px!important;padding-right:20px!important}.h1{font-size:24px!important}.btn{width:100%!important}.btn a{display:block!important;text-align:center!important}.say{font-size:15.5px!important}}</style></head>\n<body style=\"margin:0;padding:0;background:#F5F6F2;-webkit-text-size-adjust:100%\">\n<div style=\"display:none;max-height:0;overflow:hidden;opacity:0\">${esc(preheader)}</div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#F5F6F2\"><tr><td align=\"center\" style=\"padding:24px 12px\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"max-width:600px\">\n<tr><td class=\"px\" style=\"background:#2238FF;border-radius:22px 22px 0 0;padding:18px 28px\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td style=\"vertical-align:middle\"><img src=\"${SITE}/email/logo-mark.png\" width=\"34\" height=\"34\" alt=\"\" style=\"display:block;border:0;width:34px;height:34px\"></td><td style=\"vertical-align:middle;padding-left:10px;font-family:${DISPLAY};font-size:21px;font-weight:800;letter-spacing:-0.5px;color:#FFFFFF\">MyPrimeFit</td></tr></table></td></tr>\n<tr><td class=\"px\" style=\"background:#FFFFFF;border:1px solid #E4E5E0;border-top:0;border-radius:0 0 22px 22px;padding:28px 28px 32px\">${bubble}\n<h1 class=\"h1\" style=\"margin:${say ? '24px' : '0'} 0 10px;font-family:${DISPLAY};font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-0.6px;color:#14161F\">${esc(title)}</h1>\n<div style=\"font-family:${FONT};font-size:16px;line-height:1.6;color:#3A3D4A\">${body}</div>${button}\n${note ? `<p style=\"margin:22px 0 0;font-family:${FONT};font-size:13.5px;line-height:1.55;color:#5E616C\">${note}</p>` : ''}</td></tr>\n<tr><td class=\"px\" style=\"padding:20px 28px 8px;font-family:${FONT};font-size:12.5px;line-height:1.6;color:#5E616C;text-align:center\">You get this email because you have a MyPrimeFit account at your gym. Questions? Just reply to this email.<br><a href=\"${SITE}\" style=\"color:#2238FF;text-decoration:none;font-weight:700\">myprimefit.online</a></td></tr>\n</table></td></tr></table></body></html>`;\n};\nconst toText = (html) => String(html).replace(/<head[\\s\\S]*?<\\/head>/i, '').replace(/<div style=\"display:none[\\s\\S]*?<\\/div>/i, '').replace(/<a [^>]*href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/gi, '$2: $1').replace(/<\\/span>/gi, ': ').replace(/<\\/td>/gi, ' ').replace(/<br\\s*\\/?>/gi, '\\n').replace(/<\\/(p|h1|tr|div|li)>/gi, '\\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\").replace(/[ \\t]+/g, ' ').replace(/\\n\\s*\\n\\s*\\n+/g, '\\n\\n').trim();\nconst P = (t) => `<p style=\"margin:0 0 14px\">${t}</p>`;\n\nconst b = $json.body || {};\nconst coach = b.coachName || 'your coach';\nconst paragraphs = String(b.text || '').split(/\\n+/).filter(Boolean).map((p) => P(esc(p))).join('');\nconst html = layout({\n  preheader: String(b.text || '').slice(0, 120),\n  title: `A message from ${coach}`,\n  body: paragraphs,\n  cta: { label: 'Open MyPrimeFit', url: SITE + '/app' },\n  note: `Reply to this email to answer ${esc(coach)} directly.`,\n});\nreturn { json: { to: b.to, name: b.memberName, replyTo: b.coachEmail, type: 'outreach', messageId: b.messageId, subject: `A message from ${coach}`, html, text: toText(html) } };\n",
         "mode": "runOnceForEachItem"
       }
     },
     {
+      "parameters": {
+        "fromEmail": "={{ ($env.MAIL_FROM_NAME || 'MyPrimeFit') + ' <' + $env.GMAIL_USER + '>' }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "both",
+        "text": "={{ $json.text }}",
+        "html": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "={{ $json.replyTo || '' }}"
+        }
+      },
       "id": "527faf51-7004-4395-a83e-ab14b95db7b4",
-      "name": "Send with Brevo",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
+      "name": "Send with Gmail",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
       "position": [
         720,
         -100
       ],
-      "parameters": {
-        "method": "POST",
-        "url": "https://api.brevo.com/v3/smtp/email",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "api-key",
-              "value": "={{ $env.BREVO_API_KEY }}"
-            }
-          ]
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ sender: { email: $env.MAIL_FROM, name: $env.MAIL_FROM_NAME || 'PrimeFit' }, to: [{ email: $json.to, name: $json.name }], ...($json.replyTo ? { replyTo: { email: $json.replyTo } } : {}), subject: $json.subject, htmlContent: $json.html }) }}",
-        "options": {
-          "timeout": 30000
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "smtp": {
+          "id": "gmailSmtp",
+          "name": "Gmail SMTP"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
       "id": "6d9a2674-5926-4232-8794-41b07e630614",
@@ -149,7 +148,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ to: $('Compose email').item.json.to, type: $('Compose email').item.json.type, status: 'failed', error: String($json.error?.message || $json.error || 'Brevo error').slice(0, 280) }) }}"
+        "jsonBody": "={{ JSON.stringify({ to: $('Compose email').item.json.to, type: $('Compose email').item.json.type, status: 'failed', error: String($json.error?.message || $json.error || 'Email error').slice(0, 280) }) }}"
       }
     },
     {
@@ -213,7 +212,7 @@
         -260
       ],
       "parameters": {
-        "content": "## Send approved message\nThe backend calls this webhook only after a coach approves a draft. Checks the x-api-key header, emails the member through Brevo with the coach as reply-to, and answers 200 or 502 so the backend records sent or failed.",
+        "content": "## Send approved message\nThe backend calls this webhook only after a coach approves a draft. Checks the x-api-key header, emails the member from the gym's Gmail (Gmail SMTP credential) with the coach as reply-to, and answers 200 or 502 so the backend records sent or failed.",
         "height": 200,
         "width": 520
       }
@@ -253,14 +252,14 @@
       "main": [
         [
           {
-            "node": "Send with Brevo",
+            "node": "Send with Gmail",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Send with Brevo": {
+    "Send with Gmail": {
       "main": [
         [
           {

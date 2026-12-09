@@ -1,5 +1,5 @@
 {
-  "name": "PrimeFit hub: WhatsApp to Chatwoot",
+  "name": "MyPrimeFit hub: WhatsApp to Chatwoot",
   "nodes": [
     {
       "id": "18739325-97ba-4363-9677-bb270acd2209",
@@ -41,7 +41,7 @@
         -260
       ],
       "parameters": {
-        "content": "## WhatsApp to Chatwoot\nWAHA posts each incoming WhatsApp message here (URL includes ?token=HUB_WEBHOOK_TOKEN). Media is downloaded from WAHA, uploaded to Cloudinary, and the link is posted into the contact's conversation in the PrimeFit WhatsApp inbox.",
+        "content": "## WhatsApp to Chatwoot\nWAHA posts each incoming WhatsApp message here (URL includes ?token=HUB_WEBHOOK_TOKEN). Media is downloaded from WAHA, uploaded to Cloudinary, and the link is posted into the contact's conversation in the MyPrimeFit WhatsApp inbox.",
         "height": 200,
         "width": 520
       }
