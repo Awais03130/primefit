@@ -6,6 +6,13 @@ export class HttpError extends Error {
   }
 }
 
+/** A server-side error whose message is safe and useful to show, such as email being down. */
+export function serviceError(status, message) {
+  const e = new HttpError(status, message);
+  e.expose = true;
+  return e;
+}
+
 export const badRequest = (msg, details) => new HttpError(400, msg, details);
 export const notFound = (msg = 'Not found') => new HttpError(404, msg);
 export const forbidden = (msg = 'You do not have access to this resource') => new HttpError(403, msg);
