@@ -65,12 +65,23 @@ cd backend && npm test
 
 Unit tests cover the Mifflin-St Jeor targets, every hard safety limit, the under-18 rule, the progressive overload rule, the risk score signals and cap, restriction filtering, and the diet generator (deterministic for a seed, every day within 5 percent of calories and at least 90 percent of protein, under budget, no main dish more than twice a week, and the lowest feasible cost when the budget is too small).
 
+### Email codes
+
+- **Sign up:** after the password, the account is saved as unconfirmed and a 6-digit code goes to the email. The account opens only after the code is entered; the welcome email goes out then.
+- **Sign in on a new browser:** after the right password, a code goes to the email. Once it is entered, that browser is remembered while it is used at least once every 90 days, so it does not ask again. The browser keeps a random token; the server keeps only its SHA-256 hash, for up to 10 browsers per account.
+- **Forgot password:** email, then the code, then the new password. Saving it signs that browser in and forgets every other remembered browser.
+- **Codes:** 6 digits, valid for 10 minutes, 5 wrong tries, a new code at most once a minute and 5 an hour. Only an HMAC of each code is stored (`authcodes` collection), and MongoDB deletes old ones a day after they expire. Limits live in `AUTH_CODES` in `backend/src/config/rules.js`.
+- **Demo accounts** (`.demo` addresses) have no inbox, so they never get codes and sign in with the password alone. A `.demo` address cannot sign up.
+- Accounts made before codes existed, and accounts the owner creates, count as confirmed. They still get a code the first time they sign in on a new browser.
+- Locally without Gmail, the backend prints each code in its terminal (`[dev] signup code for ...`). It never does this when `NODE_ENV=production`; there, a missing Gmail setup returns a clear error instead.
+- Every code is one email from Gmail's daily sending limit.
+
 ## Design
 
 - Palette: electric blue `#2238FF` for the brand on a near-white `#F5F6F2` page, lavender `#EAEEFF` for the guide's message bubbles, filled grey fields with no border, pill buttons, and one colour per macro (protein pink, carbs amber, fat teal). Tokens live in `frontend/src/index.css`.
 - Type: Bricolage Grotesque for headings and DM Sans for text, self-hosted through `@fontsource-variable`, so no font request leaves the app.
 - The guide: Gymly, a cartoon gym buddy, talks to the member in message bubbles (`HostSays` and `HostStage` in `components/Host.jsx`). His seven poses (welcome, wave, cheer, meal, dumbbell, clipboard, phone with QR code) were made with ChatGPT image generation for this project and saved as transparent WebP in `frontend/src/assets/host-*.webp`. `art.js` exports them as `HOST`.
-- Flows: sign up asks one question per screen (name, email, optional phone, password) with progress dashes at the top and the main button pinned to the bottom. A new member then goes to `/app/start`, a six-step setup (goal, sex and birthday, height and weight, activity, training days, meals and budget, food limits) that saves the profile with `PUT /api/profile` and requests both plans. If the weekly budget cannot cover the calories, the diet generator's lowest feasible cost sends the member back to the budget step with a suggested amount. Success screens are full blue with the guide celebrating.
+- Flows: sign up asks one question per screen (name, email, optional phone, password, then the 6-digit code from the email) with progress dashes at the top and the main button pinned to the bottom. A new member then goes to `/app/start`, a six-step setup (goal, sex and birthday, height and weight, activity, training days, meals and budget, food limits) that saves the profile with `PUT /api/profile` and requests both plans. If the weekly budget cannot cover the calories, the diet generator's lowest feasible cost sends the member back to the budget step with a suggested amount. Success screens are full blue with the guide celebrating.
 - The food assistant is a chat with Gymly: his messages are lavender bubbles with his face, the member's are blue.
 - The member home shows the week's check-ins, today's workout from the approved plan, rings for calories, protein and gym days, weight trend, BMI, today's planned meals with ticks for meals already logged, next lift targets and milestones. All of it comes from the existing API; `GET /api/dashboard/member` now also returns `week`, `workoutToday`, `sessionsThisWeek`, `body` and `totalCheckins`.
 
