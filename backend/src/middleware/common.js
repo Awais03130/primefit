@@ -14,6 +14,14 @@ export const authLimiter = rateLimit({
   handler: json429('Too many attempts. Wait 15 minutes and try again.'),
 });
 
+export const codeLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: RATE_LIMITS.codeChecksPer15Min,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  handler: json429('Too many code attempts. Wait 15 minutes and try again.'),
+});
+
 const perUser = (req) => String(req.user?._id || req.ip);
 
 export const parseLimiter = rateLimit({
@@ -76,7 +84,7 @@ export function errorHandler(err, _req, res, _next) {
   const status = err.status || 500;
   if (status >= 500) console.error('[error]', err.message);
   return res.status(status).json({
-    error: status >= 500 ? 'Something went wrong on the server. Try again.' : err.message,
+    error: status >= 500 && !err.expose ? 'Something went wrong on the server. Try again.' : err.message,
     ...(err.details ? { details: err.details } : {}),
   });
 }
