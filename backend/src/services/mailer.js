@@ -49,7 +49,7 @@ export function layout({ preheader = '', pose = 'avatar', say, title, body, cta,
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>${escapeHtml(title)}</title>
 <style>
-@media (max-width:620px){.px{padding-left:20px!important;padding-right:20px!important}.h1{font-size:24px!important}.btn{width:100%!important}.btn a{display:block!important;text-align:center!important}.say{font-size:15.5px!important}}
+@media (max-width:620px){.px{padding-left:20px!important;padding-right:20px!important}.h1{font-size:24px!important}.btn{width:100%!important}.btn a{display:block!important;text-align:center!important}.say{font-size:15.5px!important}.code{font-size:32px!important;letter-spacing:7px!important;padding-left:7px!important}}
 </style></head>
 <body style="margin:0;padding:0;background:#F5F6F2;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all">${escapeHtml(preheader)}</div>
@@ -130,19 +130,48 @@ export const templates = {
       cta: { label: 'Open MyPrimeFit', url: `${site()}/app` },
     }),
   }),
-  passwordReset: (name, url) => ({
-    subject: 'Reset your MyPrimeFit password',
+  signupCode: (name, code, minutes) => ({
+    subject: `${code} is your MyPrimeFit code`,
     html: layout({
-      preheader: 'Use this link to set a new password. It works for 30 minutes.',
+      preheader: `Enter ${code} to confirm your email. It works for ${minutes} minutes.`,
+      pose: 'welcome',
+      say: 'Almost there! Type this code and your account is ready.',
+      title: 'Confirm your email',
+      body: `<p style="margin:0">Hi ${escapeHtml(firstName(name))}, enter this code on the sign-up screen to confirm that this email is yours.</p>${codeBlock(code, minutes)}`,
+      note: 'If you did not create a MyPrimeFit account, you can ignore this email. Nothing happens without the code.',
+    }),
+  }),
+  loginCode: (name, code, minutes, device) => ({
+    subject: `${code} is your MyPrimeFit sign-in code`,
+    html: layout({
+      preheader: `Someone is signing in on ${device}. Enter ${code} if it was you.`,
+      pose: 'phone',
+      say: 'New browser? I just want to check it’s really you.',
+      title: 'Confirm it’s you',
+      body: `<p style="margin:0">Hi ${escapeHtml(firstName(name))}, your password was just used to sign in on a browser we have not seen before.</p>${box('Signing in on', escapeHtml(device))}${codeBlock(code, minutes)}<p style="margin:18px 0 0">After you enter it, this browser is remembered and will not ask again.</p>`,
+      note: `Not you? Your password may be known to someone else. <a href="${site()}/forgot-password" style="color:#2238FF;font-weight:700;text-decoration:none">Change your password</a> now.`,
+    }),
+  }),
+  resetCode: (name, code, minutes) => ({
+    subject: `${code} is your MyPrimeFit reset code`,
+    html: layout({
+      preheader: `Enter ${code} to set a new password. It works for ${minutes} minutes.`,
       pose: 'phone',
       say: 'Locked out? No problem, this takes a minute.',
       title: 'Reset your password',
-      body: `<p style="margin:0">Hi ${escapeHtml(firstName(name))}, use the button below to set a new password. The link works for 30 minutes.</p>`,
-      cta: { label: 'Set a new password', url },
+      body: `<p style="margin:0">Hi ${escapeHtml(firstName(name))}, enter this code on the reset screen, then pick a new password.</p>${codeBlock(code, minutes)}`,
       note: 'If you did not ask for this, you can ignore this email. Your password stays the same.',
     }),
   }),
 };
+
+/** The 6-digit code, large and easy to copy, with how long it works. */
+function codeBlock(code, minutes) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 0"><tr><td align="center" style="background:#EAEEFF;border-radius:18px;padding:20px 12px 16px">
+<div class="code" style="font-family:${DISPLAY};font-size:38px;line-height:1.1;font-weight:800;letter-spacing:10px;color:#14161F;padding-left:10px">${escapeHtml(code)}</div>
+<div style="margin:8px 0 0;font-family:${FONT};font-size:13.5px;color:#3A3D4A">Works for ${minutes} minutes. Never share it with anyone.</div>
+</td></tr></table>`;
+}
 
 let transporter;
 function transport() {
@@ -161,7 +190,9 @@ function transport() {
 }
 
 // Demo accounts use the reserved .demo domain, which has no inboxes.
-const isDemoAddress = (to) => /\.demo$/i.test(String(to || '').trim());
+export const isDemoAddress = (to) => /\.demo$/i.test(String(to || '').trim());
+
+export const mailConfigured = () => Boolean(env.mail.user && env.mail.appPassword);
 
 export async function sendEmail({ to, toName, type, subject, html, replyTo }) {
   if (!env.mail.user || !env.mail.appPassword) {
