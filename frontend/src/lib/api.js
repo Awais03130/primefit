@@ -21,6 +21,26 @@ export const tokenStore = {
   },
 };
 
+// Proof that this browser passed an email code. Kept after sign-out so the browser stays trusted.
+const DEVICE_KEY = 'primefit.device';
+export const deviceStore = {
+  get() {
+    try {
+      return localStorage.getItem(DEVICE_KEY);
+    } catch {
+      return null;
+    }
+  },
+  set(value) {
+    try {
+      if (value) localStorage.setItem(DEVICE_KEY, value);
+      else localStorage.removeItem(DEVICE_KEY);
+    } catch {
+      /* storage unavailable: this browser will be asked for a code next time */
+    }
+  },
+};
+
 export const api = axios.create({ baseURL: `${baseURL}/api`, timeout: 30000 });
 
 api.interceptors.request.use((config) => {

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { api, setUnauthorizedHandler, tokenStore } from './api.js';
+import { api, deviceStore, setUnauthorizedHandler, tokenStore } from './api.js';
 
 const AuthContext = createContext(null);
 
@@ -32,21 +32,41 @@ export function AuthProvider({ children }) {
       .finally(() => setReady(true));
   }, [logout]);
 
-  const login = useCallback(async (email, password) => {
-    const r = await api.post('/auth/login', { email, password });
-    tokenStore.set(r.data.token);
-    setUser(r.data.user);
-    return r.data.user;
+  /** Save a session the server just issued (and this browser's trust token, if any). */
+  const startSession = useCallback((data) => {
+    tokenStore.set(data.token);
+    if (data.deviceToken) deviceStore.set(data.deviceToken);
+    setUser(data.user);
+    return data.user;
   }, []);
 
-  const register = useCallback(async (payload) => {
-    const r = await api.post('/auth/register', payload);
-    tokenStore.set(r.data.token);
-    setUser(r.data.user);
-    return r.data.user;
-  }, []);
+  /**
+   * Returns { user } when signed in, or { needsCode, kind, email, challenge, retryIn }
+   * when the server emailed a code first (new browser, or email not confirmed yet).
+   */
+  const login = useCallback(
+    async (email, password) => {
+      const r = await api.post('/auth/login', { email, password, deviceToken: deviceStore.get() || undefined });
+      if (r.data.needsCode) return r.data;
+      return { user: startSession(r.data) };
+    },
+    [startSession],
+  );
 
-  const value = useMemo(() => ({ user, ready, login, register, logout, setUser }), [user, ready, login, register, logout]);
+  /** Creates the account and emails a code. Returns { needsCode, kind, email, challenge, retryIn }. */
+  const register = useCallback(async (payload) => (await api.post('/auth/register', payload)).data, []);
+
+  const verifyCode = useCallback(
+    async (challenge, code) => startSession((await api.post('/auth/verify-code', { challenge, code })).data),
+    [startSession],
+  );
+
+  const resendCode = useCallback(async (challenge) => (await api.post('/auth/resend-code', { challenge })).data.retryIn, []);
+
+  const value = useMemo(
+    () => ({ user, ready, login, register, verifyCode, resendCode, startSession, logout, setUser }),
+    [user, ready, login, register, verifyCode, resendCode, startSession, logout],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
