@@ -21,5 +21,21 @@ set('TZ', 'Asia/Karachi');
 set('EXECUTIONS_DATA_PRUNE', 'true');
 set('EXECUTIONS_DATA_MAX_AGE', '168');
 
+// Public address behind Hostinger's HTTPS proxy.
+set('N8N_HOST', 'n8n.myprimefit.online');
+set('N8N_PROTOCOL', 'https');
+set('WEBHOOK_URL', `https://${process.env.N8N_HOST}/`);
+set('N8N_PROXY_HOPS', '1');
+set('N8N_SECURE_COOKIE', 'true');
+
+// The MyPrimeFit workflows read these through $env. None of them is a secret;
+// PRIMEFIT_API_KEY is, and it is set only in Hostinger's environment variables.
+set('N8N_BLOCK_ENV_ACCESS_IN_NODE', 'false');
+set('NODE_FUNCTION_ALLOW_BUILTIN', 'crypto');
+set('PRIMEFIT_API_URL', 'https://api.myprimefit.online');
+set('APP_URL', 'https://myprimefit.online');
+set('GMAIL_USER', 'contactmyprimefit@gmail.com');
+set('MAIL_FROM_NAME', 'MyPrimeFit');
+
 process.argv.splice(2, 0, 'start');
 require('n8n/bin/n8n');
