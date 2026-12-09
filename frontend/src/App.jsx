@@ -4,7 +4,7 @@ import { useAuth, homeFor } from './lib/auth.jsx';
 import AppShell from './components/AppShell.jsx';
 import { Loading } from './components/ui.jsx';
 import Landing from './pages/public/Landing.jsx';
-import { Login, Register, ForgotPassword, ResetPassword } from './pages/public/Auth.jsx';
+import { Login, Register, ForgotPassword } from './pages/public/Auth.jsx';
 
 const MemberDashboard = lazy(() => import('./pages/member/Dashboard.jsx'));
 const LogMeal = lazy(() => import('./pages/member/LogMeal.jsx'));
@@ -59,7 +59,7 @@ export default function App() {
         <Route path="/login" element={<PublicOnly><Login /></PublicOnly>} />
         <Route path="/register" element={<PublicOnly><Register /></PublicOnly>} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/reset-password" element={<Navigate to="/forgot-password" replace />} />
 
         <Route path="/app/start" element={<RequireRole roles={['member']}><Onboarding /></RequireRole>} />
         <Route path="/app" element={<RequireRole roles={['member']}><AppShell /></RequireRole>}>
