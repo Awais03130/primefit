@@ -49,7 +49,7 @@ const REASON_LINES = [
 export function draftOutreachText(memberName, coachName, mainReason) {
   const line = REASON_LINES.find(([rx]) => rx.test(mainReason || ''))?.[1] || 'we wanted to check in on your progress';
   const first = memberName.split(' ')[0];
-  return `Hi ${first}, this is ${coachName} from PrimeFit. I noticed ${line}. Everything okay? Reply to this email or find me at the gym and we will adjust your plan together.`;
+  return `Hi ${first}, this is ${coachName} from MyPrimeFit. I noticed ${line}. Everything okay? Reply to this email or find me at the gym and we will adjust your plan together.`;
 }
 
 router.get(
@@ -87,6 +87,13 @@ router.patch(
 export async function triggerSend(msg) {
   const member = await User.findById(msg.memberId).lean();
   const coach = msg.coachId ? await User.findById(msg.coachId).lean() : null;
+  // Demo accounts use the reserved .demo domain, which has no inboxes.
+  if (/\.demo$/i.test(member?.email || '')) {
+    msg.status = 'failed';
+    msg.error = 'Demo account: there is no real inbox, so nothing was sent';
+    await msg.save();
+    return msg;
+  }
   if (!env.n8n.sendWebhookUrl) {
     msg.status = 'failed';
     msg.error = 'N8N_SEND_WEBHOOK_URL is not configured';
