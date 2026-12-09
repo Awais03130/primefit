@@ -141,7 +141,7 @@ export default function Foods() {
 
   return (
     <div>
-      <PageHeader title="Food database" description="Every calorie number in PrimeFit comes from this list. Values are per standard serving." actions={<button type="button" className="btn-primary" onClick={() => setEditing('new')}><Plus className="h-4 w-4" /> Add food</button>} />
+      <PageHeader title="Food database" description="Every calorie number in MyPrimeFit comes from this list. Values are per standard serving." actions={<button type="button" className="btn-primary" onClick={() => setEditing('new')}><Plus className="h-4 w-4" /> Add food</button>} />
       {unverifiedCount.data?.total > 0 && (
         <Notice tone="warn" className="mb-4">
           {unverifiedCount.data.total} foods came from the AI-drafted seed and are still unverified. Check the numbers and prices, then mark each one verified. Plans flag unverified foods for the coach.
