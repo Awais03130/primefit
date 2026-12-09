@@ -5,3 +5,6 @@ dist/
 infra/.env
 *.log
 .DS_Store
+
+# Ready-made demo data (contains password hashes). Local only.
+backend/seed/demo-data.json
