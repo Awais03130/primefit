@@ -1,0 +1,5358 @@
+[
+ {
+  "name": "Roti (chapati)",
+  "aliases": [
+   "roti",
+   "rotee",
+   "chapati",
+   "chapatti",
+   "phulka",
+   "روٹی"
+  ],
+  "category": "bread",
+  "servingDescription": "1 roti",
+  "servingGrams": 40.0,
+  "calories": 120.0,
+  "protein": 3.5,
+  "carbs": 24.0,
+  "fat": 1.0,
+  "pricePKR": 25.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Tandoori roti",
+  "aliases": [
+   "tandoori roti",
+   "tandoor roti",
+   "khamiri roti"
+  ],
+  "category": "bread",
+  "servingDescription": "1 roti",
+  "servingGrams": 90.0,
+  "calories": 260.0,
+  "protein": 8.0,
+  "carbs": 52.0,
+  "fat": 1.5,
+  "pricePKR": 30.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Naan",
+  "aliases": [
+   "naan",
+   "nan",
+   "plain naan",
+   "نان"
+  ],
+  "category": "bread",
+  "servingDescription": "1 naan",
+  "servingGrams": 100.0,
+  "calories": 290.0,
+  "protein": 9.0,
+  "carbs": 50.0,
+  "fat": 6.0,
+  "pricePKR": 40.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Roghni naan",
+  "aliases": [
+   "roghni naan",
+   "roghani naan"
+  ],
+  "category": "bread",
+  "servingDescription": "1 naan",
+  "servingGrams": 120.0,
+  "calories": 380.0,
+  "protein": 10.0,
+  "carbs": 55.0,
+  "fat": 13.0,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Garlic naan",
+  "aliases": [
+   "garlic naan",
+   "lehsan naan"
+  ],
+  "category": "bread",
+  "servingDescription": "1 naan",
+  "servingGrams": 110.0,
+  "calories": 330.0,
+  "protein": 9.0,
+  "carbs": 52.0,
+  "fat": 9.0,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Plain paratha",
+  "aliases": [
+   "paratha",
+   "parontha",
+   "prattha",
+   "پراٹھا"
+  ],
+  "category": "bread",
+  "servingDescription": "1 paratha",
+  "servingGrams": 100.0,
+  "calories": 300.0,
+  "protein": 6.0,
+  "carbs": 38.0,
+  "fat": 14.0,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Aloo paratha",
+  "aliases": [
+   "aloo paratha",
+   "alu paratha",
+   "potato paratha"
+  ],
+  "category": "bread",
+  "servingDescription": "1 paratha",
+  "servingGrams": 150.0,
+  "calories": 330.0,
+  "protein": 7.0,
+  "carbs": 45.0,
+  "fat": 14.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Lachha paratha",
+  "aliases": [
+   "lachha paratha",
+   "lacha paratha"
+  ],
+  "category": "bread",
+  "servingDescription": "1 paratha",
+  "servingGrams": 100.0,
+  "calories": 330.0,
+  "protein": 6.0,
+  "carbs": 38.0,
+  "fat": 17.0,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Puri",
+  "aliases": [
+   "puri",
+   "poori"
+  ],
+  "category": "bread",
+  "servingDescription": "1 puri",
+  "servingGrams": 30.0,
+  "calories": 100.0,
+  "protein": 2.0,
+  "carbs": 12.0,
+  "fat": 5.0,
+  "pricePKR": 15.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Whole wheat bread slice",
+  "aliases": [
+   "brown bread",
+   "whole wheat bread",
+   "atta bread"
+  ],
+  "category": "bread",
+  "servingDescription": "1 slice",
+  "servingGrams": 30.0,
+  "calories": 75.0,
+  "protein": 3.0,
+  "carbs": 13.0,
+  "fat": 1.0,
+  "pricePKR": 15.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "White bread slice",
+  "aliases": [
+   "bread",
+   "double roti",
+   "white bread",
+   "slice"
+  ],
+  "category": "bread",
+  "servingDescription": "1 slice",
+  "servingGrams": 30.0,
+  "calories": 80.0,
+  "protein": 2.5,
+  "carbs": 15.0,
+  "fat": 1.0,
+  "pricePKR": 12.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Bun",
+  "aliases": [
+   "bun",
+   "burger bun"
+  ],
+  "category": "bread",
+  "servingDescription": "1 bun",
+  "servingGrams": 60.0,
+  "calories": 170.0,
+  "protein": 5.0,
+  "carbs": 30.0,
+  "fat": 3.0,
+  "pricePKR": 30.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Kulcha",
+  "aliases": [
+   "kulcha"
+  ],
+  "category": "bread",
+  "servingDescription": "1 kulcha",
+  "servingGrams": 100.0,
+  "calories": 300.0,
+  "protein": 9.0,
+  "carbs": 52.0,
+  "fat": 6.0,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Missi roti",
+  "aliases": [
+   "missi roti",
+   "besan roti"
+  ],
+  "category": "bread",
+  "servingDescription": "1 roti",
+  "servingGrams": 60.0,
+  "calories": 170.0,
+  "protein": 6.0,
+  "carbs": 26.0,
+  "fat": 4.0,
+  "pricePKR": 35.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Makai ki roti",
+  "aliases": [
+   "makai roti",
+   "makki ki roti",
+   "corn roti"
+  ],
+  "category": "bread",
+  "servingDescription": "1 roti",
+  "servingGrams": 70.0,
+  "calories": 190.0,
+  "protein": 4.0,
+  "carbs": 32.0,
+  "fat": 5.0,
+  "pricePKR": 40.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Rusk",
+  "aliases": [
+   "rusk",
+   "russ"
+  ],
+  "category": "bread",
+  "servingDescription": "2 pieces",
+  "servingGrams": 25.0,
+  "calories": 105.0,
+  "protein": 3.0,
+  "carbs": 18.0,
+  "fat": 2.0,
+  "pricePKR": 20.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Plain rice",
+  "aliases": [
+   "rice",
+   "chawal",
+   "chaawal",
+   "plain rice",
+   "boiled rice",
+   "white rice",
+   "چاول"
+  ],
+  "category": "rice",
+  "servingDescription": "1 cup cooked",
+  "servingGrams": 160.0,
+  "calories": 205.0,
+  "protein": 4.2,
+  "carbs": 45.0,
+  "fat": 0.4,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Brown rice",
+  "aliases": [
+   "brown rice",
+   "brown chawal"
+  ],
+  "category": "rice",
+  "servingDescription": "1 cup cooked",
+  "servingGrams": 195.0,
+  "calories": 215.0,
+  "protein": 5.0,
+  "carbs": 45.0,
+  "fat": 1.8,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Zeera rice",
+  "aliases": [
+   "zeera rice",
+   "jeera rice",
+   "zeera chawal"
+  ],
+  "category": "rice",
+  "servingDescription": "1 cup",
+  "servingGrams": 170.0,
+  "calories": 260.0,
+  "protein": 4.5,
+  "carbs": 46.0,
+  "fat": 6.0,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken biryani",
+  "aliases": [
+   "biryani",
+   "chicken biryani",
+   "biryaani",
+   "بریانی"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 350.0,
+  "calories": 650.0,
+  "protein": 30.0,
+  "carbs": 75.0,
+  "fat": 24.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Beef biryani",
+  "aliases": [
+   "beef biryani"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 350.0,
+  "calories": 700.0,
+  "protein": 32.0,
+  "carbs": 74.0,
+  "fat": 30.0,
+  "pricePKR": 380.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Mutton biryani",
+  "aliases": [
+   "mutton biryani"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 350.0,
+  "calories": 720.0,
+  "protein": 30.0,
+  "carbs": 74.0,
+  "fat": 32.0,
+  "pricePKR": 550.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Sindhi biryani",
+  "aliases": [
+   "sindhi biryani"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 350.0,
+  "calories": 680.0,
+  "protein": 29.0,
+  "carbs": 76.0,
+  "fat": 28.0,
+  "pricePKR": 380.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Vegetable biryani",
+  "aliases": [
+   "veg biryani",
+   "vegetable biryani",
+   "sabzi biryani"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 300.0,
+  "calories": 480.0,
+  "protein": 10.0,
+  "carbs": 72.0,
+  "fat": 16.0,
+  "pricePKR": 220.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken pulao",
+  "aliases": [
+   "pulao",
+   "chicken pulao",
+   "yakhni pulao",
+   "pilau"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 350.0,
+  "calories": 600.0,
+  "protein": 28.0,
+  "carbs": 72.0,
+  "fat": 20.0,
+  "pricePKR": 320.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Beef pulao",
+  "aliases": [
+   "beef pulao",
+   "beef yakhni pulao"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 350.0,
+  "calories": 640.0,
+  "protein": 30.0,
+  "carbs": 70.0,
+  "fat": 25.0,
+  "pricePKR": 340.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Matar pulao",
+  "aliases": [
+   "matar pulao",
+   "peas pulao"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 300.0,
+  "calories": 420.0,
+  "protein": 9.0,
+  "carbs": 70.0,
+  "fat": 11.0,
+  "pricePKR": 180.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Daal chawal",
+  "aliases": [
+   "daal chawal",
+   "dal chawal",
+   "daal chaawal",
+   "dal rice",
+   "daal rice"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 350.0,
+  "calories": 480.0,
+  "protein": 16.0,
+  "carbs": 82.0,
+  "fat": 9.0,
+  "pricePKR": 180.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Khichdi",
+  "aliases": [
+   "khichdi",
+   "khichri",
+   "khichuri"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 bowl",
+  "servingGrams": 250.0,
+  "calories": 300.0,
+  "protein": 10.0,
+  "carbs": 50.0,
+  "fat": 7.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Kadhi chawal",
+  "aliases": [
+   "kadhi chawal",
+   "karhi chawal"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 350.0,
+  "calories": 520.0,
+  "protein": 13.0,
+  "carbs": 75.0,
+  "fat": 18.0,
+  "pricePKR": 200.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chana pulao",
+  "aliases": [
+   "chana pulao",
+   "chane wale chawal"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 300.0,
+  "calories": 450.0,
+  "protein": 12.0,
+  "carbs": 72.0,
+  "fat": 12.0,
+  "pricePKR": 180.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Rajma chawal",
+  "aliases": [
+   "rajma chawal",
+   "lobia chawal"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 350.0,
+  "calories": 500.0,
+  "protein": 17.0,
+  "carbs": 85.0,
+  "fat": 9.0,
+  "pricePKR": 200.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Egg fried rice",
+  "aliases": [
+   "egg fried rice",
+   "fried rice"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "1 plate",
+  "servingGrams": 300.0,
+  "calories": 520.0,
+  "protein": 15.0,
+  "carbs": 70.0,
+  "fat": 18.0,
+  "pricePKR": 300.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Daal mash",
+  "aliases": [
+   "daal mash",
+   "maash ki daal",
+   "urad dal",
+   "mash daal"
+  ],
+  "category": "daal",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 260.0,
+  "protein": 13.0,
+  "carbs": 30.0,
+  "fat": 10.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Daal chana",
+  "aliases": [
+   "daal chana",
+   "chana daal",
+   "chane ki daal"
+  ],
+  "category": "daal",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 270.0,
+  "protein": 14.0,
+  "carbs": 36.0,
+  "fat": 8.0,
+  "pricePKR": 110.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Daal masoor",
+  "aliases": [
+   "daal masoor",
+   "masoor daal",
+   "lal daal",
+   "red lentils"
+  ],
+  "category": "daal",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 220.0,
+  "protein": 13.0,
+  "carbs": 30.0,
+  "fat": 6.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Daal moong",
+  "aliases": [
+   "daal moong",
+   "moong daal",
+   "yellow daal"
+  ],
+  "category": "daal",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 210.0,
+  "protein": 13.0,
+  "carbs": 30.0,
+  "fat": 4.5,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Mix daal",
+  "aliases": [
+   "mix daal",
+   "daal",
+   "dal",
+   "lentils",
+   "دال"
+  ],
+  "category": "daal",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 240.0,
+  "protein": 14.0,
+  "carbs": 32.0,
+  "fat": 7.0,
+  "pricePKR": 110.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Daal makhani",
+  "aliases": [
+   "daal makhani",
+   "dal makhani"
+  ],
+  "category": "daal",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 330.0,
+  "protein": 12.0,
+  "carbs": 30.0,
+  "fat": 18.0,
+  "pricePKR": 180.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chana masala",
+  "aliases": [
+   "cholay",
+   "chole",
+   "chana masala",
+   "channay",
+   "chanay"
+  ],
+  "category": "daal",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 280.0,
+  "protein": 12.0,
+  "carbs": 38.0,
+  "fat": 9.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Lobia",
+  "aliases": [
+   "lobia",
+   "red beans",
+   "lobiya"
+  ],
+  "category": "daal",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 250.0,
+  "protein": 13.0,
+  "carbs": 38.0,
+  "fat": 6.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Rajma",
+  "aliases": [
+   "rajma",
+   "kidney beans"
+  ],
+  "category": "daal",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 250.0,
+  "protein": 13.0,
+  "carbs": 36.0,
+  "fat": 6.0,
+  "pricePKR": 130.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Kadhi pakora",
+  "aliases": [
+   "kadhi",
+   "karhi",
+   "kadhi pakora"
+  ],
+  "category": "daal",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 260.0,
+  "protein": 8.0,
+  "carbs": 18.0,
+  "fat": 17.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Aloo gobi",
+  "aliases": [
+   "aloo gobi",
+   "alu gobhi",
+   "gobi aloo"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 200.0,
+  "protein": 5.0,
+  "carbs": 26.0,
+  "fat": 9.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Aloo palak",
+  "aliases": [
+   "aloo palak",
+   "palak aloo"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 180.0,
+  "protein": 5.0,
+  "carbs": 22.0,
+  "fat": 8.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Sarson ka saag",
+  "aliases": [
+   "saag",
+   "sarson ka saag",
+   "palak saag"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 180.0,
+  "protein": 6.0,
+  "carbs": 14.0,
+  "fat": 12.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Bhindi masala",
+  "aliases": [
+   "bhindi",
+   "bhindi masala",
+   "okra",
+   "bhindi ki sabzi"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 190.0,
+  "protein": 4.0,
+  "carbs": 16.0,
+  "fat": 13.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Mix sabzi",
+  "aliases": [
+   "mix sabzi",
+   "sabzi",
+   "mixed vegetables",
+   "سبزی"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 170.0,
+  "protein": 5.0,
+  "carbs": 20.0,
+  "fat": 8.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Aloo matar",
+  "aliases": [
+   "aloo matar",
+   "alu matar",
+   "matar aloo"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 230.0,
+  "protein": 6.0,
+  "carbs": 30.0,
+  "fat": 10.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Karela",
+  "aliases": [
+   "karela",
+   "karelay",
+   "bitter gourd"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 160.0,
+  "protein": 4.0,
+  "carbs": 14.0,
+  "fat": 10.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Baingan bharta",
+  "aliases": [
+   "baingan",
+   "baingan bharta",
+   "bengan"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 170.0,
+  "protein": 4.0,
+  "carbs": 14.0,
+  "fat": 11.0,
+  "pricePKR": 110.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Tinda",
+  "aliases": [
+   "tinda",
+   "tinday"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 130.0,
+  "protein": 3.0,
+  "carbs": 12.0,
+  "fat": 8.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Lauki",
+  "aliases": [
+   "lauki",
+   "ghiya",
+   "kaddu ghiya",
+   "bottle gourd"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 120.0,
+  "protein": 3.0,
+  "carbs": 12.0,
+  "fat": 7.0,
+  "pricePKR": 90.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Shimla mirch aloo",
+  "aliases": [
+   "shimla mirch",
+   "capsicum aloo"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 180.0,
+  "protein": 4.0,
+  "carbs": 22.0,
+  "fat": 9.0,
+  "pricePKR": 110.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Palak paneer",
+  "aliases": [
+   "palak paneer",
+   "spinach paneer"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 300.0,
+  "protein": 14.0,
+  "carbs": 10.0,
+  "fat": 23.0,
+  "pricePKR": 220.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Matar paneer",
+  "aliases": [
+   "matar paneer"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 320.0,
+  "protein": 14.0,
+  "carbs": 18.0,
+  "fat": 22.0,
+  "pricePKR": 220.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Aloo bhujia",
+  "aliases": [
+   "aloo bhujia",
+   "aloo ki bhujia",
+   "aloo fry"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 260.0,
+  "protein": 4.0,
+  "carbs": 34.0,
+  "fat": 12.0,
+  "pricePKR": 90.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Gajar matar",
+  "aliases": [
+   "gajar matar",
+   "carrot peas"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 160.0,
+  "protein": 5.0,
+  "carbs": 22.0,
+  "fat": 6.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Dum aloo",
+  "aliases": [
+   "dum aloo",
+   "aloo dum"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 260.0,
+  "protein": 4.0,
+  "carbs": 30.0,
+  "fat": 14.0,
+  "pricePKR": 110.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Mushroom masala",
+  "aliases": [
+   "mushroom",
+   "mushroom masala"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 150.0,
+  "protein": 6.0,
+  "carbs": 10.0,
+  "fat": 10.0,
+  "pricePKR": 200.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Kaddu",
+  "aliases": [
+   "kaddu",
+   "pumpkin"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 140.0,
+  "protein": 2.0,
+  "carbs": 18.0,
+  "fat": 7.0,
+  "pricePKR": 90.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken karahi",
+  "aliases": [
+   "chicken karahi",
+   "karahi",
+   "kadai chicken",
+   "کڑاہی"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 380.0,
+  "protein": 30.0,
+  "carbs": 8.0,
+  "fat": 25.0,
+  "pricePKR": 400.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken salan",
+  "aliases": [
+   "chicken curry",
+   "chicken salan",
+   "murgh salan",
+   "chicken shorba"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 300.0,
+  "protein": 26.0,
+  "carbs": 8.0,
+  "fat": 18.0,
+  "pricePKR": 300.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken handi",
+  "aliases": [
+   "chicken handi",
+   "handi"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 400.0,
+  "protein": 28.0,
+  "carbs": 8.0,
+  "fat": 28.0,
+  "pricePKR": 450.0,
+  "dietTags": [
+   "halal",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken tikka",
+  "aliases": [
+   "chicken tikka",
+   "tikka"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 leg piece",
+  "servingGrams": 150.0,
+  "calories": 250.0,
+  "protein": 32.0,
+  "carbs": 4.0,
+  "fat": 12.0,
+  "pricePKR": 300.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken boti",
+  "aliases": [
+   "chicken boti",
+   "boti"
+  ],
+  "category": "chicken",
+  "servingDescription": "6 pieces",
+  "servingGrams": 120.0,
+  "calories": 220.0,
+  "protein": 30.0,
+  "carbs": 3.0,
+  "fat": 10.0,
+  "pricePKR": 300.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Grilled chicken breast",
+  "aliases": [
+   "grilled chicken",
+   "chicken breast grilled"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 breast",
+  "servingGrams": 150.0,
+  "calories": 250.0,
+  "protein": 46.0,
+  "carbs": 0.0,
+  "fat": 6.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Boiled chicken breast",
+  "aliases": [
+   "boiled chicken",
+   "chicken breast",
+   "ubla chicken"
+  ],
+  "category": "chicken",
+  "servingDescription": "100 g",
+  "servingGrams": 100.0,
+  "calories": 165.0,
+  "protein": 31.0,
+  "carbs": 0.0,
+  "fat": 3.6,
+  "pricePKR": 180.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken qorma",
+  "aliases": [
+   "chicken qorma",
+   "chicken korma",
+   "qorma"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 400.0,
+  "protein": 26.0,
+  "carbs": 10.0,
+  "fat": 29.0,
+  "pricePKR": 380.0,
+  "dietTags": [
+   "halal",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken jalfrezi",
+  "aliases": [
+   "jalfrezi",
+   "chicken jalfrezi"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 320.0,
+  "protein": 28.0,
+  "carbs": 10.0,
+  "fat": 18.0,
+  "pricePKR": 380.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "White chicken karahi",
+  "aliases": [
+   "white karahi",
+   "chicken white karahi"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 420.0,
+  "protein": 28.0,
+  "carbs": 6.0,
+  "fat": 32.0,
+  "pricePKR": 450.0,
+  "dietTags": [
+   "halal",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken haleem",
+  "aliases": [
+   "chicken haleem"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 bowl",
+  "servingGrams": 250.0,
+  "calories": 350.0,
+  "protein": 22.0,
+  "carbs": 35.0,
+  "fat": 13.0,
+  "pricePKR": 250.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken shashlik",
+  "aliases": [
+   "shashlik",
+   "chicken shashlik"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 plate",
+  "servingGrams": 200.0,
+  "calories": 280.0,
+  "protein": 26.0,
+  "carbs": 14.0,
+  "fat": 12.0,
+  "pricePKR": 380.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Butter chicken",
+  "aliases": [
+   "butter chicken",
+   "murgh makhani"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 430.0,
+  "protein": 27.0,
+  "carbs": 12.0,
+  "fat": 30.0,
+  "pricePKR": 450.0,
+  "dietTags": [
+   "halal",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken malai boti",
+  "aliases": [
+   "malai boti",
+   "chicken malai boti"
+  ],
+  "category": "chicken",
+  "servingDescription": "6 pieces",
+  "servingGrams": 120.0,
+  "calories": 260.0,
+  "protein": 28.0,
+  "carbs": 3.0,
+  "fat": 15.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken achari",
+  "aliases": [
+   "achari chicken",
+   "chicken achar gosht"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 330.0,
+  "protein": 27.0,
+  "carbs": 8.0,
+  "fat": 21.0,
+  "pricePKR": 380.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken palak",
+  "aliases": [
+   "chicken palak",
+   "palak chicken"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 300.0,
+  "protein": 26.0,
+  "carbs": 8.0,
+  "fat": 18.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Mutton karahi",
+  "aliases": [
+   "mutton karahi",
+   "gosht karahi"
+  ],
+  "category": "mutton",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 480.0,
+  "protein": 30.0,
+  "carbs": 6.0,
+  "fat": 37.0,
+  "pricePKR": 900.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Mutton qorma",
+  "aliases": [
+   "mutton qorma",
+   "mutton korma"
+  ],
+  "category": "mutton",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 480.0,
+  "protein": 28.0,
+  "carbs": 10.0,
+  "fat": 36.0,
+  "pricePKR": 850.0,
+  "dietTags": [
+   "halal",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Mutton paye",
+  "aliases": [
+   "paye",
+   "mutton paye",
+   "trotters"
+  ],
+  "category": "mutton",
+  "servingDescription": "1 bowl",
+  "servingGrams": 250.0,
+  "calories": 400.0,
+  "protein": 22.0,
+  "carbs": 6.0,
+  "fat": 32.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Daal gosht",
+  "aliases": [
+   "daal gosht",
+   "dal gosht"
+  ],
+  "category": "mutton",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 330.0,
+  "protein": 22.0,
+  "carbs": 20.0,
+  "fat": 18.0,
+  "pricePKR": 400.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Aloo gosht",
+  "aliases": [
+   "aloo gosht",
+   "alu gosht"
+  ],
+  "category": "mutton",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 360.0,
+  "protein": 22.0,
+  "carbs": 16.0,
+  "fat": 23.0,
+  "pricePKR": 500.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Mutton chops",
+  "aliases": [
+   "mutton chops",
+   "chaanp"
+  ],
+  "category": "mutton",
+  "servingDescription": "2 pieces",
+  "servingGrams": 150.0,
+  "calories": 380.0,
+  "protein": 30.0,
+  "carbs": 4.0,
+  "fat": 27.0,
+  "pricePKR": 800.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Mutton nihari",
+  "aliases": [
+   "mutton nihari"
+  ],
+  "category": "mutton",
+  "servingDescription": "1 bowl",
+  "servingGrams": 250.0,
+  "calories": 540.0,
+  "protein": 30.0,
+  "carbs": 12.0,
+  "fat": 41.0,
+  "pricePKR": 700.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Beef nihari",
+  "aliases": [
+   "nihari",
+   "beef nihari",
+   "نہاری"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl",
+  "servingGrams": 250.0,
+  "calories": 520.0,
+  "protein": 32.0,
+  "carbs": 12.0,
+  "fat": 38.0,
+  "pricePKR": 450.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Beef haleem",
+  "aliases": [
+   "haleem",
+   "beef haleem",
+   "daleem",
+   "حلیم"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl",
+  "servingGrams": 250.0,
+  "calories": 380.0,
+  "protein": 24.0,
+  "carbs": 34.0,
+  "fat": 16.0,
+  "pricePKR": 300.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Beef qorma",
+  "aliases": [
+   "beef qorma",
+   "beef korma"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 440.0,
+  "protein": 30.0,
+  "carbs": 10.0,
+  "fat": 31.0,
+  "pricePKR": 500.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Beef aloo gosht",
+  "aliases": [
+   "beef aloo gosht",
+   "beef salan",
+   "gosht"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 340.0,
+  "protein": 24.0,
+  "carbs": 16.0,
+  "fat": 20.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Beef karahi",
+  "aliases": [
+   "beef karahi"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 420.0,
+  "protein": 32.0,
+  "carbs": 6.0,
+  "fat": 30.0,
+  "pricePKR": 550.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Beef paye",
+  "aliases": [
+   "beef paye"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl",
+  "servingGrams": 250.0,
+  "calories": 420.0,
+  "protein": 24.0,
+  "carbs": 5.0,
+  "fat": 34.0,
+  "pricePKR": 300.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Kofta curry",
+  "aliases": [
+   "kofta",
+   "koftay",
+   "kofta curry"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 400.0,
+  "protein": 22.0,
+  "carbs": 12.0,
+  "fat": 29.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Keema",
+  "aliases": [
+   "keema",
+   "qeema",
+   "mince",
+   "qeema salan"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 380.0,
+  "protein": 30.0,
+  "carbs": 8.0,
+  "fat": 26.0,
+  "pricePKR": 400.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Keema matar",
+  "aliases": [
+   "keema matar",
+   "qeema matar"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 350.0,
+  "protein": 26.0,
+  "carbs": 14.0,
+  "fat": 21.0,
+  "pricePKR": 380.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Bhuna gosht",
+  "aliases": [
+   "bhuna gosht",
+   "bhuna beef"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 420.0,
+  "protein": 32.0,
+  "carbs": 8.0,
+  "fat": 29.0,
+  "pricePKR": 500.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Grilled beef steak",
+  "aliases": [
+   "steak",
+   "beef steak"
+  ],
+  "category": "beef",
+  "servingDescription": "1 steak",
+  "servingGrams": 150.0,
+  "calories": 300.0,
+  "protein": 40.0,
+  "carbs": 0.0,
+  "fat": 15.0,
+  "pricePKR": 600.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Fried fish",
+  "aliases": [
+   "fried fish",
+   "lahori fish",
+   "machli",
+   "machhli"
+  ],
+  "category": "fish",
+  "servingDescription": "1 piece",
+  "servingGrams": 150.0,
+  "calories": 350.0,
+  "protein": 28.0,
+  "carbs": 14.0,
+  "fat": 20.0,
+  "pricePKR": 450.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Fish curry",
+  "aliases": [
+   "fish curry",
+   "machli salan"
+  ],
+  "category": "fish",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 280.0,
+  "protein": 26.0,
+  "carbs": 8.0,
+  "fat": 16.0,
+  "pricePKR": 450.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Grilled fish",
+  "aliases": [
+   "grilled fish",
+   "fish tikka"
+  ],
+  "category": "fish",
+  "servingDescription": "1 piece",
+  "servingGrams": 150.0,
+  "calories": 220.0,
+  "protein": 34.0,
+  "carbs": 0.0,
+  "fat": 9.0,
+  "pricePKR": 500.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Prawn karahi",
+  "aliases": [
+   "prawns",
+   "jhinga",
+   "prawn karahi"
+  ],
+  "category": "fish",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 300.0,
+  "protein": 30.0,
+  "carbs": 8.0,
+  "fat": 16.0,
+  "pricePKR": 800.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Canned tuna",
+  "aliases": [
+   "tuna",
+   "tuna fish"
+  ],
+  "category": "fish",
+  "servingDescription": "100 g",
+  "servingGrams": 100.0,
+  "calories": 130.0,
+  "protein": 28.0,
+  "carbs": 0.0,
+  "fat": 1.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Beef seekh kebab",
+  "aliases": [
+   "seekh kebab",
+   "seekh kabab",
+   "beef seekh"
+  ],
+  "category": "kebab",
+  "servingDescription": "2 pieces",
+  "servingGrams": 100.0,
+  "calories": 260.0,
+  "protein": 18.0,
+  "carbs": 4.0,
+  "fat": 19.0,
+  "pricePKR": 220.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken seekh kebab",
+  "aliases": [
+   "chicken seekh kebab",
+   "chicken seekh"
+  ],
+  "category": "kebab",
+  "servingDescription": "2 pieces",
+  "servingGrams": 100.0,
+  "calories": 210.0,
+  "protein": 20.0,
+  "carbs": 4.0,
+  "fat": 12.0,
+  "pricePKR": 220.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Shami kebab",
+  "aliases": [
+   "shami kebab",
+   "shami kabab"
+  ],
+  "category": "kebab",
+  "servingDescription": "1 piece",
+  "servingGrams": 60.0,
+  "calories": 150.0,
+  "protein": 9.0,
+  "carbs": 8.0,
+  "fat": 9.0,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chapli kebab",
+  "aliases": [
+   "chapli kebab",
+   "chappal kabab"
+  ],
+  "category": "kebab",
+  "servingDescription": "1 piece",
+  "servingGrams": 120.0,
+  "calories": 380.0,
+  "protein": 22.0,
+  "carbs": 10.0,
+  "fat": 28.0,
+  "pricePKR": 300.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Gola kebab",
+  "aliases": [
+   "gola kebab"
+  ],
+  "category": "kebab",
+  "servingDescription": "100 g",
+  "servingGrams": 100.0,
+  "calories": 280.0,
+  "protein": 20.0,
+  "carbs": 4.0,
+  "fat": 21.0,
+  "pricePKR": 300.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Reshmi kebab",
+  "aliases": [
+   "reshmi kebab"
+  ],
+  "category": "kebab",
+  "servingDescription": "2 pieces",
+  "servingGrams": 100.0,
+  "calories": 230.0,
+  "protein": 22.0,
+  "carbs": 3.0,
+  "fat": 14.0,
+  "pricePKR": 280.0,
+  "dietTags": [
+   "halal",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Beef tikka boti",
+  "aliases": [
+   "beef boti",
+   "tikka boti"
+  ],
+  "category": "kebab",
+  "servingDescription": "6 pieces",
+  "servingGrams": 100.0,
+  "calories": 220.0,
+  "protein": 26.0,
+  "carbs": 3.0,
+  "fat": 12.0,
+  "pricePKR": 300.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken chapli kebab",
+  "aliases": [
+   "chicken chapli kebab"
+  ],
+  "category": "kebab",
+  "servingDescription": "1 piece",
+  "servingGrams": 120.0,
+  "calories": 300.0,
+  "protein": 24.0,
+  "carbs": 10.0,
+  "fat": 18.0,
+  "pricePKR": 280.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Mutton seekh kebab",
+  "aliases": [
+   "mutton seekh"
+  ],
+  "category": "kebab",
+  "servingDescription": "2 pieces",
+  "servingGrams": 100.0,
+  "calories": 290.0,
+  "protein": 18.0,
+  "carbs": 4.0,
+  "fat": 23.0,
+  "pricePKR": 400.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken shami kebab",
+  "aliases": [
+   "chicken shami"
+  ],
+  "category": "kebab",
+  "servingDescription": "1 piece",
+  "servingGrams": 60.0,
+  "calories": 130.0,
+  "protein": 10.0,
+  "carbs": 8.0,
+  "fat": 6.0,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Boiled egg",
+  "aliases": [
+   "egg",
+   "anda",
+   "boiled egg",
+   "ubla anda",
+   "انڈا"
+  ],
+  "category": "egg",
+  "servingDescription": "1 egg",
+  "servingGrams": 50.0,
+  "calories": 78.0,
+  "protein": 6.3,
+  "carbs": 0.6,
+  "fat": 5.3,
+  "pricePKR": 35.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Fried egg",
+  "aliases": [
+   "fried egg",
+   "half fry",
+   "fry anda"
+  ],
+  "category": "egg",
+  "servingDescription": "1 egg",
+  "servingGrams": 50.0,
+  "calories": 110.0,
+  "protein": 6.3,
+  "carbs": 0.5,
+  "fat": 9.0,
+  "pricePKR": 45.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Omelette",
+  "aliases": [
+   "omelette",
+   "omelet",
+   "amlet",
+   "anda amlet"
+  ],
+  "category": "egg",
+  "servingDescription": "2-egg omelette",
+  "servingGrams": 120.0,
+  "calories": 220.0,
+  "protein": 13.0,
+  "carbs": 3.0,
+  "fat": 17.0,
+  "pricePKR": 90.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Anda paratha",
+  "aliases": [
+   "anda paratha",
+   "egg paratha"
+  ],
+  "category": "egg",
+  "servingDescription": "1 paratha",
+  "servingGrams": 180.0,
+  "calories": 450.0,
+  "protein": 14.0,
+  "carbs": 40.0,
+  "fat": 26.0,
+  "pricePKR": 130.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Egg whites",
+  "aliases": [
+   "egg white",
+   "egg whites",
+   "safedi"
+  ],
+  "category": "egg",
+  "servingDescription": "3 whites",
+  "servingGrams": 100.0,
+  "calories": 52.0,
+  "protein": 11.0,
+  "carbs": 0.7,
+  "fat": 0.2,
+  "pricePKR": 105.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Egg bhurji",
+  "aliases": [
+   "bhurji",
+   "anda bhurji",
+   "scrambled eggs"
+  ],
+  "category": "egg",
+  "servingDescription": "2 eggs",
+  "servingGrams": 120.0,
+  "calories": 230.0,
+  "protein": 13.0,
+  "carbs": 4.0,
+  "fat": 18.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Masala omelette",
+  "aliases": [
+   "masala omelette",
+   "desi omelette"
+  ],
+  "category": "egg",
+  "servingDescription": "2-egg omelette",
+  "servingGrams": 140.0,
+  "calories": 250.0,
+  "protein": 13.0,
+  "carbs": 6.0,
+  "fat": 19.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Milk",
+  "aliases": [
+   "milk",
+   "doodh",
+   "full cream milk",
+   "دودھ"
+  ],
+  "category": "dairy",
+  "servingDescription": "1 glass (250 ml)",
+  "servingGrams": 250.0,
+  "calories": 160.0,
+  "protein": 8.0,
+  "carbs": 12.0,
+  "fat": 9.0,
+  "pricePKR": 70.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Low fat milk",
+  "aliases": [
+   "low fat milk",
+   "skimmed milk"
+  ],
+  "category": "dairy",
+  "servingDescription": "1 glass (250 ml)",
+  "servingGrams": 250.0,
+  "calories": 110.0,
+  "protein": 8.5,
+  "carbs": 12.0,
+  "fat": 2.5,
+  "pricePKR": 90.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Yogurt",
+  "aliases": [
+   "dahi",
+   "yogurt",
+   "yoghurt",
+   "curd",
+   "دہی"
+  ],
+  "category": "dairy",
+  "servingDescription": "1 cup",
+  "servingGrams": 200.0,
+  "calories": 120.0,
+  "protein": 7.0,
+  "carbs": 9.0,
+  "fat": 6.5,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Low fat yogurt",
+  "aliases": [
+   "low fat dahi",
+   "low fat yogurt"
+  ],
+  "category": "dairy",
+  "servingDescription": "1 cup",
+  "servingGrams": 200.0,
+  "calories": 100.0,
+  "protein": 10.0,
+  "carbs": 12.0,
+  "fat": 1.5,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Raita",
+  "aliases": [
+   "raita",
+   "raeta",
+   "kheera raita"
+  ],
+  "category": "dairy",
+  "servingDescription": "1 bowl",
+  "servingGrams": 150.0,
+  "calories": 90.0,
+  "protein": 4.0,
+  "carbs": 8.0,
+  "fat": 5.0,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Paneer",
+  "aliases": [
+   "paneer",
+   "cottage cheese"
+  ],
+  "category": "dairy",
+  "servingDescription": "100 g",
+  "servingGrams": 100.0,
+  "calories": 290.0,
+  "protein": 18.0,
+  "carbs": 4.0,
+  "fat": 22.0,
+  "pricePKR": 220.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Cheese slice",
+  "aliases": [
+   "cheese",
+   "cheese slice"
+  ],
+  "category": "dairy",
+  "servingDescription": "1 slice",
+  "servingGrams": 20.0,
+  "calories": 70.0,
+  "protein": 4.0,
+  "carbs": 1.0,
+  "fat": 5.5,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Greek yogurt",
+  "aliases": [
+   "greek yogurt",
+   "hung curd"
+  ],
+  "category": "dairy",
+  "servingDescription": "1 cup",
+  "servingGrams": 150.0,
+  "calories": 140.0,
+  "protein": 15.0,
+  "carbs": 6.0,
+  "fat": 6.0,
+  "pricePKR": 250.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Banana",
+  "aliases": [
+   "banana",
+   "kela",
+   "kaila",
+   "کیلا"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 medium",
+  "servingGrams": 118.0,
+  "calories": 105.0,
+  "protein": 1.3,
+  "carbs": 27.0,
+  "fat": 0.4,
+  "pricePKR": 30.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Apple",
+  "aliases": [
+   "apple",
+   "saib",
+   "seb"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 medium",
+  "servingGrams": 180.0,
+  "calories": 95.0,
+  "protein": 0.5,
+  "carbs": 25.0,
+  "fat": 0.3,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Kinnow",
+  "aliases": [
+   "kinnow",
+   "orange",
+   "malta",
+   "santra"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 medium",
+  "servingGrams": 130.0,
+  "calories": 60.0,
+  "protein": 1.2,
+  "carbs": 15.0,
+  "fat": 0.2,
+  "pricePKR": 30.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Mango",
+  "aliases": [
+   "mango",
+   "aam"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 medium",
+  "servingGrams": 200.0,
+  "calories": 120.0,
+  "protein": 1.6,
+  "carbs": 30.0,
+  "fat": 0.8,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Guava",
+  "aliases": [
+   "guava",
+   "amrood"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 medium",
+  "servingGrams": 100.0,
+  "calories": 68.0,
+  "protein": 2.6,
+  "carbs": 14.0,
+  "fat": 1.0,
+  "pricePKR": 30.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Watermelon",
+  "aliases": [
+   "watermelon",
+   "tarbooz"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 cup",
+  "servingGrams": 150.0,
+  "calories": 45.0,
+  "protein": 0.9,
+  "carbs": 11.0,
+  "fat": 0.2,
+  "pricePKR": 30.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Melon",
+  "aliases": [
+   "melon",
+   "kharbooza",
+   "garma"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 cup",
+  "servingGrams": 160.0,
+  "calories": 55.0,
+  "protein": 1.3,
+  "carbs": 13.0,
+  "fat": 0.3,
+  "pricePKR": 30.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Grapes",
+  "aliases": [
+   "grapes",
+   "angoor"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 cup",
+  "servingGrams": 150.0,
+  "calories": 104.0,
+  "protein": 1.1,
+  "carbs": 27.0,
+  "fat": 0.2,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Pomegranate",
+  "aliases": [
+   "pomegranate",
+   "anaar",
+   "anar"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 cup seeds",
+  "servingGrams": 170.0,
+  "calories": 140.0,
+  "protein": 3.0,
+  "carbs": 32.0,
+  "fat": 2.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Dates",
+  "aliases": [
+   "dates",
+   "khajoor",
+   "khajur"
+  ],
+  "category": "fruit",
+  "servingDescription": "3 dates",
+  "servingGrams": 24.0,
+  "calories": 70.0,
+  "protein": 0.6,
+  "carbs": 18.0,
+  "fat": 0.0,
+  "pricePKR": 40.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Papaya",
+  "aliases": [
+   "papaya",
+   "papita"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 cup",
+  "servingGrams": 145.0,
+  "calories": 62.0,
+  "protein": 0.7,
+  "carbs": 16.0,
+  "fat": 0.4,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Peach",
+  "aliases": [
+   "peach",
+   "aarhu"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 medium",
+  "servingGrams": 150.0,
+  "calories": 60.0,
+  "protein": 1.4,
+  "carbs": 15.0,
+  "fat": 0.4,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Pear",
+  "aliases": [
+   "pear",
+   "nashpati",
+   "naashpati"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 medium",
+  "servingGrams": 180.0,
+  "calories": 100.0,
+  "protein": 0.6,
+  "carbs": 27.0,
+  "fat": 0.2,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chikoo",
+  "aliases": [
+   "chikoo",
+   "chiku",
+   "sapodilla"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 medium",
+  "servingGrams": 100.0,
+  "calories": 83.0,
+  "protein": 0.4,
+  "carbs": 20.0,
+  "fat": 1.1,
+  "pricePKR": 40.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Strawberries",
+  "aliases": [
+   "strawberry",
+   "strawberries"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 cup",
+  "servingGrams": 150.0,
+  "calories": 48.0,
+  "protein": 1.0,
+  "carbs": 12.0,
+  "fat": 0.5,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Fruit chaat",
+  "aliases": [
+   "fruit chaat",
+   "fruit chat"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 150.0,
+  "protein": 2.0,
+  "carbs": 36.0,
+  "fat": 1.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Aloo samosa",
+  "aliases": [
+   "samosa",
+   "aloo samosa",
+   "samosay"
+  ],
+  "category": "snack",
+  "servingDescription": "1 piece",
+  "servingGrams": 100.0,
+  "calories": 260.0,
+  "protein": 4.0,
+  "carbs": 30.0,
+  "fat": 14.0,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken samosa",
+  "aliases": [
+   "chicken samosa",
+   "keema samosa"
+  ],
+  "category": "snack",
+  "servingDescription": "1 piece",
+  "servingGrams": 80.0,
+  "calories": 220.0,
+  "protein": 8.0,
+  "carbs": 20.0,
+  "fat": 12.0,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Pakora",
+  "aliases": [
+   "pakora",
+   "pakoray",
+   "bhajia"
+  ],
+  "category": "snack",
+  "servingDescription": "100 g",
+  "servingGrams": 100.0,
+  "calories": 300.0,
+  "protein": 7.0,
+  "carbs": 25.0,
+  "fat": 19.0,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Spring roll",
+  "aliases": [
+   "spring roll",
+   "roll"
+  ],
+  "category": "snack",
+  "servingDescription": "1 piece",
+  "servingGrams": 60.0,
+  "calories": 150.0,
+  "protein": 5.0,
+  "carbs": 15.0,
+  "fat": 8.0,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Dahi bhalla",
+  "aliases": [
+   "dahi bhalla",
+   "dahi baray"
+  ],
+  "category": "snack",
+  "servingDescription": "1 plate",
+  "servingGrams": 200.0,
+  "calories": 280.0,
+  "protein": 9.0,
+  "carbs": 38.0,
+  "fat": 10.0,
+  "pricePKR": 150.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chana chaat",
+  "aliases": [
+   "chana chaat",
+   "chaat"
+  ],
+  "category": "snack",
+  "servingDescription": "1 plate",
+  "servingGrams": 200.0,
+  "calories": 260.0,
+  "protein": 11.0,
+  "carbs": 38.0,
+  "fat": 7.0,
+  "pricePKR": 150.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Gol gappay",
+  "aliases": [
+   "gol gappay",
+   "pani puri",
+   "golgappay"
+  ],
+  "category": "snack",
+  "servingDescription": "6 pieces",
+  "servingGrams": 120.0,
+  "calories": 220.0,
+  "protein": 4.0,
+  "carbs": 34.0,
+  "fat": 8.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Nimko",
+  "aliases": [
+   "nimko",
+   "namkeen",
+   "mix nimko"
+  ],
+  "category": "snack",
+  "servingDescription": "50 g",
+  "servingGrams": 50.0,
+  "calories": 260.0,
+  "protein": 6.0,
+  "carbs": 26.0,
+  "fat": 15.0,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Potato chips",
+  "aliases": [
+   "chips",
+   "crisps",
+   "lays"
+  ],
+  "category": "snack",
+  "servingDescription": "1 small pack",
+  "servingGrams": 30.0,
+  "calories": 160.0,
+  "protein": 2.0,
+  "carbs": 15.0,
+  "fat": 10.0,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Biscuits",
+  "aliases": [
+   "biscuit",
+   "biscuits",
+   "marie"
+  ],
+  "category": "snack",
+  "servingDescription": "4 biscuits",
+  "servingGrams": 28.0,
+  "calories": 120.0,
+  "protein": 2.0,
+  "carbs": 21.0,
+  "fat": 3.0,
+  "pricePKR": 30.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Bun kabab",
+  "aliases": [
+   "bun kabab",
+   "bun kebab"
+  ],
+  "category": "snack",
+  "servingDescription": "1 bun kabab",
+  "servingGrams": 180.0,
+  "calories": 400.0,
+  "protein": 16.0,
+  "carbs": 45.0,
+  "fat": 17.0,
+  "pricePKR": 180.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Corn on the cob",
+  "aliases": [
+   "chhali",
+   "bhutta",
+   "corn",
+   "makai"
+  ],
+  "category": "snack",
+  "servingDescription": "1 cob",
+  "servingGrams": 150.0,
+  "calories": 130.0,
+  "protein": 4.5,
+  "carbs": 27.0,
+  "fat": 1.8,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Popcorn",
+  "aliases": [
+   "popcorn"
+  ],
+  "category": "snack",
+  "servingDescription": "2 cups",
+  "servingGrams": 16.0,
+  "calories": 62.0,
+  "protein": 2.0,
+  "carbs": 12.0,
+  "fat": 0.7,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken patty",
+  "aliases": [
+   "patties",
+   "chicken patties",
+   "patty"
+  ],
+  "category": "snack",
+  "servingDescription": "1 piece",
+  "servingGrams": 90.0,
+  "calories": 300.0,
+  "protein": 8.0,
+  "carbs": 25.0,
+  "fat": 19.0,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Cake rusk",
+  "aliases": [
+   "cake rusk"
+  ],
+  "category": "snack",
+  "servingDescription": "2 pieces",
+  "servingGrams": 40.0,
+  "calories": 170.0,
+  "protein": 3.0,
+  "carbs": 25.0,
+  "fat": 6.0,
+  "pricePKR": 40.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Doodh patti chai",
+  "aliases": [
+   "chai",
+   "chaye",
+   "tea",
+   "doodh patti",
+   "milk tea",
+   "چائے"
+  ],
+  "category": "drink",
+  "servingDescription": "1 cup",
+  "servingGrams": 150.0,
+  "calories": 110.0,
+  "protein": 3.0,
+  "carbs": 14.0,
+  "fat": 4.5,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chai without sugar",
+  "aliases": [
+   "chai without sugar",
+   "sugar free chai",
+   "pheeki chai"
+  ],
+  "category": "drink",
+  "servingDescription": "1 cup",
+  "servingGrams": 150.0,
+  "calories": 70.0,
+  "protein": 3.0,
+  "carbs": 5.0,
+  "fat": 4.0,
+  "pricePKR": 45.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Green tea",
+  "aliases": [
+   "green tea",
+   "sabz chai",
+   "kehwa",
+   "qehwa"
+  ],
+  "category": "drink",
+  "servingDescription": "1 cup",
+  "servingGrams": 240.0,
+  "calories": 2.0,
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 0.0,
+  "pricePKR": 20.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Black coffee",
+  "aliases": [
+   "black coffee",
+   "americano"
+  ],
+  "category": "drink",
+  "servingDescription": "1 cup",
+  "servingGrams": 240.0,
+  "calories": 5.0,
+  "protein": 0.3,
+  "carbs": 0.0,
+  "fat": 0.0,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Milk coffee",
+  "aliases": [
+   "coffee",
+   "latte",
+   "milk coffee"
+  ],
+  "category": "drink",
+  "servingDescription": "1 cup",
+  "servingGrams": 240.0,
+  "calories": 130.0,
+  "protein": 7.0,
+  "carbs": 12.0,
+  "fat": 6.0,
+  "pricePKR": 250.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Sweet lassi",
+  "aliases": [
+   "lassi",
+   "meethi lassi",
+   "sweet lassi"
+  ],
+  "category": "drink",
+  "servingDescription": "1 glass",
+  "servingGrams": 300.0,
+  "calories": 260.0,
+  "protein": 9.0,
+  "carbs": 40.0,
+  "fat": 7.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Salted lassi",
+  "aliases": [
+   "namkeen lassi",
+   "salted lassi",
+   "chaach"
+  ],
+  "category": "drink",
+  "servingDescription": "1 glass",
+  "servingGrams": 300.0,
+  "calories": 150.0,
+  "protein": 9.0,
+  "carbs": 12.0,
+  "fat": 7.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Mango shake",
+  "aliases": [
+   "mango shake",
+   "aam shake"
+  ],
+  "category": "drink",
+  "servingDescription": "1 glass",
+  "servingGrams": 300.0,
+  "calories": 330.0,
+  "protein": 8.0,
+  "carbs": 55.0,
+  "fat": 9.0,
+  "pricePKR": 200.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Banana shake",
+  "aliases": [
+   "banana shake",
+   "kela shake"
+  ],
+  "category": "drink",
+  "servingDescription": "1 glass",
+  "servingGrams": 300.0,
+  "calories": 300.0,
+  "protein": 9.0,
+  "carbs": 50.0,
+  "fat": 8.0,
+  "pricePKR": 150.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Fresh orange juice",
+  "aliases": [
+   "orange juice",
+   "malta juice",
+   "kinnow juice"
+  ],
+  "category": "drink",
+  "servingDescription": "1 glass",
+  "servingGrams": 250.0,
+  "calories": 112.0,
+  "protein": 1.7,
+  "carbs": 26.0,
+  "fat": 0.5,
+  "pricePKR": 150.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Sugarcane juice",
+  "aliases": [
+   "ganney ka ras",
+   "sugarcane juice",
+   "ganna juice"
+  ],
+  "category": "drink",
+  "servingDescription": "1 glass",
+  "servingGrams": 250.0,
+  "calories": 180.0,
+  "protein": 0.0,
+  "carbs": 45.0,
+  "fat": 0.0,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Soft drink",
+  "aliases": [
+   "coke",
+   "pepsi",
+   "soft drink",
+   "cold drink",
+   "soda"
+  ],
+  "category": "drink",
+  "servingDescription": "1 can",
+  "servingGrams": 330.0,
+  "calories": 140.0,
+  "protein": 0.0,
+  "carbs": 37.0,
+  "fat": 0.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Rooh Afza milk",
+  "aliases": [
+   "rooh afza",
+   "rooh afza milk"
+  ],
+  "category": "drink",
+  "servingDescription": "1 glass",
+  "servingGrams": 250.0,
+  "calories": 220.0,
+  "protein": 8.0,
+  "carbs": 32.0,
+  "fat": 7.0,
+  "pricePKR": 90.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Sikanjvi",
+  "aliases": [
+   "sikanjvi",
+   "shikanji",
+   "lemon water",
+   "nimbu pani"
+  ],
+  "category": "drink",
+  "servingDescription": "1 glass",
+  "servingGrams": 250.0,
+  "calories": 80.0,
+  "protein": 0.0,
+  "carbs": 21.0,
+  "fat": 0.0,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Doodh soda",
+  "aliases": [
+   "doodh soda",
+   "milk soda"
+  ],
+  "category": "drink",
+  "servingDescription": "1 glass",
+  "servingGrams": 300.0,
+  "calories": 200.0,
+  "protein": 8.0,
+  "carbs": 28.0,
+  "fat": 7.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Water",
+  "aliases": [
+   "water",
+   "pani"
+  ],
+  "category": "drink",
+  "servingDescription": "1 glass",
+  "servingGrams": 250.0,
+  "calories": 0.0,
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 0.0,
+  "pricePKR": 0.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Gulab jamun",
+  "aliases": [
+   "gulab jamun",
+   "gulab jaman"
+  ],
+  "category": "sweet",
+  "servingDescription": "2 pieces",
+  "servingGrams": 60.0,
+  "calories": 300.0,
+  "protein": 4.0,
+  "carbs": 40.0,
+  "fat": 15.0,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Jalebi",
+  "aliases": [
+   "jalebi",
+   "jalaibi"
+  ],
+  "category": "sweet",
+  "servingDescription": "100 g",
+  "servingGrams": 100.0,
+  "calories": 380.0,
+  "protein": 3.0,
+  "carbs": 60.0,
+  "fat": 15.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Kheer",
+  "aliases": [
+   "kheer",
+   "rice pudding"
+  ],
+  "category": "sweet",
+  "servingDescription": "1 bowl",
+  "servingGrams": 150.0,
+  "calories": 220.0,
+  "protein": 6.0,
+  "carbs": 34.0,
+  "fat": 7.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Gajar ka halwa",
+  "aliases": [
+   "gajar halwa",
+   "gajrela",
+   "gajar ka halwa"
+  ],
+  "category": "sweet",
+  "servingDescription": "1 bowl",
+  "servingGrams": 150.0,
+  "calories": 380.0,
+  "protein": 6.0,
+  "carbs": 45.0,
+  "fat": 20.0,
+  "pricePKR": 200.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Barfi",
+  "aliases": [
+   "barfi",
+   "burfi"
+  ],
+  "category": "sweet",
+  "servingDescription": "2 pieces",
+  "servingGrams": 50.0,
+  "calories": 220.0,
+  "protein": 5.0,
+  "carbs": 28.0,
+  "fat": 10.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Ladoo",
+  "aliases": [
+   "ladoo",
+   "laddu"
+  ],
+  "category": "sweet",
+  "servingDescription": "1 piece",
+  "servingGrams": 40.0,
+  "calories": 180.0,
+  "protein": 3.0,
+  "carbs": 22.0,
+  "fat": 9.0,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Ras malai",
+  "aliases": [
+   "ras malai",
+   "rasmalai"
+  ],
+  "category": "sweet",
+  "servingDescription": "2 pieces",
+  "servingGrams": 120.0,
+  "calories": 300.0,
+  "protein": 9.0,
+  "carbs": 36.0,
+  "fat": 13.0,
+  "pricePKR": 200.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Suji halwa",
+  "aliases": [
+   "suji halwa",
+   "sooji halwa",
+   "halwa"
+  ],
+  "category": "sweet",
+  "servingDescription": "1 bowl",
+  "servingGrams": 150.0,
+  "calories": 400.0,
+  "protein": 5.0,
+  "carbs": 52.0,
+  "fat": 19.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Zarda",
+  "aliases": [
+   "zarda",
+   "meethay chawal"
+  ],
+  "category": "sweet",
+  "servingDescription": "1 plate",
+  "servingGrams": 200.0,
+  "calories": 420.0,
+  "protein": 5.0,
+  "carbs": 80.0,
+  "fat": 10.0,
+  "pricePKR": 200.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Ice cream",
+  "aliases": [
+   "ice cream",
+   "kulfi"
+  ],
+  "category": "sweet",
+  "servingDescription": "1 cup",
+  "servingGrams": 100.0,
+  "calories": 210.0,
+  "protein": 4.0,
+  "carbs": 24.0,
+  "fat": 11.0,
+  "pricePKR": 150.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Firni",
+  "aliases": [
+   "firni",
+   "phirni"
+  ],
+  "category": "sweet",
+  "servingDescription": "1 bowl",
+  "servingGrams": 150.0,
+  "calories": 210.0,
+  "protein": 6.0,
+  "carbs": 32.0,
+  "fat": 7.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Zinger burger",
+  "aliases": [
+   "zinger",
+   "zinger burger"
+  ],
+  "category": "fast_food",
+  "servingDescription": "1 burger",
+  "servingGrams": 220.0,
+  "calories": 560.0,
+  "protein": 25.0,
+  "carbs": 50.0,
+  "fat": 28.0,
+  "pricePKR": 650.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Beef burger",
+  "aliases": [
+   "burger",
+   "beef burger"
+  ],
+  "category": "fast_food",
+  "servingDescription": "1 burger",
+  "servingGrams": 200.0,
+  "calories": 520.0,
+  "protein": 26.0,
+  "carbs": 40.0,
+  "fat": 28.0,
+  "pricePKR": 550.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken shawarma",
+  "aliases": [
+   "shawarma",
+   "chicken shawarma"
+  ],
+  "category": "fast_food",
+  "servingDescription": "1 roll",
+  "servingGrams": 200.0,
+  "calories": 450.0,
+  "protein": 25.0,
+  "carbs": 45.0,
+  "fat": 18.0,
+  "pricePKR": 300.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Pizza slice",
+  "aliases": [
+   "pizza",
+   "pizza slice"
+  ],
+  "category": "fast_food",
+  "servingDescription": "1 slice",
+  "servingGrams": 120.0,
+  "calories": 300.0,
+  "protein": 12.0,
+  "carbs": 34.0,
+  "fat": 12.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "French fries",
+  "aliases": [
+   "fries",
+   "french fries",
+   "chips fries"
+  ],
+  "category": "fast_food",
+  "servingDescription": "1 medium",
+  "servingGrams": 117.0,
+  "calories": 365.0,
+  "protein": 4.0,
+  "carbs": 48.0,
+  "fat": 17.0,
+  "pricePKR": 250.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken broast",
+  "aliases": [
+   "broast",
+   "chicken broast"
+  ],
+  "category": "fast_food",
+  "servingDescription": "2 pieces",
+  "servingGrams": 250.0,
+  "calories": 650.0,
+  "protein": 45.0,
+  "carbs": 25.0,
+  "fat": 40.0,
+  "pricePKR": 700.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Club sandwich",
+  "aliases": [
+   "club sandwich",
+   "sandwich"
+  ],
+  "category": "fast_food",
+  "servingDescription": "1 sandwich",
+  "servingGrams": 250.0,
+  "calories": 550.0,
+  "protein": 25.0,
+  "carbs": 45.0,
+  "fat": 28.0,
+  "pricePKR": 500.0,
+  "dietTags": [
+   "halal",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken nuggets",
+  "aliases": [
+   "nuggets",
+   "chicken nuggets"
+  ],
+  "category": "fast_food",
+  "servingDescription": "6 pieces",
+  "servingGrams": 100.0,
+  "calories": 280.0,
+  "protein": 15.0,
+  "carbs": 18.0,
+  "fat": 17.0,
+  "pricePKR": 400.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken paratha roll",
+  "aliases": [
+   "paratha roll",
+   "chicken roll",
+   "roll paratha"
+  ],
+  "category": "fast_food",
+  "servingDescription": "1 roll",
+  "servingGrams": 250.0,
+  "calories": 550.0,
+  "protein": 25.0,
+  "carbs": 50.0,
+  "fat": 26.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Halwa puri plate",
+  "aliases": [
+   "halwa puri",
+   "halwa poori"
+  ],
+  "category": "fast_food",
+  "servingDescription": "1 plate",
+  "servingGrams": 300.0,
+  "calories": 850.0,
+  "protein": 18.0,
+  "carbs": 100.0,
+  "fat": 42.0,
+  "pricePKR": 300.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Oats porridge",
+  "aliases": [
+   "oats",
+   "daliya oats",
+   "oatmeal",
+   "porridge"
+  ],
+  "category": "breakfast_cereal",
+  "servingDescription": "1 bowl (40 g oats, water)",
+  "servingGrams": 250.0,
+  "calories": 150.0,
+  "protein": 5.0,
+  "carbs": 27.0,
+  "fat": 2.5,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Oats with milk",
+  "aliases": [
+   "oats with milk",
+   "oats doodh"
+  ],
+  "category": "breakfast_cereal",
+  "servingDescription": "1 bowl (40 g oats, 200 ml milk)",
+  "servingGrams": 240.0,
+  "calories": 280.0,
+  "protein": 12.0,
+  "carbs": 37.0,
+  "fat": 9.0,
+  "pricePKR": 110.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Cornflakes with milk",
+  "aliases": [
+   "cornflakes",
+   "corn flakes",
+   "cereal"
+  ],
+  "category": "breakfast_cereal",
+  "servingDescription": "1 bowl (30 g, 200 ml milk)",
+  "servingGrams": 230.0,
+  "calories": 230.0,
+  "protein": 8.0,
+  "carbs": 36.0,
+  "fat": 7.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Daliya",
+  "aliases": [
+   "daliya",
+   "dalia",
+   "wheat porridge"
+  ],
+  "category": "breakfast_cereal",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 180.0,
+  "protein": 6.0,
+  "carbs": 35.0,
+  "fat": 2.0,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Muesli",
+  "aliases": [
+   "muesli",
+   "granola"
+  ],
+  "category": "breakfast_cereal",
+  "servingDescription": "50 g",
+  "servingGrams": 50.0,
+  "calories": 190.0,
+  "protein": 5.0,
+  "carbs": 32.0,
+  "fat": 4.0,
+  "pricePKR": 150.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Whey protein",
+  "aliases": [
+   "whey",
+   "protein shake",
+   "whey protein"
+  ],
+  "category": "protein",
+  "servingDescription": "1 scoop",
+  "servingGrams": 30.0,
+  "calories": 120.0,
+  "protein": 24.0,
+  "carbs": 3.0,
+  "fat": 1.5,
+  "pricePKR": 300.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Bhunay chanay",
+  "aliases": [
+   "bhunay chanay",
+   "roasted chana",
+   "roasted chickpeas"
+  ],
+  "category": "protein",
+  "servingDescription": "1 cup",
+  "servingGrams": 50.0,
+  "calories": 190.0,
+  "protein": 10.0,
+  "carbs": 30.0,
+  "fat": 3.0,
+  "pricePKR": 40.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Boiled chickpeas",
+  "aliases": [
+   "boiled chanay",
+   "ublay chanay",
+   "boiled chickpeas",
+   "safed chanay"
+  ],
+  "category": "protein",
+  "servingDescription": "1 cup",
+  "servingGrams": 160.0,
+  "calories": 270.0,
+  "protein": 15.0,
+  "carbs": 45.0,
+  "fat": 4.0,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Kala chana boiled",
+  "aliases": [
+   "kala chana",
+   "black chickpeas"
+  ],
+  "category": "protein",
+  "servingDescription": "1 cup",
+  "servingGrams": 160.0,
+  "calories": 270.0,
+  "protein": 14.0,
+  "carbs": 45.0,
+  "fat": 4.0,
+  "pricePKR": 60.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Soya chunks",
+  "aliases": [
+   "soya chunks",
+   "soya"
+  ],
+  "category": "protein",
+  "servingDescription": "50 g dry",
+  "servingGrams": 50.0,
+  "calories": 170.0,
+  "protein": 26.0,
+  "carbs": 16.0,
+  "fat": 0.3,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Moong sprouts",
+  "aliases": [
+   "sprouts",
+   "moong sprouts"
+  ],
+  "category": "protein",
+  "servingDescription": "1 cup",
+  "servingGrams": 100.0,
+  "calories": 30.0,
+  "protein": 3.0,
+  "carbs": 6.0,
+  "fat": 0.2,
+  "pricePKR": 40.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Protein bar",
+  "aliases": [
+   "protein bar"
+  ],
+  "category": "protein",
+  "servingDescription": "1 bar",
+  "servingGrams": 60.0,
+  "calories": 220.0,
+  "protein": 20.0,
+  "carbs": 22.0,
+  "fat": 7.0,
+  "pricePKR": 450.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken tikka salad",
+  "aliases": [
+   "chicken salad",
+   "chicken tikka salad"
+  ],
+  "category": "salad",
+  "servingDescription": "1 bowl",
+  "servingGrams": 250.0,
+  "calories": 280.0,
+  "protein": 30.0,
+  "carbs": 12.0,
+  "fat": 12.0,
+  "pricePKR": 450.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Kachumber salad",
+  "aliases": [
+   "kachumber",
+   "salad",
+   "salaad"
+  ],
+  "category": "salad",
+  "servingDescription": "1 bowl",
+  "servingGrams": 150.0,
+  "calories": 40.0,
+  "protein": 1.5,
+  "carbs": 9.0,
+  "fat": 0.2,
+  "pricePKR": 40.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Green salad",
+  "aliases": [
+   "green salad",
+   "cucumber salad",
+   "kheera"
+  ],
+  "category": "salad",
+  "servingDescription": "1 plate",
+  "servingGrams": 100.0,
+  "calories": 20.0,
+  "protein": 1.0,
+  "carbs": 4.0,
+  "fat": 0.2,
+  "pricePKR": 40.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Russian salad",
+  "aliases": [
+   "russian salad"
+  ],
+  "category": "salad",
+  "servingDescription": "1 bowl",
+  "servingGrams": 150.0,
+  "calories": 300.0,
+  "protein": 3.0,
+  "carbs": 20.0,
+  "fat": 23.0,
+  "pricePKR": 150.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chana salad",
+  "aliases": [
+   "chana salad",
+   "chickpea salad"
+  ],
+  "category": "salad",
+  "servingDescription": "1 bowl",
+  "servingGrams": 200.0,
+  "calories": 230.0,
+  "protein": 11.0,
+  "carbs": 33.0,
+  "fat": 6.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Almonds",
+  "aliases": [
+   "almonds",
+   "badam",
+   "بادام"
+  ],
+  "category": "nuts",
+  "servingDescription": "10 almonds",
+  "servingGrams": 14.0,
+  "calories": 82.0,
+  "protein": 3.0,
+  "carbs": 3.0,
+  "fat": 7.0,
+  "pricePKR": 70.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Peanuts",
+  "aliases": [
+   "peanuts",
+   "moongphali",
+   "mungphali"
+  ],
+  "category": "nuts",
+  "servingDescription": "1 handful",
+  "servingGrams": 30.0,
+  "calories": 170.0,
+  "protein": 7.5,
+  "carbs": 5.0,
+  "fat": 14.0,
+  "pricePKR": 40.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Walnuts",
+  "aliases": [
+   "walnuts",
+   "akhrot"
+  ],
+  "category": "nuts",
+  "servingDescription": "5 halves",
+  "servingGrams": 15.0,
+  "calories": 98.0,
+  "protein": 2.3,
+  "carbs": 2.0,
+  "fat": 9.8,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Pistachios",
+  "aliases": [
+   "pista",
+   "pistachios"
+  ],
+  "category": "nuts",
+  "servingDescription": "20 pistachios",
+  "servingGrams": 15.0,
+  "calories": 85.0,
+  "protein": 3.0,
+  "carbs": 4.0,
+  "fat": 7.0,
+  "pricePKR": 100.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Cashews",
+  "aliases": [
+   "kaju",
+   "cashews"
+  ],
+  "category": "nuts",
+  "servingDescription": "10 cashews",
+  "servingGrams": 15.0,
+  "calories": 85.0,
+  "protein": 2.7,
+  "carbs": 4.5,
+  "fat": 6.6,
+  "pricePKR": 90.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Peanut butter",
+  "aliases": [
+   "peanut butter"
+  ],
+  "category": "nuts",
+  "servingDescription": "2 tbsp",
+  "servingGrams": 32.0,
+  "calories": 190.0,
+  "protein": 8.0,
+  "carbs": 6.0,
+  "fat": 16.0,
+  "pricePKR": 80.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Mixed dry fruit",
+  "aliases": [
+   "dry fruit",
+   "mewa",
+   "mixed nuts"
+  ],
+  "category": "nuts",
+  "servingDescription": "30 g",
+  "servingGrams": 30.0,
+  "calories": 160.0,
+  "protein": 4.0,
+  "carbs": 12.0,
+  "fat": 11.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-nuts"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Raisins",
+  "aliases": [
+   "kishmish",
+   "raisins"
+  ],
+  "category": "nuts",
+  "servingDescription": "2 tbsp",
+  "servingGrams": 20.0,
+  "calories": 60.0,
+  "protein": 0.6,
+  "carbs": 16.0,
+  "fat": 0.1,
+  "pricePKR": 30.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Desi ghee",
+  "aliases": [
+   "ghee",
+   "desi ghee"
+  ],
+  "category": "condiment",
+  "servingDescription": "1 tbsp",
+  "servingGrams": 13.0,
+  "calories": 117.0,
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 13.0,
+  "pricePKR": 40.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Butter",
+  "aliases": [
+   "butter",
+   "makhan",
+   "makkhan"
+  ],
+  "category": "condiment",
+  "servingDescription": "1 tbsp",
+  "servingGrams": 14.0,
+  "calories": 100.0,
+  "protein": 0.1,
+  "carbs": 0.0,
+  "fat": 11.4,
+  "pricePKR": 35.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Cooking oil",
+  "aliases": [
+   "oil",
+   "cooking oil",
+   "tel"
+  ],
+  "category": "condiment",
+  "servingDescription": "1 tbsp",
+  "servingGrams": 14.0,
+  "calories": 120.0,
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 14.0,
+  "pricePKR": 25.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Sugar",
+  "aliases": [
+   "sugar",
+   "cheeni"
+  ],
+  "category": "condiment",
+  "servingDescription": "1 tsp",
+  "servingGrams": 4.0,
+  "calories": 16.0,
+  "protein": 0.0,
+  "carbs": 4.0,
+  "fat": 0.0,
+  "pricePKR": 2.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Honey",
+  "aliases": [
+   "honey",
+   "shehad",
+   "shahad"
+  ],
+  "category": "condiment",
+  "servingDescription": "1 tbsp",
+  "servingGrams": 21.0,
+  "calories": 64.0,
+  "protein": 0.0,
+  "carbs": 17.0,
+  "fat": 0.0,
+  "pricePKR": 40.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Ketchup",
+  "aliases": [
+   "ketchup",
+   "tomato ketchup"
+  ],
+  "category": "condiment",
+  "servingDescription": "1 tbsp",
+  "servingGrams": 17.0,
+  "calories": 20.0,
+  "protein": 0.2,
+  "carbs": 5.0,
+  "fat": 0.0,
+  "pricePKR": 10.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Mint chutney",
+  "aliases": [
+   "chutney",
+   "podina chutney",
+   "mint chutney"
+  ],
+  "category": "condiment",
+  "servingDescription": "2 tbsp",
+  "servingGrams": 30.0,
+  "calories": 15.0,
+  "protein": 0.5,
+  "carbs": 3.0,
+  "fat": 0.2,
+  "pricePKR": 15.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Imli chutney",
+  "aliases": [
+   "imli chutney",
+   "imli"
+  ],
+  "category": "condiment",
+  "servingDescription": "2 tbsp",
+  "servingGrams": 30.0,
+  "calories": 50.0,
+  "protein": 0.3,
+  "carbs": 13.0,
+  "fat": 0.0,
+  "pricePKR": 15.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Mayonnaise",
+  "aliases": [
+   "mayo",
+   "mayonnaise"
+  ],
+  "category": "condiment",
+  "servingDescription": "1 tbsp",
+  "servingGrams": 14.0,
+  "calories": 94.0,
+  "protein": 0.1,
+  "carbs": 0.1,
+  "fat": 10.0,
+  "pricePKR": 20.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Jam",
+  "aliases": [
+   "jam",
+   "murabba"
+  ],
+  "category": "condiment",
+  "servingDescription": "1 tbsp",
+  "servingGrams": 20.0,
+  "calories": 56.0,
+  "protein": 0.0,
+  "carbs": 14.0,
+  "fat": 0.0,
+  "pricePKR": 20.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Achar",
+  "aliases": [
+   "achar",
+   "pickle",
+   "aachar"
+  ],
+  "category": "condiment",
+  "servingDescription": "1 tbsp",
+  "servingGrams": 15.0,
+  "calories": 30.0,
+  "protein": 0.2,
+  "carbs": 1.0,
+  "fat": 3.0,
+  "pricePKR": 10.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken corn soup",
+  "aliases": [
+   "chicken corn soup",
+   "soup"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 bowl",
+  "servingGrams": 250.0,
+  "calories": 180.0,
+  "protein": 12.0,
+  "carbs": 20.0,
+  "fat": 5.0,
+  "pricePKR": 200.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken yakhni",
+  "aliases": [
+   "yakhni",
+   "chicken yakhni",
+   "chicken broth"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 bowl",
+  "servingGrams": 250.0,
+  "calories": 90.0,
+  "protein": 10.0,
+  "carbs": 3.0,
+  "fat": 4.0,
+  "pricePKR": 120.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Egg sandwich",
+  "aliases": [
+   "egg sandwich",
+   "anda sandwich"
+  ],
+  "category": "egg",
+  "servingDescription": "1 sandwich",
+  "servingGrams": 150.0,
+  "calories": 320.0,
+  "protein": 14.0,
+  "carbs": 30.0,
+  "fat": 16.0,
+  "pricePKR": 150.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken sandwich",
+  "aliases": [
+   "chicken sandwich"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 sandwich",
+  "servingGrams": 180.0,
+  "calories": 350.0,
+  "protein": 24.0,
+  "carbs": 32.0,
+  "fat": 14.0,
+  "pricePKR": 250.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Paneer tikka",
+  "aliases": [
+   "paneer tikka"
+  ],
+  "category": "dairy",
+  "servingDescription": "6 pieces",
+  "servingGrams": 150.0,
+  "calories": 330.0,
+  "protein": 20.0,
+  "carbs": 8.0,
+  "fat": 24.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Chicken karahi (half kg share)",
+  "aliases": [
+   "karahi share"
+  ],
+  "category": "chicken",
+  "servingDescription": "1 plate share",
+  "servingGrams": 300.0,
+  "calories": 570.0,
+  "protein": 45.0,
+  "carbs": 12.0,
+  "fat": 38.0,
+  "pricePKR": 600.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken biryani (small)",
+  "aliases": [
+   "small biryani",
+   "half plate biryani",
+   "adha biryani"
+  ],
+  "category": "rice_dish",
+  "servingDescription": "half plate",
+  "servingGrams": 175.0,
+  "calories": 325.0,
+  "protein": 15.0,
+  "carbs": 38.0,
+  "fat": 12.0,
+  "pricePKR": 180.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Nihari with naan",
+  "aliases": [
+   "nihari naan"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl + 1 naan",
+  "servingGrams": 350.0,
+  "calories": 810.0,
+  "protein": 41.0,
+  "carbs": 62.0,
+  "fat": 44.0,
+  "pricePKR": 490.0,
+  "dietTags": [
+   "halal",
+   "contains-beef",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Siri paye",
+  "aliases": [
+   "siri paye"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl",
+  "servingGrams": 250.0,
+  "calories": 450.0,
+  "protein": 26.0,
+  "carbs": 5.0,
+  "fat": 36.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal",
+   "contains-beef"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Haleem with naan",
+  "aliases": [
+   "haleem naan"
+  ],
+  "category": "beef",
+  "servingDescription": "1 bowl + 1 naan",
+  "servingGrams": 350.0,
+  "calories": 670.0,
+  "protein": 33.0,
+  "carbs": 84.0,
+  "fat": 22.0,
+  "pricePKR": 340.0,
+  "dietTags": [
+   "halal",
+   "contains-beef",
+   "contains-dairy"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Kachori",
+  "aliases": [
+   "kachori",
+   "khasta kachori"
+  ],
+  "category": "snack",
+  "servingDescription": "1 piece",
+  "servingGrams": 60.0,
+  "calories": 220.0,
+  "protein": 4.0,
+  "carbs": 22.0,
+  "fat": 13.0,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Sooji rusk with chai",
+  "aliases": [
+   "chai rusk"
+  ],
+  "category": "snack",
+  "servingDescription": "1 cup + 2 rusk",
+  "servingGrams": 175.0,
+  "calories": 215.0,
+  "protein": 6.0,
+  "carbs": 32.0,
+  "fat": 6.5,
+  "pricePKR": 70.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Sweet potato",
+  "aliases": [
+   "shakarkandi",
+   "sweet potato"
+  ],
+  "category": "fruit",
+  "servingDescription": "1 medium",
+  "servingGrams": 130.0,
+  "calories": 112.0,
+  "protein": 2.0,
+  "carbs": 26.0,
+  "fat": 0.1,
+  "pricePKR": 50.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Boiled potato",
+  "aliases": [
+   "aloo",
+   "boiled aloo",
+   "potato"
+  ],
+  "category": "sabzi",
+  "servingDescription": "1 medium",
+  "servingGrams": 150.0,
+  "calories": 130.0,
+  "protein": 3.0,
+  "carbs": 30.0,
+  "fat": 0.2,
+  "pricePKR": 30.0,
+  "dietTags": [
+   "halal",
+   "vegetarian"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Mutton tikka",
+  "aliases": [
+   "mutton tikka",
+   "mutton boti"
+  ],
+  "category": "kebab",
+  "servingDescription": "6 pieces",
+  "servingGrams": 100.0,
+  "calories": 260.0,
+  "protein": 25.0,
+  "carbs": 2.0,
+  "fat": 17.0,
+  "pricePKR": 500.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": true,
+  "verified": false
+ },
+ {
+  "name": "Chicken wings",
+  "aliases": [
+   "wings",
+   "chicken wings"
+  ],
+  "category": "fast_food",
+  "servingDescription": "6 pieces",
+  "servingGrams": 180.0,
+  "calories": 480.0,
+  "protein": 36.0,
+  "carbs": 6.0,
+  "fat": 34.0,
+  "pricePKR": 550.0,
+  "dietTags": [
+   "halal"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Lassi with protein",
+  "aliases": [
+   "protein lassi"
+  ],
+  "category": "drink",
+  "servingDescription": "1 glass",
+  "servingGrams": 300.0,
+  "calories": 250.0,
+  "protein": 30.0,
+  "carbs": 15.0,
+  "fat": 7.0,
+  "pricePKR": 350.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Yogurt with fruit",
+  "aliases": [
+   "fruit yogurt",
+   "dahi fruit"
+  ],
+  "category": "dairy",
+  "servingDescription": "1 bowl",
+  "servingGrams": 250.0,
+  "calories": 200.0,
+  "protein": 8.0,
+  "carbs": 32.0,
+  "fat": 5.0,
+  "pricePKR": 140.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ },
+ {
+  "name": "Dates and milk",
+  "aliases": [
+   "khajoor doodh",
+   "dates milk"
+  ],
+  "category": "dairy",
+  "servingDescription": "1 glass + 3 dates",
+  "servingGrams": 274.0,
+  "calories": 230.0,
+  "protein": 8.6,
+  "carbs": 30.0,
+  "fat": 9.0,
+  "pricePKR": 110.0,
+  "dietTags": [
+   "halal",
+   "vegetarian",
+   "contains-dairy"
+  ],
+  "isMainDish": false,
+  "verified": false
+ }
+]

@@ -1,0 +1,380 @@
+[
+ {
+  "name": "Barbell bench press",
+  "muscleGroup": "chest",
+  "equipment": "barbell",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 6,
+  "defaultRepMax": 10
+ },
+ {
+  "name": "Incline dumbbell press",
+  "muscleGroup": "chest",
+  "equipment": "dumbbells",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Dumbbell bench press",
+  "muscleGroup": "chest",
+  "equipment": "dumbbells",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Machine chest press",
+  "muscleGroup": "chest",
+  "equipment": "machine",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Push-up",
+  "muscleGroup": "chest",
+  "equipment": "bodyweight",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 10,
+  "defaultRepMax": 20
+ },
+ {
+  "name": "Pec deck fly",
+  "muscleGroup": "chest",
+  "equipment": "machine",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 10,
+  "defaultRepMax": 15
+ },
+ {
+  "name": "Overhead barbell press",
+  "muscleGroup": "shoulders",
+  "equipment": "barbell",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 6,
+  "defaultRepMax": 10
+ },
+ {
+  "name": "Dumbbell shoulder press",
+  "muscleGroup": "shoulders",
+  "equipment": "dumbbells",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Lateral raise",
+  "muscleGroup": "shoulders",
+  "equipment": "dumbbells",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 12,
+  "defaultRepMax": 15
+ },
+ {
+  "name": "Machine shoulder press",
+  "muscleGroup": "shoulders",
+  "equipment": "machine",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Triceps rope pushdown",
+  "muscleGroup": "triceps",
+  "equipment": "cable",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 10,
+  "defaultRepMax": 15
+ },
+ {
+  "name": "Overhead triceps extension",
+  "muscleGroup": "triceps",
+  "equipment": "dumbbell",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 10,
+  "defaultRepMax": 15
+ },
+ {
+  "name": "Parallel bar dips",
+  "muscleGroup": "triceps",
+  "equipment": "bodyweight",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Close-grip bench press",
+  "muscleGroup": "triceps",
+  "equipment": "barbell",
+  "type": "upper",
+  "pattern": "push",
+  "defaultRepMin": 6,
+  "defaultRepMax": 10
+ },
+ {
+  "name": "Lat pulldown",
+  "muscleGroup": "back",
+  "equipment": "cable",
+  "type": "upper",
+  "pattern": "pull",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Seated cable row",
+  "muscleGroup": "back",
+  "equipment": "cable",
+  "type": "upper",
+  "pattern": "pull",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Barbell row",
+  "muscleGroup": "back",
+  "equipment": "barbell",
+  "type": "upper",
+  "pattern": "pull",
+  "defaultRepMin": 6,
+  "defaultRepMax": 10
+ },
+ {
+  "name": "One-arm dumbbell row",
+  "muscleGroup": "back",
+  "equipment": "dumbbell",
+  "type": "upper",
+  "pattern": "pull",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Pull-up",
+  "muscleGroup": "back",
+  "equipment": "bodyweight",
+  "type": "upper",
+  "pattern": "pull",
+  "defaultRepMin": 5,
+  "defaultRepMax": 10
+ },
+ {
+  "name": "T-bar row",
+  "muscleGroup": "back",
+  "equipment": "machine",
+  "type": "upper",
+  "pattern": "pull",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Face pull",
+  "muscleGroup": "back",
+  "equipment": "cable",
+  "type": "upper",
+  "pattern": "pull",
+  "defaultRepMin": 12,
+  "defaultRepMax": 15
+ },
+ {
+  "name": "Barbell curl",
+  "muscleGroup": "biceps",
+  "equipment": "barbell",
+  "type": "upper",
+  "pattern": "pull",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Dumbbell curl",
+  "muscleGroup": "biceps",
+  "equipment": "dumbbells",
+  "type": "upper",
+  "pattern": "pull",
+  "defaultRepMin": 10,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Hammer curl",
+  "muscleGroup": "biceps",
+  "equipment": "dumbbells",
+  "type": "upper",
+  "pattern": "pull",
+  "defaultRepMin": 10,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Preacher curl",
+  "muscleGroup": "biceps",
+  "equipment": "machine",
+  "type": "upper",
+  "pattern": "pull",
+  "defaultRepMin": 10,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Back squat",
+  "muscleGroup": "quads",
+  "equipment": "barbell",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 6,
+  "defaultRepMax": 10
+ },
+ {
+  "name": "Leg press",
+  "muscleGroup": "quads",
+  "equipment": "machine",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Goblet squat",
+  "muscleGroup": "quads",
+  "equipment": "dumbbell",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Walking lunge",
+  "muscleGroup": "quads",
+  "equipment": "dumbbells",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 10,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Leg extension",
+  "muscleGroup": "quads",
+  "equipment": "machine",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 10,
+  "defaultRepMax": 15
+ },
+ {
+  "name": "Bulgarian split squat",
+  "muscleGroup": "quads",
+  "equipment": "dumbbells",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Romanian deadlift",
+  "muscleGroup": "hamstrings",
+  "equipment": "barbell",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 6,
+  "defaultRepMax": 10
+ },
+ {
+  "name": "Lying leg curl",
+  "muscleGroup": "hamstrings",
+  "equipment": "machine",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 10,
+  "defaultRepMax": 15
+ },
+ {
+  "name": "Conventional deadlift",
+  "muscleGroup": "hamstrings",
+  "equipment": "barbell",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 5,
+  "defaultRepMax": 8
+ },
+ {
+  "name": "Barbell hip thrust",
+  "muscleGroup": "glutes",
+  "equipment": "barbell",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Cable glute kickback",
+  "muscleGroup": "glutes",
+  "equipment": "cable",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 12,
+  "defaultRepMax": 15
+ },
+ {
+  "name": "Standing calf raise",
+  "muscleGroup": "calves",
+  "equipment": "machine",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 10,
+  "defaultRepMax": 15
+ },
+ {
+  "name": "Seated calf raise",
+  "muscleGroup": "calves",
+  "equipment": "machine",
+  "type": "lower",
+  "pattern": "legs",
+  "defaultRepMin": 12,
+  "defaultRepMax": 15
+ },
+ {
+  "name": "Cable crunch",
+  "muscleGroup": "core",
+  "equipment": "cable",
+  "type": "upper",
+  "pattern": "core",
+  "defaultRepMin": 12,
+  "defaultRepMax": 15
+ },
+ {
+  "name": "Hanging leg raise",
+  "muscleGroup": "core",
+  "equipment": "bodyweight",
+  "type": "lower",
+  "pattern": "core",
+  "defaultRepMin": 10,
+  "defaultRepMax": 15
+ },
+ {
+  "name": "Ab wheel rollout",
+  "muscleGroup": "core",
+  "equipment": "ab wheel",
+  "type": "upper",
+  "pattern": "core",
+  "defaultRepMin": 8,
+  "defaultRepMax": 12
+ },
+ {
+  "name": "Decline sit-up",
+  "muscleGroup": "core",
+  "equipment": "bench",
+  "type": "upper",
+  "pattern": "core",
+  "defaultRepMin": 12,
+  "defaultRepMax": 15
+ }
+]
