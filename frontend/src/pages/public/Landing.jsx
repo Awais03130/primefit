@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import ThemeToggle from '../../components/ThemeToggle.jsx';
 import {
   BadgeCheck,
   Check,
@@ -75,6 +76,7 @@ function SiteHeader() {
               </Link>
             </>
           )}
+          <ThemeToggle className="hidden h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-chalk sm:flex" />
           <button
             type="button"
             className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-chalk lg:hidden"
@@ -105,6 +107,9 @@ function SiteHeader() {
                 </Link>
               </li>
             )}
+            <li className="sm:hidden">
+              <ThemeToggle withLabel className="flex w-full items-center gap-2.5 py-3.5 text-[17px] font-semibold text-ink" />
+            </li>
             {!user && (
               <>
                 <li>
@@ -148,7 +153,7 @@ function Hero() {
             </div>
           </div>
           <HostStage pose="welcome" className="rise mx-auto w-full max-w-[460px]" imgClass="float-slow w-[74%] max-w-[340px]" style={{ '--d': '200ms' }}>
-            Hi, I’m Gymly! Tell me what you ate and I’ll do the maths from your gym’s food database.
+            Hi, I’m Gymly! Tell me what you ate and I’ll do the maths from your gym’s food list.
           </HostStage>
         </div>
       </div>
@@ -160,7 +165,7 @@ function Hero() {
 
 const FEATURES = [
   { icon: QrCode, title: 'QR check-in and streaks', text: 'Show your personal code at the front desk. Every visit adds to your streak and unlocks milestones.' },
-  { icon: Utensils, title: 'Meals in plain words', text: 'Type “2 rotis and daal mash” and get calories and protein straight from the gym’s food database.' },
+  { icon: Utensils, title: 'Meals in plain words', text: 'Type “2 rotis and daal mash” and get calories and protein straight from the gym’s food list.' },
   { icon: Wallet, title: 'A diet plan that fits your budget', text: 'Seven days of local meals built around your goal and the weekly budget you set in rupees.' },
   { icon: Dumbbell, title: 'Workouts that move you forward', text: 'A split based on your training days. Hit the top of the rep range twice and the weight goes up.' },
   { icon: TrendingUp, title: 'Progress you can see', text: 'Weight, visits and meals in simple charts, so you and your coach can see what is working.' },
@@ -254,7 +259,7 @@ function CheckInDemo() {
   const [ref, seen] = useInView({ threshold: 0.4 });
   return (
     <div ref={ref} className="flex w-full items-center gap-4 rounded-[26px] bg-paper p-4 ring-1 ring-rule sm:p-5">
-      <span className="flex h-[92px] w-[92px] shrink-0 items-center justify-center rounded-[20px] bg-ink text-white">
+      <span className="flex h-[92px] w-[92px] shrink-0 items-center justify-center rounded-[20px] bg-ink text-paper">
         <QrCode className="h-14 w-14" aria-hidden="true" />
       </span>
       <div className="min-w-0">
@@ -338,7 +343,7 @@ function MilestoneDemo() {
 
 const DAY = [
   { time: 'At the front desk', pose: 'phone', say: 'Morning! Show this code at the desk. Every visit adds to your streak.', demo: CheckInDemo },
-  { time: 'After lunch', pose: 'meal', say: 'Just type what you ate. The numbers come from the gym’s food database, never a guess.', demo: MealDemo },
+  { time: 'After lunch', pose: 'meal', say: 'Just type what you ate. The numbers come from the gym’s food list, never a guess.', demo: MealDemo },
   { time: 'On the gym floor', pose: 'lift', say: 'Log your sets. Hit the top of the rep range twice and I’ll add weight next time.', demo: SetsDemo },
   { time: 'End of the week', pose: 'cheer', say: 'Eight days in a row. That’s a new milestone, well done!', demo: MilestoneDemo },
 ];
@@ -395,7 +400,7 @@ function ForGyms() {
             <h3 className="mt-1 font-display text-[26px] font-extrabold leading-tight tracking-[-0.03em] text-ink">A plan and a reason to come back.</h3>
             <Bullets items={['A personal QR code for check-in', 'Diet and workout plans made for them', 'Meal log and a food assistant', 'Streaks, milestones and progress charts']} />
             <div className="mt-8 flex items-center gap-3 rounded-[18px] bg-chalk p-3.5 lg:mt-auto" aria-hidden="true">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-ink text-white">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-ink text-paper">
                 <QrCode className="h-6 w-6" />
               </span>
               <div className="min-w-0">
@@ -423,7 +428,7 @@ function ForGyms() {
           <Reveal as="article" delay={220} className="panel lift flex flex-col p-7 sm:p-8">
             <p className="text-[14px] font-semibold text-brand">Gym owners</p>
             <h3 className="mt-1 font-display text-[26px] font-extrabold leading-tight tracking-[-0.03em] text-ink">Know how the gym is really doing.</h3>
-            <Bullets items={['Active members, renewals and daily check-ins', 'Membership plans and memberships ending soon', 'Food database with local prices', 'Attendance records and 30-day retention']} />
+            <Bullets items={['Active members, renewals and daily check-ins', 'Membership plans and memberships ending soon', 'Food list with local prices', 'Attendance records and 30-day retention']} />
             <div className="mt-8 flex h-[84px] items-end gap-1.5 lg:mt-auto" aria-hidden="true">
               {[46, 62, 54, 78, 70, 92, 84, 100, 88, 74, 96, 82].map((v, i) => (
                 <span key={i} className={`grow-bar flex-1 rounded-t-[6px] ${i === 7 ? 'bg-brand' : 'bg-brand-soft-2'}`} style={{ height: `${v}%`, '--d': `${300 + i * 45}ms` }} />
@@ -472,7 +477,7 @@ function HowItWorks() {
 /* ------------------------------------------------------------------ trust */
 
 const PROMISES = [
-  { icon: Database, title: 'Food numbers come from a real database', text: 'Every calorie and gram of protein comes from the gym’s food list. The AI only reads what you typed. It never makes numbers up.' },
+  { icon: Database, title: 'Food numbers come from a real food list', text: 'Every calorie and gram of protein comes from the gym’s food list. The AI only reads what you typed. It never makes numbers up.' },
   { icon: ShieldCheck, title: 'Plans follow clear rules', text: 'Diet and workout plans are built by fixed rules from your profile, and a coach approves them before you see them.' },
   { icon: BadgeCheck, title: 'Nothing is sent without a coach', text: 'Check-in messages to members are drafted for the coach and only go out after the coach approves them.' },
 ];
@@ -503,7 +508,7 @@ function Promises() {
 const FAQ = [
   {
     q: 'Where do the calorie numbers come from?',
-    a: 'From the gym’s food database of local dishes and staples, with calories, protein, carbs, fat and price for a standard serving. When you type a meal, MyPrimeFit matches it to foods in that list. It never invents nutrition numbers.',
+    a: 'From the gym’s food list of local dishes and staples, with calories, protein, carbs, fat and price for a standard serving. When you type a meal, MyPrimeFit matches it to foods in that list. It never invents nutrition numbers.',
   },
   {
     q: 'Who makes my diet and workout plan?',
