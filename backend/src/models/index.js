@@ -172,7 +172,9 @@ const planItem = {
   carbs: Number,
   fat: Number,
   pricePKR: Number,
-  verified: Boolean,
+  serving: String, // the food's standard portion, e.g. "1 roti" or "1 bowl"
+  wholeOnly: Boolean, // pieces are served whole, bowls and cups can be halves
+  verified: Boolean, // older plans only
 };
 
 const dietPlanSchema = new Schema(
@@ -295,7 +297,9 @@ const outreachSchema = new Schema(
     coachId: { ...ref('User'), index: true },
     text: { type: String, required: true },
     reason: String,
-    status: { type: String, enum: ['pending', 'approved', 'rejected', 'sent', 'failed'], default: 'pending', index: true },
+    // approved = waiting for n8n to send it, sending = n8n has picked it up.
+    status: { type: String, enum: ['pending', 'approved', 'sending', 'rejected', 'sent', 'failed'], default: 'pending', index: true },
+    claimedAt: Date,
     approvedBy: ref('User'),
     rejectionReason: String,
     sentAt: Date,
@@ -373,3 +377,7 @@ export const Upload = model('Upload', uploadSchema);
 export const EmailLog = model('EmailLog', emailLogSchema);
 export const AiCallLog = model('AiCallLog', aiCallLogSchema);
 export const AuthCode = model('AuthCode', authCodeSchema);
+
+// One-time data fixes that run at start-up, recorded so each runs once.
+const migrationSchema = new Schema({ key: { type: String, required: true, unique: true }, ranAt: { type: Date, default: Date.now } });
+export const Migration = model('Migration', migrationSchema);
