@@ -69,7 +69,7 @@ function AssignModal({ onClose, onDone }) {
               <div>
                 <input {...p} className="field" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, phone or ID" />
                 {matches.length > 0 && (
-                  <ul className="mt-1 divide-y divide-chalk-2 rounded-[16px] border border-rule bg-white">
+                  <ul className="mt-1 divide-y divide-chalk-2 rounded-[16px] border border-rule bg-paper">
                     {matches.map((m) => (
                       <li key={m._id}>
                         <button type="button" className="w-full px-3 py-2 text-left hover:bg-chalk" onClick={() => setMember(m)}>

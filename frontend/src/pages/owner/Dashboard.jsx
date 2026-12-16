@@ -35,7 +35,7 @@ export default function OwnerDashboard() {
         </Panel>
         <Panel title="Members by risk level" action={<Link to="/staff/risk" className="-my-1 rounded-full px-2.5 py-1.5 text-[13.5px] font-semibold text-steel hover:bg-brand-soft hover:text-brand">Details</Link>}>
           <RiskStack levels={data.riskLevels} />
-          <p className="mt-3 text-[12.5px] text-steel">Rule-based score, not machine learning.</p>
+          <p className="mt-3 text-[12.5px] text-steel">Based on visits, meal logs and plan targets.</p>
         </Panel>
       </div>
 
