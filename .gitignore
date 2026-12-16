@@ -3,6 +3,7 @@ dist/
 .env
 .env.local
 infra/.env
+infra/n8n-local/.n8n/
 *.log
 .DS_Store
 
