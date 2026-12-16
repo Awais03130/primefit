@@ -33,11 +33,8 @@ export const MEAL_LABEL = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Din
 export const GOAL_LABEL = { lose: 'Lose weight', maintain: 'Maintain', gain: 'Gain weight' };
 export const ACTIVITY_LABEL = { sedentary: 'Sedentary', light: 'Light', moderate: 'Moderate', active: 'Active' };
 
-export function servingsText(s) {
-  const n = Number(s);
-  if (Number.isInteger(n)) return String(n);
-  return n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
-}
+// 1.5 -> "1½", 0.5 -> "½", 2 -> "2".
+export { amount as servingsText } from './portions.js';
 
 export function initials(name = '') {
   return name
