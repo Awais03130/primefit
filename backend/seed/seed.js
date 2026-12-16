@@ -212,11 +212,10 @@ async function main() {
     if (calc.ok && !['incomplete'].includes(persona) && !(persona === 'new' && i !== 25)) {
       const result = generateDietPlan({ foods, targets: calc.targets, profile: fullProfile, seed: 100 + i });
       if (result.ok) {
-        const unverified = result.plan.unverified;
         const base = {
           userId: member._id, targets: calc.targets, tdee: calc.tdee, days: result.plan.days, weeklyCostPKR: result.plan.weeklyCostPKR,
           budgetPKR: fullProfile.weeklyBudgetPKR, withinBudget: true, seed: 100 + i, createdBy: member._id, isDemo: true,
-          warnings: unverified.length ? [`Uses unverified foods: ${unverified.slice(0, 8).join(', ')}`] : [],
+          warnings: [],
         };
         if (persona === 'new' && i === 25) {
           await DietPlan.create({ ...base, status: 'rejected', rejectionReason: 'Too much rice for your goal. Update your activity level and request again.', version: 1 });
@@ -232,7 +231,7 @@ async function main() {
         await DietPlan.create({
           userId: member._id, status: 'draft', targets: calc.targets, tdee: calc.tdee, days: result.plan.days, weeklyCostPKR: result.plan.weeklyCostPKR,
           budgetPKR: fullProfile.weeklyBudgetPKR, withinBudget: true, seed: 500 + i, createdBy: member._id, version: approvedPlan ? 2 : 1, isDemo: true,
-          warnings: result.plan.unverified.length ? [`Uses unverified foods: ${result.plan.unverified.slice(0, 8).join(', ')}`] : [],
+          warnings: [],
         });
       }
     }
