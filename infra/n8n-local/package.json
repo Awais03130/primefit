@@ -1,0 +1,15 @@
+{
+  "name": "myprimefit-n8n-local",
+  "private": true,
+  "description": "MyPrimeFit's n8n on a laptop. Run from the project folder: node infra/n8n-local/start.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node start.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "n8n": "2.50.7"
+  }
+}
