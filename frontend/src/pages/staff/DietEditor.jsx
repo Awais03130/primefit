@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Minus, Plus, Trash2 } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api.js';
 import { useApi } from '../../lib/hooks.js';
 import { kcal, MEAL_LABEL, pkr } from '../../lib/format.js';
 import { Disclaimer, ErrorNote, Field, Loading, Modal, Notice, PageHeader, Panel, StatusPill, useToast } from '../../components/ui.jsx';
 import FoodSearch from '../../components/FoodSearch.jsx';
+import { amount, portionStep, portionText } from '../../lib/portions.js';
 
 const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -19,14 +20,14 @@ function toLocal(days) {
       items: m.items.map((i) => ({
         foodId: i.foodId,
         name: i.name,
+        serving: i.serving,
         servings: i.servings,
-        verified: i.verified,
         per: { calories: i.calories / i.servings, protein: i.protein / i.servings, carbs: i.carbs / i.servings, fat: i.fat / i.servings, pricePKR: i.pricePKR / i.servings },
       })),
     })),
   }));
 }
-const fromFood = (f) => ({ foodId: f._id, name: f.name, servings: 1, verified: f.verified, per: { calories: f.calories, protein: f.protein, carbs: f.carbs, fat: f.fat, pricePKR: f.pricePKR } });
+const fromFood = (f) => ({ foodId: f._id, name: f.name, serving: f.servingDescription, servings: 1, per: { calories: f.calories, protein: f.protein, carbs: f.carbs, fat: f.fat, pricePKR: f.pricePKR } });
 const val = (i, k) => i.per[k] * (Number(i.servings) || 0);
 
 export default function DietEditor() {
@@ -139,16 +140,16 @@ export default function DietEditor() {
       <Link to="/staff/approvals" className="-ml-2 mb-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-[14px] font-semibold text-steel hover:bg-brand-soft hover:text-ink">
         <ArrowLeft className="h-4 w-4" /> Approvals
       </Link>
-      <PageHeader title={`Diet plan for ${plan.userId.name}`} description={`Version ${plan.version}. Built by the rule-based generator from the food database. Edit foods and amounts, then approve.`} actions={<StatusPill status={plan.status} />} />
+      <PageHeader title={`Diet plan for ${plan.userId.name}`} description={`Version ${plan.version}. Made from the gym’s food list to fit this member’s calories, protein and budget. Change foods or amounts, then approve.`} actions={<StatusPill status={plan.status} />} />
       {err && <div className="mb-4"><ErrorNote message={err} /></div>}
-      {plan.warnings?.map((w) => <Notice key={w} tone="warn" className="mb-3">{w}</Notice>)}
+      {plan.warnings?.filter((w) => !/unverified/i.test(w)).map((w) => <Notice key={w} tone="warn" className="mb-3">{w}</Notice>)}
       {!isDraft && <Notice tone="info" className="mb-4">This plan is {plan.status}. Only drafts can be changed.</Notice>}
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Panel>
           <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1">
             {days.map((x, i) => (
-              <button key={x.day} type="button" onClick={() => setDayIdx(i)} className={`min-w-[62px] rounded-[16px] border px-3 py-2 text-center ${i === dayIdx ? 'border-brand bg-brand text-white' : 'border-rule bg-white hover:border-brand-bright'}`}>
+              <button key={x.day} type="button" onClick={() => setDayIdx(i)} className={`min-w-[62px] rounded-[16px] border px-3 py-2 text-center ${i === dayIdx ? 'border-brand bg-brand text-white' : 'border-rule bg-paper hover:border-brand-bright'}`}>
                 <span className="block text-[13px] font-semibold">{DAY_NAMES[i]}</span>
                 <span className={`num block text-[17px] ${i === dayIdx ? 'text-pop' : off(totals[i]) ? 'text-plate-red' : ''}`}>{kcal(totals[i].calories)}</span>
               </button>
@@ -156,7 +157,7 @@ export default function DietEditor() {
           </div>
           <div className="space-y-3">
             {d.meals.map((m, mi) => (
-              <div key={mi} className="rounded-[18px] border border-chalk-2 bg-white">
+              <div key={mi} className="rounded-[18px] border border-chalk-2 bg-paper">
                 <div className="flex items-center justify-between border-b border-chalk-2 px-4 py-2.5">
                   <h2 className="text-[19px] font-semibold">{MEAL_LABEL[m.mealType]}</h2>
                   <span className="num text-[17px] font-semibold">{kcal(m.items.reduce((s, i) => s + val(i, 'calories'), 0))}<span className="font-sans text-[13px] font-normal text-steel"> / {kcal(m.targetCalories)} kcal</span></span>
@@ -164,19 +165,32 @@ export default function DietEditor() {
                 <ul className="divide-y divide-chalk-2">
                   {m.items.map((it, ii) => (
                     <li key={ii} className="flex flex-wrap items-center gap-2 px-4 py-2">
-                      <span className="min-w-[150px] flex-1 text-[15px]">
-                        {it.name}
-                        {!it.verified && <span className="ml-2 rounded-full bg-plate-yellow/20 px-2 py-0.5 text-[11px] font-semibold text-plate-yellow-dark">Unverified</span>}
+                      <span className="min-w-[150px] flex-1">
+                        <span className="block text-[15px]">{it.name}</span>
+                        <span className="block text-[13px] text-steel">{portionText(it.servings, it.serving)}</span>
                       </span>
-                      <input
-                        className="field w-[74px] py-1.5 text-center"
-                        inputMode="decimal"
-                        disabled={!isDraft}
-                        value={it.servings}
-                        aria-label={`Servings of ${it.name}`}
-                        onChange={(e) => mutate((ds) => { ds[dayIdx].meals[mi].items[ii].servings = e.target.value; })}
-                      />
-                      <span className="w-[54px] text-[12px] text-steel">servings</span>
+                      {/* Pieces (roti, eggs) change by one; bowls, cups and grams by half. */}
+                      <div className="flex items-center gap-1" role="group" aria-label={`Amount of ${it.name}`}>
+                        <button
+                          type="button"
+                          className="btn-ghost btn-sm px-2"
+                          disabled={!isDraft || Number(it.servings) <= portionStep(it.serving)}
+                          aria-label={`Less ${it.name}`}
+                          onClick={() => mutate((ds) => { const x = ds[dayIdx].meals[mi].items[ii]; x.servings = Math.max(portionStep(x.serving), Number(x.servings) - portionStep(x.serving)); })}
+                        >
+                          <Minus className="h-3.5 w-3.5" />
+                        </button>
+                        <span className="num w-[38px] text-center text-[17px] font-semibold" aria-live="polite">{amount(it.servings)}</span>
+                        <button
+                          type="button"
+                          className="btn-ghost btn-sm px-2"
+                          disabled={!isDraft || Number(it.servings) >= 10}
+                          aria-label={`More ${it.name}`}
+                          onClick={() => mutate((ds) => { const x = ds[dayIdx].meals[mi].items[ii]; x.servings = Math.min(10, Number(x.servings) + portionStep(x.serving)); })}
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
                       <span className="num w-[64px] text-right text-[16px] font-semibold">{kcal(val(it, 'calories'))}</span>
                       {isDraft && (
                         <>
@@ -243,7 +257,7 @@ export default function DietEditor() {
       </div>
 
       <Modal open={!!swap} onClose={() => setSwap(null)} title={swap?.ii === null ? 'Add food' : 'Swap food'}>
-        <p className="mb-3 text-[14px] text-steel">Search the food database. The new food starts at one serving.</p>
+        <p className="mb-3 text-[14px] text-steel">Search the food list. The new food starts at one portion.</p>
         <FoodSearch
           autoFocus
           onPick={(f) => {

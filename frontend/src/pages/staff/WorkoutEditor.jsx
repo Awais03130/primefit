@@ -77,7 +77,7 @@ export default function WorkoutEditor() {
       <Link to="/staff/approvals" className="-ml-2 mb-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-[14px] font-semibold text-steel hover:bg-brand-soft hover:text-ink">
         <ArrowLeft className="h-4 w-4" /> Approvals
       </Link>
-      <PageHeader title={`Workout plan for ${plan.userId.name}`} description={`${plan.template}. Rule-based template; change exercises, sets or rep ranges before approving.`} actions={<StatusPill status={plan.status} />} />
+      <PageHeader title={`Workout plan for ${plan.userId.name}`} description={`${plan.template}. Change exercises, sets or rep ranges before approving.`} actions={<StatusPill status={plan.status} />} />
       {err && <div className="mb-4"><ErrorNote message={err} /></div>}
       {!isDraft && <Notice tone="info" className="mb-4">This plan is {plan.status}. Only drafts can be changed.</Notice>}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -86,7 +86,7 @@ export default function WorkoutEditor() {
             <Panel key={di} title={d.name}>
               <ul className="space-y-3">
                 {d.exercises.map((e, ei) => (
-                  <li key={ei} className="rounded-[16px] border border-chalk-2 bg-white p-2.5">
+                  <li key={ei} className="rounded-[16px] border border-chalk-2 bg-paper p-2.5">
                     <div className="flex items-center gap-2">
                       <select
                         className="field min-w-0 py-1.5"

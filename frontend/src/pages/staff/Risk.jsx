@@ -21,7 +21,7 @@ export default function Risk() {
     <div>
       <PageHeader
         title="Members at risk"
-        description="A rule-based score from 0 to 100, not machine learning. Visits dropping, meals not logged and days off target each add points. Recomputed every night."
+        description="A score from 0 to 100. It goes up when visits drop, meals are not logged or days miss the target. Updated every night."
         actions={
           <>
             <DemoLabel show={items.some((r) => r.isDemo)} />
@@ -33,7 +33,7 @@ export default function Risk() {
                 setBusy(true);
                 try {
                   const r = await api.post('/risk/recompute', {});
-                  toast(`Recomputed ${r.data.recomputed} members`);
+                  toast(`Updated scores for ${r.data.recomputed} members`);
                   reload();
                 } catch (e) {
                   toast(errorMessage(e), 'error');
@@ -42,7 +42,7 @@ export default function Risk() {
                 }
               }}
             >
-              <RefreshCw className="h-4 w-4" /> {busy ? 'Recomputing…' : 'Recompute now'}
+              <RefreshCw className="h-4 w-4" /> {busy ? 'Updating…' : 'Update now'}
             </button>
           </>
         }

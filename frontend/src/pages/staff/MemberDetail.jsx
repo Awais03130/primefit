@@ -128,14 +128,14 @@ export default function MemberDetail() {
       </PageHeader>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <Panel title="Risk" action={<button type="button" className="btn-ghost btn-sm" disabled={busy === 'risk'} onClick={recompute}><RefreshCw className="h-3.5 w-3.5" /> Recompute</button>}>
+        <Panel title="Risk" action={<button type="button" className="btn-ghost btn-sm" disabled={busy === 'risk'} onClick={recompute}><RefreshCw className="h-3.5 w-3.5" /> Update</button>}>
           {d.risk ? (
             <>
               <RiskBadge level={d.risk.level} score={d.risk.score} />
               <ul className="mt-3 list-disc space-y-1 pl-5 text-[14px]">
                 {d.risk.reasons.map((r) => <li key={r}>{r}</li>)}
               </ul>
-              <p className="mt-3 text-[12.5px] text-steel">Rule-based, not machine learning. Updated {dateTime(d.risk.computedAt)}.</p>
+              <p className="mt-3 text-[12.5px] text-steel">Based on visits, meal logs and plan targets. Updated {dateTime(d.risk.computedAt)}.</p>
             </>
           ) : (
             <p className="text-steel">Not scored yet.</p>

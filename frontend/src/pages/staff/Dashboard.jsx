@@ -48,7 +48,7 @@ export default function CoachDashboard() {
               ))}
             </ul>
           )}
-          <p className="border-t border-chalk-2 px-5 py-2.5 text-[12.5px] text-steel">Rule-based score from visits, meal logs and plan adherence. Not machine learning.</p>
+          <p className="border-t border-chalk-2 px-5 py-2.5 text-[12.5px] text-steel">Based on visits, meal logs and how closely members follow their plan.</p>
         </Panel>
 
         <div className="space-y-5">
@@ -84,7 +84,7 @@ export default function CoachDashboard() {
           </Panel>
           <Panel title="Check-in messages" action={<Link to="/staff/outreach" className="-my-1 rounded-full px-2.5 py-1.5 text-[13.5px] font-semibold text-steel hover:bg-brand-soft hover:text-brand">Open</Link>} bodyClass="p-0">
             {data.outreachPending.length === 0 ? (
-              <p className="px-5 py-6 text-[15px] text-steel">No drafts waiting. n8n creates them when a member becomes high risk.</p>
+              <p className="px-5 py-6 text-[15px] text-steel">No messages waiting. A draft appears here when a member becomes high risk.</p>
             ) : (
               <ul className="divide-y divide-chalk-2">
                 {data.outreachPending.slice(0, 5).map((m) => (
