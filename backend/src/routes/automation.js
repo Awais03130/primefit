@@ -16,8 +16,7 @@ router.use(requireApiKey);
 
 const appUrl = () => env.frontendUrl.split(',')[0];
 
-// Fix from the review: Render free services sleep, so in-process cron is unreliable.
-// n8n (always on, on the VM) calls this at 00:05 Asia/Karachi every night.
+// n8n calls this at 00:05 Asia/Karachi every night.
 router.post(
   '/nightly',
   asyncHandler(async (_req, res) => {
@@ -121,6 +120,49 @@ router.get(
       return { name: m.name, firstName: m.name.split(' ')[0], email: m.email, visits: visits.get(k) || 0, workouts: sessions.get(k) || 0, mealDays: byDay.size, avgCalories: avg, targetCalories: targetBy.get(k) || null, weightChange14d: change };
     });
     res.json({ from, to: today, appUrl: appUrl(), items });
+  }),
+);
+
+// Approved check-in messages waiting to be emailed. Each call claims what it returns, so two
+// n8n runs never send the same message. A claim older than 10 minutes is offered again.
+router.get(
+  '/outreach-queue',
+  asyncHandler(async (_req, res) => {
+    const stale = new Date(Date.now() - 10 * 60000);
+    const waiting = await OutreachMessage.find({ $or: [{ status: 'approved' }, { status: 'sending', claimedAt: { $lt: stale } }] })
+      .sort({ updatedAt: 1 })
+      .limit(20)
+      .populate('memberId', 'name email')
+      .populate('coachId', 'name email')
+      .lean();
+    const items = [];
+    for (const m of waiting) {
+      const claimed = await OutreachMessage.findOneAndUpdate(
+        { _id: m._id, status: m.status, updatedAt: m.updatedAt },
+        { $set: { status: 'sending', claimedAt: new Date() } },
+      );
+      if (!claimed || !m.memberId) continue;
+      items.push({ messageId: m._id, to: m.memberId.email, memberName: m.memberId.name, coachName: m.coachId?.name || 'your coach', coachEmail: m.coachId?.email, text: m.text });
+    }
+    res.json({ items });
+  }),
+);
+
+router.post(
+  '/outreach/:id/result',
+  validate(z.object({ status: z.enum(['sent', 'failed']), error: z.string().max(300).optional() })),
+  asyncHandler(async (req, res) => {
+    if (!/^[a-f0-9]{24}$/i.test(req.params.id)) return res.status(400).json({ error: 'Invalid id' });
+    const msg = await OutreachMessage.findById(req.params.id).populate('memberId', 'email');
+    if (!msg) return res.status(404).json({ error: 'Message not found' });
+    const sent = req.body.status === 'sent';
+    msg.status = sent ? 'sent' : 'failed';
+    msg.sentAt = sent ? new Date() : undefined;
+    msg.error = sent ? undefined : req.body.error || 'The email could not be sent';
+    msg.claimedAt = undefined;
+    await msg.save();
+    await EmailLog.create({ to: msg.memberId?.email || '', type: 'outreach', status: msg.status, error: msg.error, via: 'n8n' });
+    res.json({ ok: true, status: msg.status });
   }),
 );
 

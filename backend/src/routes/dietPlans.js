@@ -6,6 +6,7 @@ import { validate, validId } from '../middleware/common.js';
 import { asyncHandler, HttpError } from '../utils/http.js';
 import { calculateTargets, limitViolations, macrosForCalories } from '../services/nutrition.js';
 import { generateDietPlan, recalcPlanDays } from '../services/dietGenerator.js';
+import { isWholeOnly, roundPortion } from '../services/portions.js';
 import { sendTemplate } from '../services/mailer.js';
 import { DISCLAIMER } from '../config/rules.js';
 
@@ -29,7 +30,6 @@ router.post(
     if (!result.ok) return res.status(422).json({ error: result.reason, lowestFeasibleCostPKR: result.lowestFeasibleCostPKR });
     const warnings = [];
     if (!result.plan.feasible) warnings.push('Some days could not reach the exact calorie or protein window. Review before approving.');
-    if (result.plan.unverified.length) warnings.push(`Uses unverified foods: ${result.plan.unverified.slice(0, 8).join(', ')}${result.plan.unverified.length > 8 ? '…' : ''}`);
     const last = await DietPlan.findOne({ userId }).sort({ version: -1 }).select('version').lean();
     // Older drafts are replaced by the new draft. The approved plan stays active until a new one is approved.
     await DietPlan.updateMany({ userId, status: 'draft' }, { $set: { status: 'superseded' } });
@@ -138,16 +138,19 @@ router.patch(
           items: m.items.map((i) => {
             const f = byId.get(String(i.foodId));
             if (!f) throw new HttpError(400, 'A food in the plan no longer exists');
+            // Pieces stay whole (2 roti, not 1.5); bowls and cups can be halves.
+            const servings = roundPortion(i.servings, f.servingDescription);
             return {
               foodId: f._id,
               name: f.name,
-              servings: i.servings,
-              calories: Math.round(f.calories * i.servings),
-              protein: Math.round(f.protein * i.servings * 10) / 10,
-              carbs: Math.round(f.carbs * i.servings * 10) / 10,
-              fat: Math.round(f.fat * i.servings * 10) / 10,
-              pricePKR: Math.round(f.pricePKR * i.servings),
-              verified: !!f.verified,
+              serving: f.servingDescription,
+              wholeOnly: isWholeOnly(f.servingDescription),
+              servings,
+              calories: Math.round(f.calories * servings),
+              protein: Math.round(f.protein * servings),
+              carbs: Math.round(f.carbs * servings),
+              fat: Math.round(f.fat * servings),
+              pricePKR: Math.round(f.pricePKR * servings),
             };
           }),
         })),
@@ -156,8 +159,7 @@ router.patch(
       plan.days = recalced.days;
       plan.weeklyCostPKR = recalced.weeklyCostPKR;
       plan.withinBudget = recalced.weeklyCostPKR <= (profile.weeklyBudgetPKR || Infinity);
-      const unverified = [...new Set(days.flatMap((d) => d.meals.flatMap((m) => m.items.filter((i) => !i.verified).map((i) => i.name))))];
-      plan.warnings = unverified.length ? [`Uses unverified foods: ${unverified.slice(0, 8).join(', ')}`] : [];
+      plan.warnings = (plan.warnings || []).filter((w) => !/unverified/i.test(w));
     }
     if (req.body.coachNote !== undefined) plan.coachNote = req.body.coachNote;
     await plan.save();

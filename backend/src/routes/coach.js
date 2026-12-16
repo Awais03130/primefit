@@ -5,7 +5,6 @@ import { requireAuth, requireRole, assertMemberAccess, memberScopeFilter } from 
 import { validate, validId } from '../middleware/common.js';
 import { asyncHandler, HttpError } from '../utils/http.js';
 import { computeRiskForMember, recomputeAll } from '../services/risk.js';
-import { env } from '../config/env.js';
 
 const router = Router();
 // Mounted at /api, so the role check is per route (a router-level check would block other routers).
@@ -20,7 +19,7 @@ router.get(
     const filter = await memberScopeFilter(req.user);
     if (req.query.level) filter.level = req.query.level;
     const items = await RiskScore.find(filter).sort({ score: -1 }).populate({ path: 'userId', select: 'name memberCode email coachId', populate: { path: 'coachId', select: 'name' } }).lean();
-    res.json({ items: items.filter((r) => r.userId), method: 'Rule-based score from visits, meal logs and plan adherence. Not machine learning.' });
+    res.json({ items: items.filter((r) => r.userId), method: 'Based on visits, meal logs and how closely the member follows the plan.' });
   }),
 );
 
@@ -57,7 +56,7 @@ router.get(
   staff,
   asyncHandler(async (req, res) => {
     const filter = await memberScopeFilter(req.user, 'memberId');
-    if (req.query.status) filter.status = req.query.status;
+    if (req.query.status) filter.status = { $in: String(req.query.status).split(',') };
     const items = await OutreachMessage.find(filter).sort({ createdAt: -1 }).limit(100).populate('memberId', 'name email memberCode').populate('coachId', 'name').lean();
     res.json({ items });
   }),
@@ -84,9 +83,10 @@ router.patch(
   }),
 );
 
+// Approved messages wait in a queue. n8n checks it every minute, emails the member and
+// reports back (see /api/automation/outreach-queue), so the API never has to reach n8n.
 export async function triggerSend(msg) {
   const member = await User.findById(msg.memberId).lean();
-  const coach = msg.coachId ? await User.findById(msg.coachId).lean() : null;
   // Demo accounts use the reserved .demo domain, which has no inboxes.
   if (/\.demo$/i.test(member?.email || '')) {
     msg.status = 'failed';
@@ -94,27 +94,9 @@ export async function triggerSend(msg) {
     await msg.save();
     return msg;
   }
-  if (!env.n8n.sendWebhookUrl) {
-    msg.status = 'failed';
-    msg.error = 'N8N_SEND_WEBHOOK_URL is not configured';
-    await msg.save();
-    return msg;
-  }
-  try {
-    const r = await fetch(env.n8n.sendWebhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': env.n8n.apiKey },
-      body: JSON.stringify({ messageId: String(msg._id), to: member.email, memberName: member.name, coachName: coach?.name || 'your coach', coachEmail: coach?.email, text: msg.text }),
-      signal: AbortSignal.timeout(20000),
-    });
-    if (!r.ok) throw new Error(`n8n responded ${r.status}`);
-    msg.status = 'sent';
-    msg.sentAt = new Date();
-    msg.error = undefined;
-  } catch (e) {
-    msg.status = 'failed';
-    msg.error = e.message;
-  }
+  msg.status = 'approved';
+  msg.error = undefined;
+  msg.claimedAt = undefined;
   await msg.save();
   return msg;
 }
