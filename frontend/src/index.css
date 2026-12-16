@@ -2,6 +2,9 @@
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/dm-sans';
 
+/* Dark mode is a class on <html>, set by lib/theme.js (and before first paint in index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* MyPrimeFit tokens. Electric blue carries the brand, a lavender tint holds the
    guide's speech bubbles, and fields are soft grey fills without borders. */
 @theme {
@@ -35,11 +38,62 @@
   --color-plate-green: #16794b;
   --color-plate-red: #c4283f;
 
+  /* Dark surfaces that stay dark in both themes (selected chips, icon tiles, dark buttons). */
+  --color-night: #14161f;
+  --color-night-2: #1f2230;
+  /* Soft status fills and their text. */
+  --color-good-soft: #e3f5ec;
+  --color-warn-soft: #fff3d6;
+  --color-bad-ink: #a3372d;
+  --color-danger-soft: #fdecee;
+  --color-danger-soft-2: #f9e0e3;
+  --color-danger-ink: #b01e37;
+
   --radius-panel: 22px;
   --radius-field: 14px;
 
   --shadow-card: 0 1px 2px rgb(20 22 31 / 0.04);
   --shadow-lift: 0 2px 4px rgb(20 22 31 / 0.06), 0 22px 44px -22px rgb(34 56 255 / 0.45);
+}
+
+/* Dark theme: the same names, darker paper and lighter ink. Brand blue is lifted a little so
+   it reads on dark backgrounds. */
+.dark {
+  color-scheme: dark;
+  --color-ink: #eceef5;
+  --color-ink-2: #d9dce6;
+  --color-ink-3: #b8bcc9;
+  --color-steel: #a0a4b2;
+  --color-steel-2: #6c7080;
+  --color-chalk: #0d0f15;
+  --color-chalk-2: #1b1e29;
+  --color-paper: #151821;
+  --color-rule: #282c39;
+
+  --color-brand: #4b5dff;
+  --color-brand-2: #3d4ff0;
+  --color-brand-3: #c9d0ff;
+  --color-brand-bright: #7a88ff;
+  --color-brand-light: #36418f;
+  --color-brand-soft: #1b2150;
+  --color-brand-soft-2: #262e6b;
+
+  --color-plate-yellow-dark: #f3c25a;
+  --color-plate-blue: #7a88ff;
+  --color-plate-green: #4cc38a;
+  --color-plate-red: #f0566c;
+
+  --color-night: #262a37;
+  --color-night-2: #31364a;
+  --color-good-soft: #12301f;
+  --color-warn-soft: #3a2e10;
+  --color-bad-ink: #ff8a7a;
+  --color-danger-soft: #3a1820;
+  --color-danger-soft-2: #4a1d27;
+  --color-danger-ink: #ff8f9f;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 22px 44px -22px rgb(75 93 255 / 0.5);
 }
 
 @layer base {
@@ -99,13 +153,13 @@
   @apply btn bg-brand text-white hover:bg-brand-2 hover:shadow-[0_12px_26px_-14px_rgb(34_56_255/0.9)];
 }
 @utility btn-dark {
-  @apply btn bg-ink text-white hover:bg-ink-2;
+  @apply btn bg-night text-white hover:bg-night-2;
 }
 @utility btn-ghost {
   @apply btn bg-chalk-2 text-ink hover:bg-brand-soft;
 }
 @utility btn-danger {
-  @apply btn bg-[#FDECEE] text-[#B01E37] hover:bg-[#F9E0E3];
+  @apply btn bg-danger-soft text-danger-ink hover:bg-danger-soft-2;
 }
 @utility btn-sm {
   @apply px-3.5 py-2 text-sm;
