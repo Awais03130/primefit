@@ -1,17 +1,19 @@
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { dayLabel, kcal } from '../lib/format.js';
 
+// Theme colours come from CSS variables, so charts follow light and dark mode.
 export const COLORS = {
-  brand: '#2238FF',
-  bright: '#4B5DFF',
-  light: '#B9C3FF',
-  soft: '#EAEEFF',
+  brand: 'var(--color-brand)',
+  bright: 'var(--color-brand-bright)',
+  light: 'var(--color-brand-light)',
+  soft: 'var(--color-brand-soft)',
   protein: '#E8336D',
   carbs: '#F5A524',
   fat: '#12A594',
-  red: '#C4283F',
-  grid: '#EEEFEA',
-  steel: '#5E616C',
+  red: 'var(--color-plate-red)',
+  grid: 'var(--color-chalk-2)',
+  steel: 'var(--color-steel)',
+  paper: 'var(--color-paper)',
 };
 
 /** A progress ring. Fills once on load (respects reduced motion via CSS). */
@@ -109,7 +111,7 @@ export function MacroBars({ totals, targets }) {
 }
 
 const axis = { fontSize: 12, fill: COLORS.steel, fontFamily: 'DM Sans Variable' };
-const tooltipStyle = { borderRadius: 14, border: 'none', boxShadow: '0 12px 30px -12px rgba(24,33,27,.35)', fontFamily: 'DM Sans Variable', fontSize: 14 };
+const tooltipStyle = { borderRadius: 14, border: 'none', boxShadow: '0 12px 30px -12px rgba(24,33,27,.35)', fontFamily: 'DM Sans Variable', fontSize: 14, background: 'var(--color-paper)', color: 'var(--color-ink)' };
 
 export function WeightChart({ points, height = 220, compact = false }) {
   if (!points?.length) return null;
@@ -128,7 +130,7 @@ export function WeightChart({ points, height = 220, compact = false }) {
         <XAxis dataKey="date" tick={axis} tickFormatter={(d) => dayLabel(d, { day: 'numeric', month: 'short' })} axisLine={false} tickLine={false} minTickGap={28} />
         <YAxis tick={compact ? false : axis} domain={[Math.floor(Math.min(...ws) - 1), Math.ceil(Math.max(...ws) + 1)]} axisLine={false} tickLine={false} width={44} />
         <Tooltip contentStyle={tooltipStyle} labelFormatter={(d) => dayLabel(d)} formatter={(v) => [`${v} kg`, 'Weight']} />
-        <Area type="monotone" dataKey="weight" stroke={COLORS.brand} strokeWidth={2.75} fill="url(#wfill)" dot={{ r: 3.5, fill: '#fff', stroke: COLORS.brand, strokeWidth: 2 }} activeDot={{ r: 5, fill: COLORS.brand }} />
+        <Area type="monotone" dataKey="weight" stroke={COLORS.brand} strokeWidth={2.75} fill="url(#wfill)" dot={{ r: 3.5, fill: COLORS.paper, stroke: COLORS.brand, strokeWidth: 2 }} activeDot={{ r: 5, fill: COLORS.brand }} />
       </AreaChart>
     </ResponsiveContainer>
   );
@@ -156,7 +158,7 @@ export function ExerciseChart({ data, height = 200 }) {
         <XAxis dataKey="date" tick={axis} tickFormatter={(d) => dayLabel(d, { day: 'numeric', month: 'short' })} axisLine={false} tickLine={false} />
         <YAxis tick={axis} axisLine={false} tickLine={false} width={44} domain={[(m) => Math.max(0, Math.floor(m - 5)), (m) => Math.ceil(m + 5)]} />
         <Tooltip contentStyle={tooltipStyle} labelFormatter={(d) => dayLabel(d)} formatter={(v) => [`${v} kg`, 'Top set']} />
-        <Line type="stepAfter" dataKey="weight" stroke={COLORS.brand} strokeWidth={2.75} dot={{ r: 3.5, fill: '#fff', stroke: COLORS.brand, strokeWidth: 2 }} />
+        <Line type="stepAfter" dataKey="weight" stroke={COLORS.brand} strokeWidth={2.75} dot={{ r: 3.5, fill: COLORS.paper, stroke: COLORS.brand, strokeWidth: 2 }} />
       </LineChart>
     </ResponsiveContainer>
   );
@@ -168,7 +170,7 @@ export function RiskStack({ levels }) {
     { key: 'high', label: 'High', color: COLORS.red },
     { key: 'medium', label: 'Medium', color: '#F5A524' },
     { key: 'low', label: 'Low', color: COLORS.brand },
-    { key: 'not_scored', label: 'New, not scored', color: '#C9CBD3' },
+    { key: 'not_scored', label: 'New, not scored', color: 'var(--color-steel-2)' },
   ];
   const total = parts.reduce((s, p) => s + (levels?.[p.key] || 0), 0) || 1;
   return (

@@ -90,8 +90,8 @@ export function ErrorNote({ message, onRetry }) {
 export function Notice({ tone = 'info', children, className = '' }) {
   const tones = {
     info: 'border-transparent bg-brand-soft',
-    warn: 'border-transparent bg-[#FFF3D6]',
-    ok: 'border-transparent bg-[#E3F5EC]',
+    warn: 'border-transparent bg-warn-soft',
+    ok: 'border-transparent bg-good-soft',
   };
   const Icon = tone === 'ok' ? CheckCircle2 : tone === 'warn' ? AlertTriangle : Info;
   const iconTone = tone === 'ok' ? 'text-plate-green' : tone === 'warn' ? 'text-plate-yellow-dark' : 'text-brand';
@@ -117,7 +117,7 @@ export function Empty({ title, children, action, pose }) {
 export function DemoLabel({ show = true }) {
   if (!show) return null;
   return (
-    <span className="inline-flex items-center rounded-full bg-chalk-2 px-2.5 py-1 text-[12px] font-semibold text-steel" title="These records were created by the seed script for demonstration">
+    <span className="inline-flex items-center rounded-full bg-chalk-2 px-2.5 py-1 text-[12px] font-semibold text-steel" title="Sample data for the demo">
       Demo data
     </span>
   );
@@ -128,16 +128,17 @@ export function Disclaimer({ text = 'This plan is a general guide approved by yo
 }
 
 const STATUS_TONES = {
-  approved: 'bg-[#E3F5EC] text-plate-green',
-  active: 'bg-[#E3F5EC] text-plate-green',
-  sent: 'bg-[#E3F5EC] text-plate-green',
+  approved: 'bg-good-soft text-plate-green',
+  active: 'bg-good-soft text-plate-green',
+  sent: 'bg-good-soft text-plate-green',
+  sending: 'bg-brand-soft text-brand',
   draft: 'bg-plate-yellow/20 text-plate-yellow-dark',
   waiting: 'bg-plate-yellow/20 text-plate-yellow-dark',
   pending: 'bg-plate-yellow/20 text-plate-yellow-dark',
   frozen: 'bg-brand-soft text-brand',
-  rejected: 'bg-plate-red/10 text-[#a3372d]',
-  expired: 'bg-plate-red/10 text-[#a3372d]',
-  failed: 'bg-plate-red/10 text-[#a3372d]',
+  rejected: 'bg-plate-red/10 text-bad-ink',
+  expired: 'bg-plate-red/10 text-bad-ink',
+  failed: 'bg-plate-red/10 text-bad-ink',
   superseded: 'bg-chalk-2 text-steel',
   none: 'bg-chalk-2 text-steel',
 };
@@ -152,7 +153,7 @@ export function StatusPill({ status, children }) {
 const RISK = {
   high: { label: 'High', cls: 'bg-plate-red text-white' },
   medium: { label: 'Medium', cls: 'bg-pop text-ink' },
-  low: { label: 'Low', cls: 'bg-[#E3F5EC] text-plate-green' },
+  low: { label: 'Low', cls: 'bg-good-soft text-plate-green' },
   not_scored: { label: 'New', cls: 'bg-chalk-2 text-steel' },
 };
 export function RiskBadge({ level, score }) {
@@ -182,7 +183,7 @@ export function Modal({ open, onClose, title, children, footer, wide = false }) 
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 p-0 sm:items-center sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}>
       <div ref={ref} role="dialog" aria-modal="true" aria-label={title} className={`max-h-[92vh] w-full overflow-auto rounded-t-[28px] bg-paper shadow-xl sm:rounded-[28px] ${wide ? 'sm:max-w-3xl' : 'sm:max-w-lg'}`}>
         <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-chalk-2 sm:hidden" aria-hidden="true" />
         <div className="sticky top-0 z-10 flex items-center justify-between bg-paper/95 px-5 py-4 backdrop-blur">
@@ -208,7 +209,7 @@ export function Tabs({ tabs, value, onChange }) {
           type="button"
           aria-selected={value === t.value}
           onClick={() => onChange(t.value)}
-          className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${value === t.value ? 'bg-ink text-white' : 'bg-chalk-2 text-ink hover:bg-brand-soft'}`}
+          className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${value === t.value ? 'bg-ink text-paper' : 'bg-chalk-2 text-ink hover:bg-brand-soft'}`}
         >
           {t.label}
           {t.count !== undefined && <span className="num ml-1.5 text-[15px]">{t.count}</span>}
@@ -251,7 +252,7 @@ export function ToastProvider({ children }) {
       {children}
       <div className="pointer-events-none fixed inset-x-0 bottom-28 z-[60] flex flex-col items-center gap-2 px-4 lg:bottom-6" aria-live="polite">
         {items.map((t) => (
-          <div key={t.id} className={`pop-in pointer-events-auto flex max-w-md items-center gap-2.5 rounded-full px-5 py-3 text-[15px] font-semibold shadow-lg ${t.tone === 'error' ? 'bg-plate-red text-white' : 'bg-ink text-white'}`}>
+          <div key={t.id} className={`pop-in pointer-events-auto flex max-w-md items-center gap-2.5 rounded-full px-5 py-3 text-[15px] font-semibold shadow-lg ${t.tone === 'error' ? 'bg-plate-red text-white' : 'bg-ink text-paper'}`}>
             {t.tone === 'error' ? <AlertTriangle className="h-4 w-4 shrink-0" /> : <CheckCircle2 className="h-[18px] w-[18px] shrink-0 text-pop" />}
             {t.message}
           </div>

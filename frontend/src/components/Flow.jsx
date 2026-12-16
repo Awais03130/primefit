@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Check, Eye, EyeOff } from 'lucide-react';
 import { BrandMark, Wordmark } from './AppShell.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 import { HostSays, HostStage, StepDashes } from './Host.jsx';
 
 /**
@@ -38,7 +39,7 @@ export function FlowScreen({ say, pose = 'avatar', stagePose = 'welcome', step, 
         <div className="sticky top-0 z-10 grid grid-cols-[40px_1fr_40px] items-center bg-paper/95 px-4 pb-2 pt-3 backdrop-blur sm:px-6 lg:px-12 lg:pt-8">
           {back}
           <div className="flex justify-center">{step ? <StepDashes step={step} total={total} /> : title ? <span className="font-display text-[17px] font-bold">{title}</span> : null}</div>
-          <span />
+          <ThemeToggle className="flex h-10 w-10 items-center justify-center rounded-full text-steel hover:bg-chalk hover:text-ink" />
         </div>
         <div className="mx-auto flex w-full max-w-[480px] flex-1 flex-col px-4 pb-4 pt-3 sm:px-6 lg:justify-center lg:pb-10">
           <HostSays key={`say-${step ?? title ?? ''}`} pose={pose} className="lg:hidden">
@@ -127,7 +128,7 @@ export function Choice({ selected, onClick, title, sub, icon: Icon }) {
 
 export function Chip({ selected, onClick, children }) {
   return (
-    <button type="button" onClick={onClick} aria-pressed={selected} className={`rounded-full px-4 py-2.5 text-[15px] font-semibold transition-colors ${selected ? 'bg-ink text-white' : 'bg-chalk-2 text-ink hover:bg-brand-soft'}`}>
+    <button type="button" onClick={onClick} aria-pressed={selected} className={`rounded-full px-4 py-2.5 text-[15px] font-semibold transition-colors ${selected ? 'bg-ink text-paper' : 'bg-chalk-2 text-ink hover:bg-brand-soft'}`}>
       {children}
     </button>
   );

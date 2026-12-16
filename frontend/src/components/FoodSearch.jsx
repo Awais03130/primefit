@@ -69,12 +69,12 @@ export default function FoodSearch({ onPick, placeholder = 'Search foods, e.g. r
           role="combobox"
           aria-expanded={open && items.length > 0}
           aria-controls={listId}
-          aria-label="Search the food database"
+          aria-label="Search foods"
         />
         {loading && <Spinner className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2" />}
       </div>
       {open && items.length > 0 && (
-        <ul id={listId} role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-[18px] border border-rule bg-white py-1 shadow-lg">
+        <ul id={listId} role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-[18px] border border-rule bg-paper py-1 shadow-lg">
           {items.map((f, i) => (
             <li
               key={f._id}
@@ -89,7 +89,7 @@ export default function FoodSearch({ onPick, placeholder = 'Search foods, e.g. r
             >
               <span className="min-w-0">
                 <span className="block truncate font-medium">{f.name}</span>
-                <span className="block text-[13px] text-steel">{f.servingDescription}{!f.verified && ' · unverified'}</span>
+                <span className="block text-[13px] text-steel">{f.servingDescription}</span>
               </span>
               <span className="num shrink-0 text-[17px] font-semibold">{Math.round(f.calories)} kcal</span>
             </li>
@@ -97,7 +97,7 @@ export default function FoodSearch({ onPick, placeholder = 'Search foods, e.g. r
         </ul>
       )}
       {open && !loading && debounced.trim().length >= 2 && items.length === 0 && (
-        <p className="absolute z-20 mt-1 w-full rounded-[18px] border border-rule bg-white px-3 py-2.5 text-[14px] text-steel shadow-lg">No food matches “{debounced}”. Try another spelling.</p>
+        <p className="absolute z-20 mt-1 w-full rounded-[18px] border border-rule bg-paper px-3 py-2.5 text-[14px] text-steel shadow-lg">No food matches “{debounced}”. Try another spelling.</p>
       )}
     </div>
   );

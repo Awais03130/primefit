@@ -4,6 +4,7 @@ import {
   Activity, Apple, BadgeCheck, CalendarCheck, ClipboardList, Dumbbell, FileText, Gauge, Home, LayoutGrid, LogOut, Menu,
   MessageCircle, Notebook, Plus, QrCode, ScanLine, Send, ShieldAlert, TrendingUp, User, Users, Wallet, X,
 } from 'lucide-react';
+import ThemeToggle from './ThemeToggle.jsx';
 import { useAuth } from '../lib/auth.jsx';
 import { loadChatwootWidget } from '../lib/chatwoot.js';
 import { Avatar } from './ui.jsx';
@@ -57,7 +58,7 @@ const NAV = {
     { to: '/owner/users', label: 'People', icon: ClipboardList },
     { to: '/owner/memberships', label: 'Memberships', icon: Wallet },
     { to: '/owner/plans', label: 'Membership plans', icon: LayoutGrid },
-    { to: '/owner/foods', label: 'Food database', icon: Apple },
+    { to: '/owner/foods', label: 'Food list', icon: Apple },
     { to: '/owner/attendance', label: 'Attendance', icon: CalendarCheck },
   ],
 };
@@ -151,6 +152,7 @@ export default function AppShell() {
               {user.memberCode ? ` · ${user.memberCode}` : ''}
             </p>
           </div>
+          <ThemeToggle />
           <button type="button" onClick={logout} className="rounded-full p-2 text-steel hover:bg-brand-soft hover:text-brand" aria-label="Sign out" title="Sign out">
             <LogOut className="h-4 w-4" />
           </button>
@@ -164,6 +166,7 @@ export default function AppShell() {
           <Wordmark className="text-[22px]" />
         </Link>
         <div className="flex items-center gap-1.5">
+          <ThemeToggle className="rounded-full p-2.5 text-ink hover:bg-chalk" />
           <button type="button" onClick={() => setOpen(true)} className="rounded-full p-2.5 text-ink hover:bg-chalk" aria-label="Open menu">
             <Menu className="h-5 w-5" />
           </button>
@@ -195,7 +198,7 @@ export default function AppShell() {
 
       {/* Mobile drawer */}
       {open && (
-        <div className="fixed inset-0 z-40 bg-ink/45 lg:hidden" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-40 bg-black/55 lg:hidden" onClick={() => setOpen(false)}>
           <div className="absolute inset-y-0 right-0 flex w-[84%] max-w-[330px] flex-col rounded-l-[28px] bg-paper px-4 py-5" onClick={(e) => e.stopPropagation()}>
             <div className="mb-5 flex items-center justify-between">
               <div className="flex min-w-0 items-center gap-3">
@@ -217,7 +220,8 @@ export default function AppShell() {
                 <RailItem key={it.to} item={it} onClick={() => setOpen(false)} />
               ))}
             </nav>
-            <button type="button" onClick={logout} className="mt-3 flex items-center gap-3 rounded-full px-4 py-2.5 text-[15px] font-semibold text-steel hover:bg-chalk">
+            <ThemeToggle withLabel className="mt-3 flex items-center gap-3 rounded-full px-4 py-2.5 text-[15px] font-semibold text-steel hover:bg-chalk" />
+            <button type="button" onClick={logout} className="flex items-center gap-3 rounded-full px-4 py-2.5 text-[15px] font-semibold text-steel hover:bg-chalk">
               <LogOut className="h-[18px] w-[18px]" /> Sign out
             </button>
           </div>
