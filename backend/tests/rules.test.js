@@ -114,3 +114,37 @@ test('diet generator reports the lowest feasible cost when the budget is too sma
   assert.equal(r.ok, false);
   assert.ok(r.lowestFeasibleCostPKR > 800);
 });
+
+test('pieces are served whole, bowls and cups can be halves', async () => {
+  const { isWholeOnly, roundPortion } = await import('../src/services/portions.js');
+  for (const d of ['1 roti', '1 egg', '2 pieces', '1 medium', '10 almonds', '2-egg omelette', '1 bowl + 1 naan']) assert.equal(isWholeOnly(d), true, d);
+  for (const d of ['1 bowl', '1 cup cooked', '1 glass (250 ml)', '100 g', '1 tbsp', 'half plate', '½ cup']) assert.equal(isWholeOnly(d), false, d);
+  assert.equal(roundPortion(1.5, '1 roti'), 2);
+  assert.equal(roundPortion(0.4, '1 roti'), 1);
+  assert.equal(roundPortion(1.4, '1 bowl'), 1.5);
+});
+
+test('diet plans use whole pieces and whole-number grams', () => {
+  const profile = { sex: 'male', restrictions: [], customRestrictions: [], mealsPerDay: 4, weeklyBudgetPKR: 14000 };
+  for (const seed of [3, 11, 29]) {
+    const r = generateDietPlan({ foods, targets: { calories: 2600, protein: 160, carbs: 300, fat: 75 }, profile, seed });
+    assert.equal(r.ok, true);
+    for (const d of r.plan.days) {
+      for (const k of ['calories', 'protein', 'carbs', 'fat']) assert.ok(Number.isInteger(d.totals[k]), `${k} ${d.totals[k]}`);
+      for (const m of d.meals) for (const it of m.items) {
+        if (it.wholeOnly) assert.ok(Number.isInteger(it.servings), `${it.name} ${it.servings}`);
+        else assert.ok(Number.isInteger(it.servings * 2), `${it.name} ${it.servings}`);
+        assert.ok(Number.isInteger(it.protein), `${it.name} protein ${it.protein}`);
+      }
+    }
+  }
+});
+
+test('the food check passes every seed food and catches typing mistakes', async () => {
+  const { checkFoodNumbers } = await import('../src/services/foodCheck.js');
+  for (const f of foods) assert.deepEqual(checkFoodNumbers(f), [], f.name);
+  const roti = foods.find((f) => f.name === 'Roti (chapati)');
+  assert.ok(checkFoodNumbers({ ...roti, calories: 1200 }).length > 0, 'ten times the calories');
+  assert.ok(checkFoodNumbers({ ...roti, protein: 35 }).length > 0, 'protein typed with an extra digit');
+  assert.ok(checkFoodNumbers({ ...roti, servingGrams: 4 }).length > 0, 'serving lighter than its nutrients');
+});
