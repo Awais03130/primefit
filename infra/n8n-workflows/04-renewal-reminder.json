@@ -1,258 +1,259 @@
 {
-  "name": "MyPrimeFit: membership renewal reminder",
-  "nodes": [
-    {
-      "id": "b92d886e-461d-47a6-867a-72644a70be71",
-      "name": "Daily 10:00",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.2,
-      "position": [
-        0,
-        0
-      ],
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "cronExpression",
-              "expression": "0 10 * * *"
-            }
-          ]
-        }
+ "id": "mpf04RenewalNote",
+ "name": "MyPrimeFit: membership renewal reminder",
+ "nodes": [
+  {
+   "id": "b92d886e-461d-47a6-867a-72644a70be71",
+   "name": "Daily 10:00",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "0 10 * * *"
       }
-    },
-    {
-      "id": "2b62d399-8d80-4b05-8970-35aea0978bc5",
-      "name": "Get memberships ending in 3 days",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        240,
-        0
-      ],
-      "parameters": {
-        "method": "GET",
-        "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/expiring-memberships?days=3",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "x-api-key",
-              "value": "={{ $env.PRIMEFIT_API_KEY }}"
-            }
-          ]
-        },
-        "options": {
-          "timeout": 60000
-        }
-      },
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 5000
-    },
-    {
-      "id": "3b400ad0-bb92-424e-aa1d-5323b03bc253",
-      "name": "One item per membership",
-      "type": "n8n-nodes-base.splitOut",
-      "typeVersion": 1,
-      "position": [
-        480,
-        0
-      ],
-      "parameters": {
-        "fieldToSplitOut": "items",
-        "options": {}
-      }
-    },
-    {
-      "id": "9323c81c-ad41-477e-abaa-9cee6be8c79b",
-      "name": "Compose email",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        720,
-        0
-      ],
-      "parameters": {
-        "jsCode": "\nconst SITE = String($env.APP_URL || 'https://myprimefit.online').replace(/\\/$/, '');\nconst FONT = 'Arial,Helvetica,sans-serif';\nconst DISPLAY = \"'Bricolage Grotesque','Helvetica Neue',Arial,Helvetica,sans-serif\";\nconst esc = (s) => String(s ?? '').replace(/[&<>\"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' })[c]);\n// Demo accounts use the reserved .demo domain, which has no inboxes.\nconst isDemo = (to) => /\\.demo$/i.test(String(to || '').trim());\nconst box = (label, html) => `<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin:18px 0 0\"><tr><td style=\"background:#F5F6F2;border-radius:16px;padding:14px 18px;font-family:${FONT};font-size:15px;line-height:1.55;color:#3A3D4A\">${label ? `<span style=\"display:block;font-size:12.5px;font-weight:700;color:#2238FF;margin:0 0 4px\">${esc(label)}</span>` : ''}${html}</td></tr></table>`;\nconst layout = ({ preheader = '', pose = 'avatar', say, title, body, cta, note }) => {\n  const bubble = say ? `<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td width=\"64\" style=\"width:64px;vertical-align:top\"><img src=\"${SITE}/email/gymly-${pose}.png\" width=\"64\" height=\"64\" alt=\"Gymly\" style=\"display:block;border:0;width:64px;height:64px\"></td><td style=\"vertical-align:top;padding-left:10px\"><div class=\"say\" style=\"background:#EAEEFF;border-radius:18px;padding:12px 16px;font-family:${DISPLAY};font-size:16.5px;line-height:1.4;font-weight:700;color:#14161F\"><span style=\"display:block;font-family:${FONT};font-size:12px;font-weight:700;color:#2238FF;margin:0 0 3px\">Gymly, your gym buddy</span>${esc(say)}</div></td></tr></table>` : '';\n  const button = cta ? `<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" class=\"btn\" style=\"margin:26px 0 0\"><tr><td style=\"border-radius:999px;background:#2238FF\"><a href=\"${esc(cta.url)}\" style=\"display:inline-block;padding:14px 28px;font-family:${FONT};font-size:16px;font-weight:700;line-height:1.2;color:#FFFFFF;text-decoration:none;border-radius:999px\">${esc(cta.label)}</a></td></tr></table>` : '';\n  return `<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"color-scheme\" content=\"light only\"><title>${esc(title)}</title><style>@media (max-width:620px){.px{padding-left:20px!important;padding-right:20px!important}.h1{font-size:24px!important}.btn{width:100%!important}.btn a{display:block!important;text-align:center!important}.say{font-size:15.5px!important}}</style></head>\n<body style=\"margin:0;padding:0;background:#F5F6F2;-webkit-text-size-adjust:100%\">\n<div style=\"display:none;max-height:0;overflow:hidden;opacity:0\">${esc(preheader)}</div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#F5F6F2\"><tr><td align=\"center\" style=\"padding:24px 12px\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"max-width:600px\">\n<tr><td class=\"px\" style=\"background:#2238FF;border-radius:22px 22px 0 0;padding:18px 28px\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td style=\"vertical-align:middle\"><img src=\"${SITE}/email/logo-mark.png\" width=\"34\" height=\"34\" alt=\"\" style=\"display:block;border:0;width:34px;height:34px\"></td><td style=\"vertical-align:middle;padding-left:10px;font-family:${DISPLAY};font-size:21px;font-weight:800;letter-spacing:-0.5px;color:#FFFFFF\">MyPrimeFit</td></tr></table></td></tr>\n<tr><td class=\"px\" style=\"background:#FFFFFF;border:1px solid #E4E5E0;border-top:0;border-radius:0 0 22px 22px;padding:28px 28px 32px\">${bubble}\n<h1 class=\"h1\" style=\"margin:${say ? '24px' : '0'} 0 10px;font-family:${DISPLAY};font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-0.6px;color:#14161F\">${esc(title)}</h1>\n<div style=\"font-family:${FONT};font-size:16px;line-height:1.6;color:#3A3D4A\">${body}</div>${button}\n${note ? `<p style=\"margin:22px 0 0;font-family:${FONT};font-size:13.5px;line-height:1.55;color:#5E616C\">${note}</p>` : ''}</td></tr>\n<tr><td class=\"px\" style=\"padding:20px 28px 8px;font-family:${FONT};font-size:12.5px;line-height:1.6;color:#5E616C;text-align:center\">You get this email because you have a MyPrimeFit account at your gym. Questions? Just reply to this email.<br><a href=\"${SITE}\" style=\"color:#2238FF;text-decoration:none;font-weight:700\">myprimefit.online</a></td></tr>\n</table></td></tr></table></body></html>`;\n};\nconst toText = (html) => String(html).replace(/<head[\\s\\S]*?<\\/head>/i, '').replace(/<div style=\"display:none[\\s\\S]*?<\\/div>/i, '').replace(/<a [^>]*href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/gi, '$2: $1').replace(/<\\/span>/gi, ': ').replace(/<\\/td>/gi, ' ').replace(/<br\\s*\\/?>/gi, '\\n').replace(/<\\/(p|h1|tr|div|li)>/gi, '\\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\").replace(/[ \\t]+/g, ' ').replace(/\\n\\s*\\n\\s*\\n+/g, '\\n\\n').trim();\nconst P = (t) => `<p style=\"margin:0 0 14px\">${t}</p>`;\n\nreturn $input.all().filter((i) => !isDemo(i.json.email)).map(({ json: m }) => {\n  const end = new Date(m.endDate + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });\n  const price = m.pricePKR ? ` The ${esc(m.plan)} plan is PKR ${Number(m.pricePKR).toLocaleString('en-PK')}.` : '';\n  const html = layout({\n    preheader: `Your membership ends on ${end}.`,\n    pose: 'avatar',\n    say: 'Your membership ends soon. Renew to keep your streak alive.',\n    title: `Your membership ends in 3 days`,\n    body: P(`Hi ${esc(m.firstName)}, your <b>${esc(m.plan)}</b> membership ends on <b>${esc(end)}</b>.`) + P(`Renew at the front desk to keep checking in.${price}`),\n    cta: { label: 'Open MyPrimeFit', url: SITE + '/app' },\n  });\n  return { json: { to: m.email, name: m.name, type: 'renewal_reminder', subject: 'Your MyPrimeFit membership ends in 3 days', html, text: toText(html) } };\n});\n",
-        "mode": "runOnceForAllItems"
-      }
-    },
-    {
-      "parameters": {
-        "fromEmail": "={{ ($env.MAIL_FROM_NAME || 'MyPrimeFit') + ' <' + $env.GMAIL_USER + '>' }}",
-        "toEmail": "={{ $json.to }}",
-        "subject": "={{ $json.subject }}",
-        "emailFormat": "both",
-        "text": "={{ $json.text }}",
-        "html": "={{ $json.html }}",
-        "options": {
-          "appendAttribution": false,
-          "replyTo": "={{ $json.replyTo || '' }}"
-        }
-      },
-      "id": "174158f9-ee60-4427-b728-381c2e02ce84",
-      "name": "Send with Gmail",
-      "type": "n8n-nodes-base.emailSend",
-      "typeVersion": 2.1,
-      "position": [
-        960,
-        0
-      ],
-      "onError": "continueErrorOutput",
-      "credentials": {
-        "smtp": {
-          "id": "gmailSmtp",
-          "name": "Gmail SMTP"
-        }
-      }
-    },
-    {
-      "id": "a4929148-fc78-41d0-b628-5c9b67b7bade",
-      "name": "Log sent",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1200,
-        -100
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/email-log",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "x-api-key",
-              "value": "={{ $env.PRIMEFIT_API_KEY }}"
-            }
-          ]
-        },
-        "options": {
-          "timeout": 60000
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ to: $('Compose email').item.json.to, type: $('Compose email').item.json.type, status: 'sent' }) }}"
-      }
-    },
-    {
-      "id": "71a6912f-2199-482b-be0d-52cc5139bbef",
-      "name": "Log failed",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1200,
-        100
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/email-log",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "x-api-key",
-              "value": "={{ $env.PRIMEFIT_API_KEY }}"
-            }
-          ]
-        },
-        "options": {
-          "timeout": 60000
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ to: $('Compose email').item.json.to, type: $('Compose email').item.json.type, status: 'failed', error: String($json.error?.message || $json.error || 'Email error').slice(0, 280) }) }}"
-      }
-    },
-    {
-      "id": "e88485f4-f46d-4660-be67-29e2bea8381a",
-      "name": "About",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -40,
-        -260
-      ],
-      "parameters": {
-        "content": "## Renewal reminder\nDaily at 10:00. Emails members whose active membership ends exactly 3 days from today.",
-        "height": 200,
-        "width": 520
-      }
+     ]
     }
-  ],
-  "connections": {
-    "Daily 10:00": {
-      "main": [
-        [
-          {
-            "node": "Get memberships ending in 3 days",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
+   }
+  },
+  {
+   "id": "2b62d399-8d80-4b05-8970-35aea0978bc5",
+   "name": "Get memberships ending in 3 days",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    240,
+    0
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/expiring-memberships?days=3",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-api-key",
+       "value": "={{ $env.PRIMEFIT_API_KEY }}"
+      }
+     ]
     },
-    "Get memberships ending in 3 days": {
-      "main": [
-        [
-          {
-            "node": "One item per membership",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "One item per membership": {
-      "main": [
-        [
-          {
-            "node": "Compose email",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Compose email": {
-      "main": [
-        [
-          {
-            "node": "Send with Gmail",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send with Gmail": {
-      "main": [
-        [
-          {
-            "node": "Log sent",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Log failed",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
+    "options": {
+     "timeout": 60000
     }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000
   },
-  "settings": {
-    "executionOrder": "v1",
-    "timezone": "Asia/Karachi"
+  {
+   "id": "3b400ad0-bb92-424e-aa1d-5323b03bc253",
+   "name": "One item per membership",
+   "type": "n8n-nodes-base.splitOut",
+   "typeVersion": 1,
+   "position": [
+    480,
+    0
+   ],
+   "parameters": {
+    "fieldToSplitOut": "items",
+    "options": {}
+   }
   },
-  "pinData": {},
-  "active": false,
-  "meta": {
-    "templateCredsSetupCompleted": true
+  {
+   "id": "9323c81c-ad41-477e-abaa-9cee6be8c79b",
+   "name": "Compose email",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    720,
+    0
+   ],
+   "parameters": {
+    "jsCode": "\nconst SITE = String($env.APP_URL || 'https://myprimefit.online').replace(/\\/$/, '');\nconst FONT = 'Arial,Helvetica,sans-serif';\nconst DISPLAY = \"'Bricolage Grotesque','Helvetica Neue',Arial,Helvetica,sans-serif\";\nconst esc = (s) => String(s ?? '').replace(/[&<>\"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' })[c]);\n// Demo accounts use the reserved .demo domain, which has no inboxes.\nconst isDemo = (to) => /\\.demo$/i.test(String(to || '').trim());\nconst box = (label, html) => `<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin:18px 0 0\"><tr><td style=\"background:#F5F6F2;border-radius:16px;padding:14px 18px;font-family:${FONT};font-size:15px;line-height:1.55;color:#3A3D4A\">${label ? `<span style=\"display:block;font-size:12.5px;font-weight:700;color:#2238FF;margin:0 0 4px\">${esc(label)}</span>` : ''}${html}</td></tr></table>`;\nconst layout = ({ preheader = '', pose = 'avatar', say, title, body, cta, note }) => {\n  const bubble = say ? `<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td width=\"64\" style=\"width:64px;vertical-align:top\"><img src=\"${SITE}/email/gymly-${pose}.png\" width=\"64\" height=\"64\" alt=\"Gymly\" style=\"display:block;border:0;width:64px;height:64px\"></td><td style=\"vertical-align:top;padding-left:10px\"><div class=\"say\" style=\"background:#EAEEFF;border-radius:18px;padding:12px 16px;font-family:${DISPLAY};font-size:16.5px;line-height:1.4;font-weight:700;color:#14161F\"><span style=\"display:block;font-family:${FONT};font-size:12px;font-weight:700;color:#2238FF;margin:0 0 3px\">Gymly, your gym buddy</span>${esc(say)}</div></td></tr></table>` : '';\n  const button = cta ? `<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" class=\"btn\" style=\"margin:26px 0 0\"><tr><td style=\"border-radius:999px;background:#2238FF\"><a href=\"${esc(cta.url)}\" style=\"display:inline-block;padding:14px 28px;font-family:${FONT};font-size:16px;font-weight:700;line-height:1.2;color:#FFFFFF;text-decoration:none;border-radius:999px\">${esc(cta.label)}</a></td></tr></table>` : '';\n  return `<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"color-scheme\" content=\"light only\"><title>${esc(title)}</title><style>@media (max-width:620px){.px{padding-left:20px!important;padding-right:20px!important}.h1{font-size:24px!important}.btn{width:100%!important}.btn a{display:block!important;text-align:center!important}.say{font-size:15.5px!important}}</style></head>\n<body style=\"margin:0;padding:0;background:#F5F6F2;-webkit-text-size-adjust:100%\">\n<div style=\"display:none;max-height:0;overflow:hidden;opacity:0\">${esc(preheader)}</div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#F5F6F2\"><tr><td align=\"center\" style=\"padding:24px 12px\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"max-width:600px\">\n<tr><td class=\"px\" style=\"background:#2238FF;border-radius:22px 22px 0 0;padding:18px 28px\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td style=\"vertical-align:middle\"><img src=\"${SITE}/email/logo-mark.png\" width=\"34\" height=\"34\" alt=\"\" style=\"display:block;border:0;width:34px;height:34px\"></td><td style=\"vertical-align:middle;padding-left:10px;font-family:${DISPLAY};font-size:21px;font-weight:800;letter-spacing:-0.5px;color:#FFFFFF\">MyPrimeFit</td></tr></table></td></tr>\n<tr><td class=\"px\" style=\"background:#FFFFFF;border:1px solid #E4E5E0;border-top:0;border-radius:0 0 22px 22px;padding:28px 28px 32px\">${bubble}\n<h1 class=\"h1\" style=\"margin:${say ? '24px' : '0'} 0 10px;font-family:${DISPLAY};font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-0.6px;color:#14161F\">${esc(title)}</h1>\n<div style=\"font-family:${FONT};font-size:16px;line-height:1.6;color:#3A3D4A\">${body}</div>${button}\n${note ? `<p style=\"margin:22px 0 0;font-family:${FONT};font-size:13.5px;line-height:1.55;color:#5E616C\">${note}</p>` : ''}</td></tr>\n<tr><td class=\"px\" style=\"padding:20px 28px 8px;font-family:${FONT};font-size:12.5px;line-height:1.6;color:#5E616C;text-align:center\">You get this email because you have a MyPrimeFit account at your gym. Questions? Just reply to this email.<br><a href=\"${SITE}\" style=\"color:#2238FF;text-decoration:none;font-weight:700\">myprimefit.online</a></td></tr>\n</table></td></tr></table></body></html>`;\n};\nconst toText = (html) => String(html).replace(/<head[\\s\\S]*?<\\/head>/i, '').replace(/<div style=\"display:none[\\s\\S]*?<\\/div>/i, '').replace(/<a [^>]*href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/gi, '$2: $1').replace(/<\\/span>/gi, ': ').replace(/<\\/td>/gi, ' ').replace(/<br\\s*\\/?>/gi, '\\n').replace(/<\\/(p|h1|tr|div|li)>/gi, '\\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\").replace(/[ \\t]+/g, ' ').replace(/\\n\\s*\\n\\s*\\n+/g, '\\n\\n').trim();\nconst P = (t) => `<p style=\"margin:0 0 14px\">${t}</p>`;\n\nreturn $input.all().filter((i) => !isDemo(i.json.email)).map(({ json: m }) => {\n  const end = new Date(m.endDate + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });\n  const price = m.pricePKR ? ` The ${esc(m.plan)} plan is PKR ${Number(m.pricePKR).toLocaleString('en-PK')}.` : '';\n  const html = layout({\n    preheader: `Your membership ends on ${end}.`,\n    pose: 'avatar',\n    say: 'Your membership ends soon. Renew to keep your streak alive.',\n    title: `Your membership ends in 3 days`,\n    body: P(`Hi ${esc(m.firstName)}, your <b>${esc(m.plan)}</b> membership ends on <b>${esc(end)}</b>.`) + P(`Renew at the front desk to keep checking in.${price}`),\n    cta: { label: 'Open MyPrimeFit', url: SITE + '/app' },\n  });\n  return { json: { to: m.email, name: m.name, type: 'renewal_reminder', subject: 'Your MyPrimeFit membership ends in 3 days', html, text: toText(html) } };\n});\n",
+    "mode": "runOnceForAllItems"
+   }
   },
-  "tags": []
+  {
+   "parameters": {
+    "fromEmail": "={{ ($env.MAIL_FROM_NAME || 'MyPrimeFit') + ' <' + $env.GMAIL_USER + '>' }}",
+    "toEmail": "={{ $json.to }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "both",
+    "text": "={{ $json.text }}",
+    "html": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false,
+     "replyTo": "={{ $json.replyTo || '' }}"
+    }
+   },
+   "id": "174158f9-ee60-4427-b728-381c2e02ce84",
+   "name": "Send with Gmail",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    960,
+    0
+   ],
+   "onError": "continueErrorOutput",
+   "credentials": {
+    "smtp": {
+     "id": "gmailSmtp",
+     "name": "Gmail SMTP"
+    }
+   }
+  },
+  {
+   "id": "a4929148-fc78-41d0-b628-5c9b67b7bade",
+   "name": "Log sent",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1200,
+    -100
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/email-log",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-api-key",
+       "value": "={{ $env.PRIMEFIT_API_KEY }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 60000
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ to: $('Compose email').item.json.to, type: $('Compose email').item.json.type, status: 'sent' }) }}"
+   }
+  },
+  {
+   "id": "71a6912f-2199-482b-be0d-52cc5139bbef",
+   "name": "Log failed",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1200,
+    100
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/email-log",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-api-key",
+       "value": "={{ $env.PRIMEFIT_API_KEY }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 60000
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ to: $('Compose email').item.json.to, type: $('Compose email').item.json.type, status: 'failed', error: String($json.error?.message || $json.error || 'Email error').slice(0, 280) }) }}"
+   }
+  },
+  {
+   "id": "e88485f4-f46d-4660-be67-29e2bea8381a",
+   "name": "About",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -40,
+    -260
+   ],
+   "parameters": {
+    "content": "## Renewal reminder\nDaily at 10:00. Emails members whose active membership ends exactly 3 days from today.",
+    "height": 200,
+    "width": 520
+   }
+  }
+ ],
+ "connections": {
+  "Daily 10:00": {
+   "main": [
+    [
+     {
+      "node": "Get memberships ending in 3 days",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get memberships ending in 3 days": {
+   "main": [
+    [
+     {
+      "node": "One item per membership",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "One item per membership": {
+   "main": [
+    [
+     {
+      "node": "Compose email",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Compose email": {
+   "main": [
+    [
+     {
+      "node": "Send with Gmail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send with Gmail": {
+   "main": [
+    [
+     {
+      "node": "Log sent",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Log failed",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Asia/Karachi"
+ },
+ "pinData": {},
+ "active": false,
+ "meta": {
+  "templateCredsSetupCompleted": true
+ },
+ "tags": []
 }
