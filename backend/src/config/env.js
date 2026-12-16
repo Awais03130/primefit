@@ -33,7 +33,6 @@ export const env = {
   },
   n8n: {
     apiKey: process.env.N8N_API_KEY || '',
-    sendWebhookUrl: process.env.N8N_SEND_WEBHOOK_URL || '',
   },
 };
 
