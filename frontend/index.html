@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#F5F6F2" />
+    <script>
+      // Apply light or dark mode before the first paint (same rule as src/lib/theme.js).
+      try {
+        var t = localStorage.getItem('primefit.theme');
+        if (t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0D0F15');
+        }
+      } catch (e) {}
+    </script>
     <title>MyPrimeFit: gym check-ins, meals and coach-approved plans</title>
     <meta name="description" content="MyPrimeFit is the member app for your gym. Check in with a QR code, log meals in plain words, and follow diet and workout plans your coach approves." />
     <link rel="canonical" href="https://myprimefit.online/" />
