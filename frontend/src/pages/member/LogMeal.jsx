@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AlertTriangle, Minus, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api.js';
-import { kcal, MEAL_LABEL, servingsText, todayKarachi } from '../../lib/format.js';
+import { kcal, MEAL_LABEL, todayKarachi } from '../../lib/format.js';
+import { portionText } from '../../lib/portions.js';
 import { ErrorNote, Field, Notice, PageHeader, Panel, useToast } from '../../components/ui.jsx';
 import FoodSearch from '../../components/FoodSearch.jsx';
 
@@ -96,7 +97,7 @@ export default function LogMeal() {
 
   return (
     <div>
-      <PageHeader title="Log a meal" pose="meal" say="Tell me what you ate in plain words. I’ll pull the numbers from the gym’s food database." />
+      <PageHeader title="Log a meal" pose="meal" say="Tell me what you ate in plain words. I’ll take the numbers from the gym’s food list." />
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-5">
           <Panel>
@@ -131,7 +132,7 @@ export default function LogMeal() {
             </Field>
             <div className="mt-3 flex flex-wrap gap-2">
               {EXAMPLES.map((ex) => (
-                <button key={ex} type="button" onClick={() => setText(ex)} className="rounded-full border border-rule bg-white px-3 py-1 text-[13px] text-steel hover:border-brand-bright hover:text-ink">
+                <button key={ex} type="button" onClick={() => setText(ex)} className="rounded-full border border-rule bg-paper px-3 py-1 text-[13px] text-steel hover:border-brand-bright hover:text-ink">
                   {ex}
                 </button>
               ))}
@@ -161,8 +162,7 @@ export default function LogMeal() {
                           <p className="text-[13px] text-steel">
                             1 serving = {r.food.servingDescription}
                             {r.parsedName && r.parsedName.toLowerCase() !== r.food.name.toLowerCase() && <> · you wrote “{r.parsedName}”</>}
-                            {!r.food.verified && <> · values not yet verified</>}
-                          </p>
+                                                      </p>
                           <div className="mt-2 max-w-[340px]">
                             <details>
                               <summary className="-ml-2 inline-flex cursor-pointer rounded-full px-2 py-1.5 text-[13px] font-semibold text-brand hover:bg-brand-soft">Change food</summary>
@@ -199,7 +199,7 @@ export default function LogMeal() {
                     ) : (
                       <div>
                         <p className="mb-2 flex items-center gap-2 text-[15px] font-semibold">
-                          <AlertTriangle className="h-4 w-4 text-plate-yellow-dark" /> “{r.parsedName}” is not in the food database. Pick the closest food:
+                          <AlertTriangle className="h-4 w-4 text-plate-yellow-dark" /> “{r.parsedName}” is not in the food list. Pick the closest food:
                         </p>
                         <div className="flex gap-2">
                           <div className="flex-1">
@@ -248,7 +248,7 @@ export default function LogMeal() {
             </button>
           </div>
           <p className="mt-3 px-1 text-[13px] text-steel">
-            Servings use the database’s standard portion. {rows.filter((r) => r.food).length > 0 && `${rows.filter((r) => r.food).map((r) => `${servingsText(r.servings)} × ${r.food.name}`).join(', ')}.`}
+            One serving is the standard portion shown under each food. {rows.filter((r) => r.food).length > 0 && `${rows.filter((r) => r.food).map((r) => `${r.food.name}: ${portionText(r.servings, r.food.servingDescription)}`).join(', ')}.`}
           </p>
         </aside>
       </div>

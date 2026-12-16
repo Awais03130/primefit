@@ -50,7 +50,7 @@ function SessionLogger({ plan, targets, onSaved }) {
     <Panel title="Log today’s session">
       <div className="mb-4 flex flex-wrap gap-1.5">
         {plan.days.map((d, i) => (
-          <button key={d.name + i} type="button" onClick={() => setDayIdx(i)} className={`rounded-[16px] border px-3 py-1.5 text-[14px] font-semibold ${i === dayIdx ? 'border-brand bg-brand text-white' : 'border-rule bg-white hover:border-brand-bright'}`}>
+          <button key={d.name + i} type="button" onClick={() => setDayIdx(i)} className={`rounded-[16px] border px-3 py-1.5 text-[14px] font-semibold ${i === dayIdx ? 'border-brand bg-brand text-white' : 'border-rule bg-paper hover:border-brand-bright'}`}>
             {d.name}
           </button>
         ))}
@@ -60,7 +60,7 @@ function SessionLogger({ plan, targets, onSaved }) {
         {day.exercises.map((ex) => {
           const t = tBy.get(String(ex.exerciseId));
           return (
-            <div key={ex.exerciseId} className="rounded-[18px] border border-chalk-2 bg-white p-3 sm:p-3.5">
+            <div key={ex.exerciseId} className="rounded-[18px] border border-chalk-2 bg-paper p-3 sm:p-3.5">
               <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-semibold">{ex.name}</p>
                 <p className="text-[13px] text-steel">

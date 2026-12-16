@@ -107,7 +107,7 @@ export default function Onboarding() {
           // Rule-based check from the food database: the budget cannot cover the calories. Let the member fix it here.
           // The cheapest week varies a little between generated plans, so suggest some headroom.
           const suggested = Math.ceil((body.lowestFeasibleCostPKR * 1.12) / 500) * 500;
-          setBudgetNote(`PKR ${budget.toLocaleString('en-US')} a week is too tight for your calories. The cheapest week I could build from the food database was about PKR ${body.lowestFeasibleCostPKR.toLocaleString('en-US')}, so I’ve suggested PKR ${suggested.toLocaleString('en-US')}.`);
+          setBudgetNote(`PKR ${budget.toLocaleString('en-US')} a week is too tight for your calories. The cheapest week I could build from the gym’s food list was about PKR ${body.lowestFeasibleCostPKR.toLocaleString('en-US')}, so I’ve suggested PKR ${suggested.toLocaleString('en-US')}.`);
           set('weeklyBudgetPKR', String(suggested));
           setStep(5);
           return;
@@ -146,7 +146,7 @@ export default function Onboarding() {
               ['Profile saved', 'Your goal, body stats and budget', true],
               [
                 both ? 'Diet and workout plans requested' : result.workout === 'requested' ? 'Workout plan requested' : 'Your coach will make your plans',
-                result.diet === 'coach' ? 'Members under 18 get a diet plan made by hand' : result.diet === 'later' ? 'Your coach will build your diet plan with you' : 'Built from the food database and your training days',
+                result.diet === 'coach' ? 'Members under 18 get a diet plan made by hand' : result.diet === 'later' ? 'Your coach will build your diet plan with you' : 'Made from the gym’s food list and your training days',
                 true,
               ],
               ['Coach reviews them', 'Usually within a day. You’ll get an email', false],

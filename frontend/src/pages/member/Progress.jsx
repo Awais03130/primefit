@@ -111,7 +111,7 @@ export default function Progress() {
               {photos.data.items.map((p) => (
                 <li key={p._id} className="group relative overflow-hidden rounded-[18px] bg-chalk">
                   <img src={p.url} alt={`Progress photo from ${dayLabel(p.createdAt?.slice(0, 10))}`} className="aspect-[3/4] w-full object-cover" loading="lazy" />
-                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-ink/80 to-transparent px-3 py-2 text-[13px] text-white">
+                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 to-transparent px-3 py-2 text-[13px] text-white">
                     {dayLabel(p.createdAt?.slice(0, 10))}
                     <button type="button" onClick={() => del(p._id)} className="rounded p-1 hover:bg-white/20" aria-label="Delete photo">
                       <Trash2 className="h-4 w-4" />

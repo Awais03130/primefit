@@ -55,7 +55,7 @@ export default function MealHistory() {
       <PageHeader title="Meal history" description="Every saved meal keeps the calories it had when you logged it." actions={<><DemoLabel show={data.items.some((m) => m.isDemo)} /><Link to="/app/log" className="btn-primary">Log a meal</Link></>} />
       {groups.length === 0 ? (
         <Empty title="No meals logged yet" action={<Link to="/app/log" className="btn-primary">Log your first meal</Link>}>
-          Type what you ate and MyPrimeFit works out the calories from the food database.
+          Type what you ate and MyPrimeFit works out the calories from the gym’s food list.
         </Empty>
       ) : (
         <div className="space-y-5">
@@ -131,7 +131,7 @@ export default function MealHistory() {
                 />
               </div>
             ))}
-            <p className="text-[13px] text-steel">Set servings to 0 to remove a food. Calories are recalculated from the database when you save.</p>
+            <p className="text-[13px] text-steel">Set servings to 0 to remove a food. Calories update when you save.</p>
           </div>
         )}
       </Modal>

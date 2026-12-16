@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { RefreshCw } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api.js';
 import { useApi } from '../../lib/hooks.js';
-import { kcal, MEAL_LABEL, pkr, servingsText, dateTime } from '../../lib/format.js';
+import { kcal, MEAL_LABEL, pkr, dateTime } from '../../lib/format.js';
+import { portionText } from '../../lib/portions.js';
 import { DemoLabel, Disclaimer, Empty, ErrorNote, Loading, Notice, PageHeader, Panel, StatusPill, useToast } from '../../components/ui.jsx';
 
 const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -23,7 +24,7 @@ export function PlanWeek({ plan, editable = false, renderItemActions }) {
             role="tab"
             aria-selected={i === day}
             onClick={() => setDay(i)}
-            className={`min-w-[62px] rounded-[16px] border px-3 py-2 text-center transition-colors ${i === day ? 'border-brand bg-brand text-white' : 'border-rule bg-white text-ink hover:border-brand-bright'}`}
+            className={`min-w-[62px] rounded-[16px] border px-3 py-2 text-center transition-colors ${i === day ? 'border-brand bg-brand text-white' : 'border-rule bg-paper text-ink hover:border-brand-bright'}`}
           >
             <span className="block text-[13px] font-semibold">{DAY_NAMES[i]}</span>
             <span className={`num block text-[17px] ${i === day ? 'text-pop' : offTarget(x.totals) ? 'text-plate-red' : ''}`}>{kcal(x.totals.calories)}</span>
@@ -32,7 +33,7 @@ export function PlanWeek({ plan, editable = false, renderItemActions }) {
       </div>
       <div className="space-y-3">
         {d.meals.map((m, mi) => (
-          <div key={mi} className="rounded-[18px] border border-chalk-2 bg-white">
+          <div key={mi} className="rounded-[18px] border border-chalk-2 bg-paper">
             <div className="flex items-center justify-between border-b border-chalk-2 px-4 py-2.5">
               <h3 className="text-[19px] font-semibold">{MEAL_LABEL[m.mealType] || m.mealType}</h3>
               <span className="text-[13px] text-steel">
@@ -43,10 +44,9 @@ export function PlanWeek({ plan, editable = false, renderItemActions }) {
             <ul className="divide-y divide-chalk-2">
               {m.items.map((it, ii) => (
                 <li key={ii} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5">
-                  <span className="min-w-[160px] flex-1 text-[15px]">
-                    <span className="num mr-1.5 text-[17px] font-semibold">{servingsText(it.servings)} ×</span>
-                    {it.name}
-                    {it.verified === false && editable && <span className="ml-2 rounded-full bg-plate-yellow/20 px-2 py-0.5 text-[11px] font-semibold text-plate-yellow-dark">Unverified</span>}
+                  <span className="min-w-[160px] flex-1">
+                    <span className="block text-[15px] font-semibold">{it.name}</span>
+                    <span className="block text-[13.5px] text-steel">{portionText(it.servings, it.serving)}</span>
                   </span>
                   <span className="text-[13px] text-steel">{Math.round(it.protein)} g protein · {pkr(it.pricePKR)}</span>
                   <span className="num w-[70px] text-right text-[17px] font-semibold">{kcal(it.calories)}</span>
@@ -106,7 +106,7 @@ export default function DietPlan() {
       <PageHeader
         title="Diet plan"
         pose="meal"
-        say="Your week of meals, built from the food database to hit your calories and protein inside your budget. Your coach approves every plan."
+        say="Your week of meals, made from the gym’s food list to hit your calories and protein inside your budget. Your coach approves every plan."
         actions={
           <>
             <DemoLabel show={plan?.isDemo} />
@@ -157,7 +157,7 @@ export default function DietPlan() {
         </div>
       ) : pending?.status === 'draft' ? (
         <Empty title="Your coach is checking your plan">
-          It was built from the food database to fit your calories, protein and budget. You will see it here, and get an email, as soon as your coach approves it.
+          It was made from the gym’s food list to fit your calories, protein and budget. You will see it here, and get an email, as soon as your coach approves it.
         </Empty>
       ) : (
         !pending && (

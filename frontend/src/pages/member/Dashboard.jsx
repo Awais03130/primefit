@@ -254,7 +254,7 @@ function MealsToday({ d }) {
             const cals = m.items.reduce((s, it) => s + it.calories, 0);
             return (
               <li key={i} className={`flex items-center gap-3 rounded-[16px] px-3 py-2.5 ${done ? 'bg-brand-soft/70' : 'bg-chalk'}`}>
-                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${done ? 'bg-brand text-white' : 'border-2 border-rule bg-white'}`}>
+                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${done ? 'bg-brand text-white' : 'border-2 border-rule bg-paper'}`}>
                   {done && <Check className="h-4 w-4" strokeWidth={3} aria-label="Logged" />}
                 </span>
                 <div className="min-w-0 flex-1">

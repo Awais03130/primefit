@@ -70,7 +70,7 @@ export default function Chat() {
           <div className="min-w-0">
             <p className="font-display text-[17px] font-bold leading-tight">Gymly</p>
             <p className="flex items-center gap-1.5 text-[13px] text-steel">
-              <span className="h-2 w-2 rounded-full bg-plate-green" aria-hidden="true" /> Answers from your plan and the gym’s food database
+              <span className="h-2 w-2 rounded-full bg-plate-green" aria-hidden="true" /> Answers from your plan and the gym’s food list
             </p>
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function Chat() {
               <div className="flex items-end gap-2">
                 <Face />
                 <div className="max-w-[85%] rounded-[20px] rounded-bl-[6px] bg-brand-soft px-4 py-3 sm:max-w-[70%]">
-                  <p className="text-[15px] leading-relaxed">Hi! Ask me what to eat. I only use your plan, today’s meals and the food database. For anything medical, ask your coach or a doctor.</p>
+                  <p className="text-[15px] leading-relaxed">Hi! Ask me what to eat. I only use your plan, today’s meals and the gym’s food list. For anything medical, ask your coach or a doctor.</p>
                 </div>
               </div>
               <div className="flex flex-wrap gap-2 pl-10">

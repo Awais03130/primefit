@@ -152,7 +152,7 @@ export default function Profile() {
           <Panel title="Food restrictions">
             <div className="flex flex-wrap gap-2">
               {RESTRICTIONS.map(([v, l]) => (
-                <label key={v} className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[14px] font-medium ${form.restrictions.includes(v) ? 'border-brand bg-brand text-white' : 'border-rule bg-white'}`}>
+                <label key={v} className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[14px] font-medium ${form.restrictions.includes(v) ? 'border-brand bg-brand text-white' : 'border-rule bg-paper'}`}>
                   <input type="checkbox" className="sr-only" checked={form.restrictions.includes(v)} onChange={() => toggle(v)} />
                   {l}
                 </label>
