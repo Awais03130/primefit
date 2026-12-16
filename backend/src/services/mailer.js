@@ -115,7 +115,7 @@ export const templates = {
       pose: 'cheer',
       say: `Your coach just approved your ${kind} plan. Let’s go!`,
       title: `Your ${kind} plan is ready, ${firstName(name)}`,
-      body: `<p style="margin:0">${kind === 'diet' ? 'Your seven-day meal plan is ready, with every number taken from the gym’s food database.' : 'Your workout split is ready. Log your sets and I’ll tell you when to add weight.'}</p>${note ? box('Note from your coach', escapeHtml(note)) : ''}`,
+      body: `<p style="margin:0">${kind === 'diet' ? 'Your seven-day meal plan is ready, with every number taken from the gym’s food list.' : 'Your workout split is ready. Log your sets and I’ll tell you when to add weight.'}</p>${note ? box('Note from your coach', escapeHtml(note)) : ''}`,
       cta: { label: `Open my ${kind} plan`, url: `${site()}/app/${kind === 'diet' ? 'diet' : 'workout'}` },
     }),
   }),

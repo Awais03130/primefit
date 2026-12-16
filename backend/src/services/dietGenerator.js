@@ -1,6 +1,7 @@
 // Rule-based 7-day diet plan generator. Deterministic for a given seed. Never calls an LLM.
 import { MEAL_SPLITS, PLAN_TOLERANCE, PLAN_MENU } from '../config/rules.js';
 import { foodAllowed } from './nutrition.js';
+import { isWholeOnly, portionStep } from './portions.js';
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -59,8 +60,8 @@ function buildPools(foods) {
   return { pools, boost };
 }
 
-const STEP = 0.5;
-const MIN_SERV = 0.5;
+// Pieces (roti, eggs) move in whole steps, bowls and cups in halves. See portions.js.
+const stepOf = (food) => portionStep(food.servingDescription);
 const MAX_SERV = { base: 4, main: 2.5, protein: 4, side: 1.5, extra: 1.5, snack: 3, boost: 4 };
 
 const MODES = [
@@ -112,12 +113,10 @@ function pickFood(pool, { rand, costWeight, usage, slot }) {
   return best;
 }
 
-function roundStep(x) {
-  return Math.round(x / STEP) * STEP;
-}
-
-function clampServ(x, slot) {
-  return Math.min(MAX_SERV[slot] || 3, Math.max(MIN_SERV, roundStep(x)));
+function clampServ(x, slot, food) {
+  const step = stepOf(food);
+  const max = Math.max(step, Math.floor((MAX_SERV[slot] || 3) / step) * step);
+  return Math.min(max, Math.max(step, Math.round(x / step) * step));
 }
 
 // Scale a meal's adjustable items toward its calorie target.
@@ -127,7 +126,7 @@ function scaleMeal(items, target) {
   const factor = target / t;
   for (const it of items) {
     if (it.slot === 'extra' || it.slot === 'side') continue;
-    it.servings = clampServ(it.servings * factor, it.slot);
+    it.servings = clampServ(it.servings * factor, it.slot, it.food);
   }
 }
 
@@ -145,7 +144,7 @@ function objective(t, targets) {
   return (calGap / targets.calories) * 10 + (proteinGap / targets.protein) * 10 + Math.abs(t.calories - targets.calories) / targets.calories * 0.05;
 }
 
-// Local search: try every +/- half-serving change (and dropping optional extras) and keep the
+// Local search: try every one-step portion change (a whole piece or half a bowl) (and dropping optional extras) and keep the
 // best improving move until the day lands inside the calorie window with enough protein.
 function adjustDay(meals, targets, boost = []) {
   const removable = new Set(['extra', 'side', 'boost']);
@@ -158,9 +157,10 @@ function adjustDay(meals, targets, boost = []) {
     let best = null;
     for (const m of meals) {
       for (const it of m.items) {
-        for (const delta of [STEP, -STEP]) {
+        const step = stepOf(it.food);
+        for (const delta of [step, -step]) {
           const next = it.servings + delta;
-          if (next < MIN_SERV || next > (MAX_SERV[it.slot] || 3)) continue;
+          if (next < step || next > (MAX_SERV[it.slot] || 3)) continue;
           it.servings = next;
           const f = objective(totalsOf(all), targets);
           it.servings -= delta;
@@ -214,7 +214,7 @@ function buildDay({ pools, boost, split, targets, rand, costWeight, usage }) {
       );
       if (!food) continue;
       if (s.slot === 'main') mainsToday.add(String(food._id));
-      items.push({ food, servings: s.start, slot: s.slot });
+      items.push({ food, servings: clampServ(s.start, s.slot, food), slot: s.slot });
     }
     scaleMeal(items, target);
     meals.push({ mealType: part.type, targetCalories: Math.round(target), items });
@@ -254,24 +254,23 @@ function buildPlan(foods, { targets, mealsPerDay, seed, costWeight }) {
 
 function serialize(days) {
   let weekly = 0;
-  const unverified = new Set();
   const outDays = days.map(({ day, meals }) => {
     const outMeals = meals.map((m) => ({
       mealType: m.mealType,
       targetCalories: m.targetCalories,
       items: m.items.map((it) => {
         const n = nutr(it.food, it.servings);
-        if (!it.food.verified) unverified.add(it.food.name);
         return {
           foodId: it.food._id,
           name: it.food.name,
+          serving: it.food.servingDescription,
+          wholeOnly: isWholeOnly(it.food.servingDescription),
           servings: it.servings,
           calories: Math.round(n.calories),
-          protein: Math.round(n.protein * 10) / 10,
-          carbs: Math.round(n.carbs * 10) / 10,
-          fat: Math.round(n.fat * 10) / 10,
+          protein: Math.round(n.protein),
+          carbs: Math.round(n.carbs),
+          fat: Math.round(n.fat),
           pricePKR: Math.round(n.price),
-          verified: !!it.food.verified,
         };
       }),
     }));
@@ -282,14 +281,14 @@ function serialize(days) {
       meals: outMeals,
       totals: {
         calories: Math.round(t.calories),
-        protein: Math.round(t.protein * 10) / 10,
-        carbs: Math.round(t.carbs * 10) / 10,
-        fat: Math.round(t.fat * 10) / 10,
+        protein: Math.round(t.protein),
+        carbs: Math.round(t.carbs),
+        fat: Math.round(t.fat),
         pricePKR: Math.round(t.price),
       },
     };
   });
-  return { days: outDays, weeklyCostPKR: Math.round(weekly), unverified: [...unverified] };
+  return { days: outDays, weeklyCostPKR: Math.round(weekly) };
 }
 
 export function recalcPlanDays(days) {
@@ -311,9 +310,9 @@ export function recalcPlanDays(days) {
       ...d,
       totals: {
         calories: Math.round(totals.calories),
-        protein: Math.round(totals.protein * 10) / 10,
-        carbs: Math.round(totals.carbs * 10) / 10,
-        fat: Math.round(totals.fat * 10) / 10,
+        protein: Math.round(totals.protein),
+        carbs: Math.round(totals.carbs),
+        fat: Math.round(totals.fat),
         pricePKR: Math.round(totals.pricePKR),
       },
     };
