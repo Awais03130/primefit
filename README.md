@@ -45,6 +45,23 @@ npm run dev                   # http://localhost:5173
 
 Without a Gemini key you can set `GEMINI_MOCK=true` in `backend/.env` for local development. It uses a small offline parser so you can click through the meal logging flow. Never set it in production.
 
+### n8n on your laptop (one command)
+
+From the project folder:
+
+```bash
+node infra/n8n-local/start.mjs
+```
+
+The first run installs n8n 2.50.7 (a few minutes), creates `infra/n8n-local/.env` with a new `PRIMEFIT_API_KEY`, imports workflows 01 to 06 and switches them on. Then open http://localhost:5678 and create the n8n owner account. Later runs start in a few seconds. Press Ctrl+C to stop.
+
+Once, after the first run:
+
+1. Copy `PRIMEFIT_API_KEY` from `infra/n8n-local/.env` into `N8N_API_KEY` of the API (Hostinger > api.myprimefit.online > Environment variables) and redeploy the API.
+2. Put the gym Gmail's app password in `GMAIL_APP_PASSWORD` in the same `.env` and run the command again. The email workflows (02 to 06) switch on when it is set; the script saves it in n8n as the **Gmail SMTP** credential.
+
+n8n needs Node 24 or newer. With an older Node the script runs itself with Node 24 through `npx` (downloaded once). It talks to the live API by default (`PRIMEFIT_API_URL` in `.env`; use `http://localhost:5000` for a fully local setup). The live site never has to reach the laptop: workflow 06 asks the API for approved messages every minute, so check-in messages go out while the laptop is on and wait in the queue while it is off. Schedules (nightly job, weekly emails) run only while n8n is running. Workflows 07 to 09 (support hub) need the server setup below.
+
 ### Demo accounts
 
 Every demo account uses the password you put in `DEMO_PASSWORD` in `backend/.env` before running `npm run seed`. Choose your own and keep it to yourself: it is not written anywhere in the code, and the login page shows no demo buttons, so only people you tell can sign in to the demo gym.
@@ -63,7 +80,17 @@ The demo gym has 30 members with 60 days of history: steady members, members who
 cd backend && npm test
 ```
 
-Unit tests cover the Mifflin-St Jeor targets, every hard safety limit, the under-18 rule, the progressive overload rule, the risk score signals and cap, restriction filtering, and the diet generator (deterministic for a seed, every day within 5 percent of calories and at least 90 percent of protein, under budget, no main dish more than twice a week, and the lowest feasible cost when the budget is too small).
+Unit tests cover the Mifflin-St Jeor targets, every hard safety limit, the under-18 rule, the progressive overload rule, the risk score signals and cap, restriction filtering, the diet generator (deterministic for a seed, every day within 5 percent of calories and at least 90 percent of protein, under budget, no main dish more than twice a week, whole pieces and whole-number grams, and the lowest feasible cost when the budget is too small), portion sizes and the food number check.
+
+### Food numbers
+
+Every food is checked when the owner adds or edits it (`backend/src/services/foodCheck.js`): calories must match protein, carbs and fat at 4, 4 and 9 kcal per gram (within 15 percent or 20 kcal), protein, carbs and fat cannot weigh more than the serving, and no serving can hold more than 9 kcal per gram. A failed check is refused with a plain message, and the owner's form shows the same check while typing.
+
+The 248 seed foods were checked on 17 December 2026: staples (roti, rice, milk, eggs, fruit, nuts, oils, chicken breast) were compared with USDA FoodData Central values, and every food passed the check above. Six were corrected (`backend/src/config/foodCorrections.js`); the API applies those corrections to an existing database once, at start-up. Cooked dishes are typical restaurant portions, and PKR prices are local estimates the owner can edit. `npm run check:foods` runs the check over `seed/foods.json` again.
+
+### Portions
+
+Diet plans use portions people eat: foods counted in pieces (roti, eggs, samosas) are whole numbers, and foods measured by bowl, cup, glass, plate or grams can be halves. Grams and calories are whole numbers. Screens show amounts in the food's own unit ("2 roti", "1½ bowls"). Existing draft and demo plans with half pieces are rebuilt once at start-up from the same targets and seed.
 
 ### Email codes
 
@@ -79,6 +106,7 @@ Unit tests cover the Mifflin-St Jeor targets, every hard safety limit, the under
 ## Design
 
 - Palette: electric blue `#2238FF` for the brand on a near-white `#F5F6F2` page, lavender `#EAEEFF` for the guide's message bubbles, filled grey fields with no border, pill buttons, and one colour per macro (protein pink, carbs amber, fat teal). Tokens live in `frontend/src/index.css`.
+- Dark mode: a moon or sun button in the app sidebar, the phone top bar and menu, the landing header and the sign-in screens. It follows the device until someone picks a mode, then remembers it in that browser (`frontend/src/lib/theme.js`; `index.html` applies it before the first paint). The dark palette redefines the same colour tokens under `.dark` in `index.css`, and charts read them as CSS variables.
 - Type: Bricolage Grotesque for headings and DM Sans for text, self-hosted through `@fontsource-variable`, so no font request leaves the app.
 - The guide: Gymly, a cartoon gym buddy, talks to the member in message bubbles (`HostSays` and `HostStage` in `components/Host.jsx`). His seven poses (welcome, wave, cheer, meal, dumbbell, clipboard, phone with QR code) were made with ChatGPT image generation for this project and saved as transparent WebP in `frontend/src/assets/host-*.webp`. `art.js` exports them as `HOST`.
 - Flows: sign up asks one question per screen (name, email, optional phone, password, then the 6-digit code from the email) with progress dashes at the top and the main button pinned to the bottom. A new member then goes to `/app/start`, a six-step setup (goal, sex and birthday, height and weight, activity, training days, meals and budget, food limits) that saves the profile with `PUT /api/profile` and requests both plans. If the weekly budget cannot cover the calories, the diet generator's lowest feasible cost sends the member back to the budget step with a suggested amount. Success screens are full blue with the guide celebrating.
@@ -95,7 +123,7 @@ On phones, tables turn into labelled cards (`StackTable` in `components/ui.jsx`)
 
 All numbers from section 6 live in `backend/src/config/rules.js`: activity multipliers, goal adjustments, protein per kg, fat share, hard limits, meal splits, plan tolerances, the foods the generator prefers for each meal slot, progression increments, risk points and levels, and rate limits. Change them there; nothing else hardcodes them.
 
-- Nutrition numbers come only from the food database. Gemini returns food names, quantities and units only, and the backend validates that JSON with a schema and retries once.
+- Nutrition numbers come only from the food list. Gemini returns food names, quantities and units only, and the backend validates that JSON with a schema and retries once.
 - The diet plan generator is rule-based and deterministic for a given seed. It never calls an LLM.
 - Risk scores and plan adjustments are rule-based and labelled that way in the interface.
 
@@ -113,8 +141,7 @@ Backend (Hostinger Web App and local), see `backend/.env.example`:
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | From Google AI Studio. Put the model name you choose in `GEMINI_MODEL`. |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Uploads go to the `PrimeFit` folder. |
 | `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `MAIL_FROM_NAME` | The gym's Gmail address, its 16-letter app password (change 1) and the sender name, `MyPrimeFit`. |
-| `N8N_API_KEY` | Shared secret n8n sends as `x-api-key`. |
-| `N8N_SEND_WEBHOOK_URL` | `https://n8n.myprimefit.online/webhook/primefit-outreach-send` |
+| `N8N_API_KEY` | Shared secret n8n sends as `x-api-key`. Same value as `PRIMEFIT_API_KEY` in n8n. |
 
 Frontend (built on your computer, then uploaded): `VITE_API_URL` (for example `https://api.myprimefit.online`). It is built into the files, so set it before `npm run build`. Optionally `VITE_CHATWOOT_URL` and `VITE_CHATWOOT_WEBSITE_TOKEN` for the live chat widget.
 
@@ -195,7 +222,7 @@ Follow the current official Chatwoot and WAHA Docker documentation if their imag
 3. Credentials > Add: "SMTP" named **Gmail SMTP** (host `smtp.gmail.com`, port 465, SSL on, user `GMAIL_USER`, password the app password) and "IMAP" named **Gmail IMAP** (host `imap.gmail.com`, port 993, SSL on, same user and app password). Open workflows 02 to 06 and 08 and pick these credentials in the Gmail nodes.
 4. Run "MyPrimeFit: nightly membership status and risk scores" once with Test workflow and check it returns `ok: true`.
 
-Workflows 01 to 06 were imported into n8n 2.50 and run against the local API while building: the nightly job, the four email workflows (including the failure branch, which logs a failed email) and the send webhook (wrong key gives 401; an email failure gives 502 and the backend records the message as failed). They were moved from Brevo to the Gmail nodes afterwards; run each email workflow once with Test workflow after you add the credentials.
+Workflows 01 to 06 were imported into n8n 2.50 and run against the local API while building: the nightly job and the four email workflows (including the failure branch, which logs a failed email). On 17 December 2026 workflow 06 was run end to end through `infra/n8n-local/start.mjs`: a message approved in the API was picked up within a minute, emailed through a test mail server and marked sent. Run each email workflow once with Test workflow after you add the Gmail credential.
 
 | File | Schedule or trigger | What it does |
 |---|---|---|
@@ -204,12 +231,12 @@ Workflows 01 to 06 were imported into n8n 2.50 and run against the local API whi
 | 03-at-risk-alert | 08:00 daily | AUTO-2 drafts outreach for high-risk members, emails each coach |
 | 04-renewal-reminder | 10:00 daily | AUTO-3 email 3 days before a membership ends |
 | 05-weekly-progress-report | Sunday 19:00 | AUTO-4 weekly summary email |
-| 06-outreach-send | Webhook `primefit-outreach-send` | AUTO-5 sends a coach-approved message, answers 200 or 502 |
+| 06-outreach-send | Every minute | AUTO-5 picks up coach-approved messages from `GET /api/automation/outreach-queue`, emails them and reports sent or failed |
 | 07-hub-whatsapp-in | Webhook `waha-incoming` | HUB-2, HUB-3 |
 | 08-hub-email-in | Gmail inbox (IMAP, new unread emails) | HUB-3, HUB-4 |
 | 09-hub-agent-reply | Webhook `chatwoot-events` | HUB-5 |
 
-Every email the workflows send is recorded through `POST /api/automation/email-log`. Every backend automation endpoint requires the `x-api-key` header (AUTO-6), and the outreach webhook checks the same key.
+Every email the workflows send is recorded through `POST /api/automation/email-log` (06 through `POST /api/automation/outreach/:id/result`). Every backend automation endpoint requires the `x-api-key` header (AUTO-6). When a coach approves a message the API only queues it; each queue read claims what it returns, so two runs never send the same message, and a claim older than 10 minutes is offered again.
 
 ### 9. Support hub (optional, [Should])
 
@@ -241,7 +268,7 @@ Every email the workflows send is recorded through `POST /api/automation/email-l
 - DIET-10 [Should], export of the approved plan as a PDF in Cloudinary: not built.
 - The three support-hub workflows (07, 08, 09) import cleanly but could not be run here against live Chatwoot, WAHA and a Gmail inbox. Test them on the VM before relying on them.
 - The free WAHA edition may not support media or more than one session. Check the current WAHA docs.
-- The 248 seed foods and their PKR prices were drafted by AI and are approximate. Every food starts as Unverified. Verify values and prices in the owner's Food database screen before real use.
+- The 248 seed foods were drafted by AI and then checked (see Food numbers). Cooked dishes vary by recipe and PKR prices by area; adjust them in the owner's Food list screen for a real gym.
 
 ## Known risks
 
