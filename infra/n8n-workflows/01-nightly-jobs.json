@@ -1,10 +1,10 @@
 {
  "id": "mpf01NightlyJobs",
- "name": "MyPrimeFit: nightly membership status and risk scores",
+ "name": "MyPrimeFit: membership status and risk scores",
  "nodes": [
   {
    "id": "11ac7f2f-bd73-4130-892b-726cccf6607a",
-   "name": "Every night 00:05",
+   "name": "Daily at 00:05",
    "type": "n8n-nodes-base.scheduleTrigger",
    "typeVersion": 1.2,
    "position": [
@@ -24,7 +24,7 @@
   },
   {
    "id": "95e91f47-9955-439e-adfd-1462151f262c",
-   "name": "Run nightly jobs",
+   "name": "Update memberships and risk scores",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
    "position": [
@@ -64,18 +64,18 @@
     -260
    ],
    "parameters": {
-    "content": "## Nightly jobs\nRuns at 00:05 Asia/Karachi. Expires memberships past their end date and recomputes every member's risk score. This replaces node-cron, which does not run while the free Render service is asleep.",
+    "content": "## Membership status and risk scores\nRuns at 00:05 Asia/Karachi. Expires memberships past their end date and recomputes every member's risk score. This replaces node-cron, which does not run while the free Render service is asleep.",
     "height": 200,
     "width": 520
    }
   }
  ],
  "connections": {
-  "Every night 00:05": {
+  "Daily at 00:05": {
    "main": [
     [
      {
-      "node": "Run nightly jobs",
+      "node": "Update memberships and risk scores",
       "type": "main",
       "index": 0
      }
