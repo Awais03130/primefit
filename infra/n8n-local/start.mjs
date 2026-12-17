@@ -3,12 +3,13 @@
 //
 //   node infra/n8n-local/start.mjs
 //
-// First run: installs n8n, creates infra/n8n-local/.env, imports workflows 01-06 and the
-// Gmail login, and switches the workflows on. Later runs start in a few seconds.
+// First run: installs n8n, creates infra/n8n-local/.env with a new key, imports workflows 01-06
+// and switches them on. Later runs start in a few seconds.
 // n8n then runs at http://localhost:5678 until you press Ctrl+C.
 //
-// It talks to the live API (https://api.myprimefit.online) by default. The live site never has
-// to reach this computer: workflow 06 asks the API for approved messages every minute.
+// It talks to the live API (https://api.myprimefit.online) by default. Emails go out through the
+// API, which already has the gym's Gmail login, so n8n needs only the shared key. The live site
+// never has to reach this computer: workflow 06 asks the API for approved messages every minute.
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -23,7 +24,6 @@ const envFile = path.join(here, '.env');
 const n8nBin = path.join(here, 'node_modules', 'n8n', 'bin', 'n8n');
 // Workflows 07-09 belong to the support hub (Chatwoot and WhatsApp) and need a server.
 const WORKFLOWS = ['01-nightly-jobs.json', '02-weekly-checkin.json', '03-at-risk-alert.json', '04-renewal-reminder.json', '05-weekly-progress-report.json', '06-outreach-send.json'];
-const EMAIL_WORKFLOWS = new Set(WORKFLOWS.slice(1));
 
 const say = (msg) => console.log(`\n[MyPrimeFit] ${msg}`);
 const fail = (msg) => {
@@ -42,11 +42,19 @@ function readEnv() {
 }
 
 function firstRunEnv() {
-  if (existsSync(envFile)) return false;
+  if (existsSync(envFile)) return null;
   const example = readFileSync(path.join(here, '.env.example'), 'utf8');
   const key = randomBytes(24).toString('hex');
   writeFileSync(envFile, example.replace(/^PRIMEFIT_API_KEY=.*$/m, `PRIMEFIT_API_KEY=${key}`), { mode: 0o600 });
-  return true;
+  return key;
+}
+
+// Puts the new key on the clipboard (macOS and Windows) so it can be pasted into Hostinger.
+function copyToClipboard(text) {
+  const cmd = process.platform === 'darwin' ? 'pbcopy' : process.platform === 'win32' ? 'clip' : null;
+  if (!cmd) return false;
+  const r = spawnSync(cmd, [], { input: text });
+  return r.status === 0;
 }
 
 function n8n(args, env, { quiet = false } = {}) {
@@ -92,38 +100,19 @@ function main() {
     PRIMEFIT_API_URL: (file.PRIMEFIT_API_URL || 'https://api.myprimefit.online').replace(/\/$/, ''),
     PRIMEFIT_API_KEY: file.PRIMEFIT_API_KEY || '',
     APP_URL: file.APP_URL || 'https://myprimefit.online',
-    GMAIL_USER: file.GMAIL_USER || 'contactmyprimefit@gmail.com',
-    MAIL_FROM_NAME: file.MAIL_FROM_NAME || 'MyPrimeFit',
   };
   if (created) {
-    say(`Created infra/n8n-local/.env with a new PRIMEFIT_API_KEY.
-  Two things to do once:
-  1. Copy that PRIMEFIT_API_KEY into the API's N8N_API_KEY
-     (Hostinger > api.myprimefit.online > Environment variables), then redeploy the API.
-  2. Put the Gmail app password of ${env.GMAIL_USER} in GMAIL_APP_PASSWORD in the same .env file,
-     then run this command again so the email workflows switch on.`);
+    const copied = copyToClipboard(created);
+    say(`Created infra/n8n-local/.env with a new PRIMEFIT_API_KEY${copied ? ' and copied it to the clipboard' : ''}.
+  One thing to do once: paste it as N8N_API_KEY in the API's settings
+  (Hostinger > api.myprimefit.online > Environment variables), then redeploy the API.
+  Until then the workflows run but the API answers "unauthorized".`);
   }
   if (!env.PRIMEFIT_API_KEY) fail('PRIMEFIT_API_KEY is empty in infra/n8n-local/.env. Put the same value as the API\'s N8N_API_KEY there.');
 
-  // 3. Gmail login for the "Gmail SMTP" credential the email workflows use. Imported again
-  //    only when .env changes. n8n stores it encrypted; the temporary file is removed at once.
-  const password = (file.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
-  const smtp = { user: env.GMAIL_USER, password, host: file.SMTP_HOST || 'smtp.gmail.com', port: Number(file.SMTP_PORT || 465), secure: (file.SMTP_SECURE || 'true') !== 'false' };
-  const credSum = fingerprint([smtp.user, smtp.password, smtp.host, String(smtp.port), String(smtp.secure)]);
-  if (password && changed('credential', credSum)) {
-    const tmp = mkdtempSync(path.join(os.tmpdir(), 'primefit-n8n-'));
-    const credFile = path.join(tmp, 'gmail.json');
-    writeFileSync(credFile, JSON.stringify([{ id: 'gmailSmtp', name: 'Gmail SMTP', type: 'smtp', data: smtp }]), { mode: 0o600 });
-    say('Saving the Gmail login in n8n');
-    const ok = n8n(['import:credentials', `--input=${credFile}`], env, { quiet: true });
-    rmSync(tmp, { recursive: true, force: true });
-    if (!ok) fail('n8n could not save the Gmail login.');
-    writeFileSync(marker('credential'), credSum);
-  }
-
-  // 4. Workflows 01-06, imported again whenever the files in infra/n8n-workflows change.
+  // 3. Workflows 01-06, imported again whenever the files in infra/n8n-workflows change.
   const files = WORKFLOWS.map((f) => readFileSync(path.join(workflowsDir, f), 'utf8'));
-  const flowSum = fingerprint([...files, password ? 'email-on' : 'email-off']);
+  const flowSum = fingerprint(files);
   if (changed('workflows', flowSum)) {
     const tmp = mkdtempSync(path.join(os.tmpdir(), 'primefit-wf-'));
     WORKFLOWS.forEach((f) => copyFileSync(path.join(workflowsDir, f), path.join(tmp, f)));
@@ -131,17 +120,15 @@ function main() {
     const imported = n8n(['import:workflow', '--separate', `--input=${tmp}`], env, { quiet: true });
     rmSync(tmp, { recursive: true, force: true });
     if (!imported) fail('n8n could not import the workflows.');
-    const on = WORKFLOWS.filter((f) => password || !EMAIL_WORKFLOWS.has(f));
-    say(`Switching on ${on.length} workflow${on.length === 1 ? '' : 's'} (takes a few seconds each)`);
-    for (const f of on) {
+    say('Switching on the workflows (takes a few seconds each)');
+    for (const f of WORKFLOWS) {
       const id = JSON.parse(readFileSync(path.join(workflowsDir, f), 'utf8')).id;
       if (!n8n(['publish:workflow', `--id=${id}`], env, { quiet: true })) fail(`n8n could not switch on ${f}.`);
     }
-    if (!password) say('Email workflows 02-06 stay off until GMAIL_APP_PASSWORD is set in infra/n8n-local/.env.');
     writeFileSync(marker('workflows'), flowSum);
   }
 
-  // 5. Start n8n and keep it running.
+  // 4. Start n8n and keep it running.
   say(`Starting n8n. Open http://localhost:${env.N8N_PORT} (the first time, create the n8n owner account there).
   Workflows use the API at ${env.PRIMEFIT_API_URL}. Press Ctrl+C to stop.`);
   const child = spawn(process.execPath, [n8nBin, 'start'], { env, cwd: here, stdio: 'inherit' });
