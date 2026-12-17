@@ -30,6 +30,10 @@ export const env = {
     user: (process.env.GMAIL_USER || '').trim(),
     appPassword: (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, ''),
     fromName: process.env.MAIL_FROM_NAME || 'MyPrimeFit',
+    // Gmail by default. Another server only for local testing.
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port: Number(process.env.SMTP_PORT || 465),
+    secure: process.env.SMTP_SECURE !== 'false',
   },
   n8n: {
     apiKey: process.env.N8N_API_KEY || '',
