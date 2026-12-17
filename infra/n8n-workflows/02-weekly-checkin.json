@@ -80,91 +80,34 @@
    }
   },
   {
-   "parameters": {
-    "fromEmail": "={{ ($env.MAIL_FROM_NAME || 'MyPrimeFit') + ' <' + $env.GMAIL_USER + '>' }}",
-    "toEmail": "={{ $json.to }}",
-    "subject": "={{ $json.subject }}",
-    "emailFormat": "both",
-    "text": "={{ $json.text }}",
-    "html": "={{ $json.html }}",
-    "options": {
-     "appendAttribution": false,
-     "replyTo": "={{ $json.replyTo || '' }}"
-    }
-   },
    "id": "e975bac6-4140-4300-b732-dfbaa160ae68",
-   "name": "Send with Gmail",
-   "type": "n8n-nodes-base.emailSend",
-   "typeVersion": 2.1,
+   "name": "Send email",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
    "position": [
     960,
     0
    ],
-   "onError": "continueErrorOutput",
-   "credentials": {
-    "smtp": {
-     "id": "gmailSmtp",
-     "name": "Gmail SMTP"
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/send-email",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-api-key",
+       "value": "={{ $env.PRIMEFIT_API_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ to: $json.to, toName: $json.name || undefined, subject: $json.subject, html: $json.html, replyTo: $json.replyTo || '', type: $json.type }) }}",
+    "options": {
+     "timeout": 60000
     }
-   }
-  },
-  {
-   "id": "7c208f9b-b808-4e1f-886c-b2df06edb968",
-   "name": "Log sent",
-   "type": "n8n-nodes-base.httpRequest",
-   "typeVersion": 4.2,
-   "position": [
-    1200,
-    -100
-   ],
-   "parameters": {
-    "method": "POST",
-    "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/email-log",
-    "sendHeaders": true,
-    "headerParameters": {
-     "parameters": [
-      {
-       "name": "x-api-key",
-       "value": "={{ $env.PRIMEFIT_API_KEY }}"
-      }
-     ]
-    },
-    "options": {
-     "timeout": 60000
-    },
-    "sendBody": true,
-    "specifyBody": "json",
-    "jsonBody": "={{ JSON.stringify({ to: $('Compose email').item.json.to, type: $('Compose email').item.json.type, status: 'sent' }) }}"
-   }
-  },
-  {
-   "id": "38fc7fd8-d464-4cc8-b562-c46caa8c43ab",
-   "name": "Log failed",
-   "type": "n8n-nodes-base.httpRequest",
-   "typeVersion": 4.2,
-   "position": [
-    1200,
-    100
-   ],
-   "parameters": {
-    "method": "POST",
-    "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/email-log",
-    "sendHeaders": true,
-    "headerParameters": {
-     "parameters": [
-      {
-       "name": "x-api-key",
-       "value": "={{ $env.PRIMEFIT_API_KEY }}"
-      }
-     ]
-    },
-    "options": {
-     "timeout": 60000
-    },
-    "sendBody": true,
-    "specifyBody": "json",
-    "jsonBody": "={{ JSON.stringify({ to: $('Compose email').item.json.to, type: $('Compose email').item.json.type, status: 'failed', error: String($json.error?.message || $json.error || 'Email error').slice(0, 280) }) }}"
-   }
+   },
+   "onError": "continueErrorOutput"
   },
   {
    "id": "6798c423-0e04-4f2d-b82c-033f17824142",
@@ -176,7 +119,7 @@
     -260
    ],
    "parameters": {
-    "content": "## Weekly check-in\nEvery Monday at 09:00 each member with an active membership gets a personalised email based on this week's visits. Sent from the gym's Gmail through the **Gmail SMTP** credential. Demo accounts (.demo addresses) are skipped.",
+    "content": "## Weekly check-in\nEvery Monday at 09:00 each member with an active membership gets a personalised email based on this week's visits. Sent through the API, which uses the gym's Gmail. Demo accounts (.demo addresses) are skipped.",
     "height": 200,
     "width": 520
    }
@@ -220,25 +163,7 @@
    "main": [
     [
      {
-      "node": "Send with Gmail",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
-  },
-  "Send with Gmail": {
-   "main": [
-    [
-     {
-      "node": "Log sent",
-      "type": "main",
-      "index": 0
-     }
-    ],
-    [
-     {
-      "node": "Log failed",
+      "node": "Send email",
       "type": "main",
       "index": 0
      }

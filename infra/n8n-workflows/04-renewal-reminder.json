@@ -80,91 +80,34 @@
    }
   },
   {
-   "parameters": {
-    "fromEmail": "={{ ($env.MAIL_FROM_NAME || 'MyPrimeFit') + ' <' + $env.GMAIL_USER + '>' }}",
-    "toEmail": "={{ $json.to }}",
-    "subject": "={{ $json.subject }}",
-    "emailFormat": "both",
-    "text": "={{ $json.text }}",
-    "html": "={{ $json.html }}",
-    "options": {
-     "appendAttribution": false,
-     "replyTo": "={{ $json.replyTo || '' }}"
-    }
-   },
    "id": "174158f9-ee60-4427-b728-381c2e02ce84",
-   "name": "Send with Gmail",
-   "type": "n8n-nodes-base.emailSend",
-   "typeVersion": 2.1,
+   "name": "Send email",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
    "position": [
     960,
     0
    ],
-   "onError": "continueErrorOutput",
-   "credentials": {
-    "smtp": {
-     "id": "gmailSmtp",
-     "name": "Gmail SMTP"
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/send-email",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-api-key",
+       "value": "={{ $env.PRIMEFIT_API_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ to: $json.to, toName: $json.name || undefined, subject: $json.subject, html: $json.html, replyTo: $json.replyTo || '', type: $json.type }) }}",
+    "options": {
+     "timeout": 60000
     }
-   }
-  },
-  {
-   "id": "a4929148-fc78-41d0-b628-5c9b67b7bade",
-   "name": "Log sent",
-   "type": "n8n-nodes-base.httpRequest",
-   "typeVersion": 4.2,
-   "position": [
-    1200,
-    -100
-   ],
-   "parameters": {
-    "method": "POST",
-    "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/email-log",
-    "sendHeaders": true,
-    "headerParameters": {
-     "parameters": [
-      {
-       "name": "x-api-key",
-       "value": "={{ $env.PRIMEFIT_API_KEY }}"
-      }
-     ]
-    },
-    "options": {
-     "timeout": 60000
-    },
-    "sendBody": true,
-    "specifyBody": "json",
-    "jsonBody": "={{ JSON.stringify({ to: $('Compose email').item.json.to, type: $('Compose email').item.json.type, status: 'sent' }) }}"
-   }
-  },
-  {
-   "id": "71a6912f-2199-482b-be0d-52cc5139bbef",
-   "name": "Log failed",
-   "type": "n8n-nodes-base.httpRequest",
-   "typeVersion": 4.2,
-   "position": [
-    1200,
-    100
-   ],
-   "parameters": {
-    "method": "POST",
-    "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/email-log",
-    "sendHeaders": true,
-    "headerParameters": {
-     "parameters": [
-      {
-       "name": "x-api-key",
-       "value": "={{ $env.PRIMEFIT_API_KEY }}"
-      }
-     ]
-    },
-    "options": {
-     "timeout": 60000
-    },
-    "sendBody": true,
-    "specifyBody": "json",
-    "jsonBody": "={{ JSON.stringify({ to: $('Compose email').item.json.to, type: $('Compose email').item.json.type, status: 'failed', error: String($json.error?.message || $json.error || 'Email error').slice(0, 280) }) }}"
-   }
+   },
+   "onError": "continueErrorOutput"
   },
   {
    "id": "e88485f4-f46d-4660-be67-29e2bea8381a",
@@ -220,25 +163,7 @@
    "main": [
     [
      {
-      "node": "Send with Gmail",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
-  },
-  "Send with Gmail": {
-   "main": [
-    [
-     {
-      "node": "Log sent",
-      "type": "main",
-      "index": 0
-     }
-    ],
-    [
-     {
-      "node": "Log failed",
+      "node": "Send email",
       "type": "main",
       "index": 0
      }

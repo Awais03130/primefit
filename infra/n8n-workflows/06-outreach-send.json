@@ -77,33 +77,34 @@
    }
   },
   {
-   "parameters": {
-    "fromEmail": "={{ ($env.MAIL_FROM_NAME || 'MyPrimeFit') + ' <' + $env.GMAIL_USER + '>' }}",
-    "toEmail": "={{ $json.to }}",
-    "subject": "={{ $json.subject }}",
-    "emailFormat": "both",
-    "text": "={{ $json.text }}",
-    "html": "={{ $json.html }}",
-    "options": {
-     "appendAttribution": false,
-     "replyTo": "={{ $json.replyTo || '' }}"
-    }
-   },
    "id": "527faf51-7004-4395-a83e-ab14b95db7b4",
-   "name": "Send with Gmail",
-   "type": "n8n-nodes-base.emailSend",
-   "typeVersion": 2.1,
+   "name": "Send email",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
    "position": [
     960,
     0
    ],
-   "onError": "continueErrorOutput",
-   "credentials": {
-    "smtp": {
-     "id": "gmailSmtp",
-     "name": "Gmail SMTP"
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $env.PRIMEFIT_API_URL }}/api/automation/send-email",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-api-key",
+       "value": "={{ $env.PRIMEFIT_API_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ to: $json.to, toName: $json.name || undefined, subject: $json.subject, html: $json.html, replyTo: $json.replyTo || '', type: $json.type }) }}",
+    "options": {
+     "timeout": 60000
     }
-   }
+   },
+   "onError": "continueErrorOutput"
   },
   {
    "id": "6c1f6c0e-6a0f-4e43-9d1e-0b6f2f1c0a04",
@@ -179,7 +180,7 @@
     -260
    ],
    "parameters": {
-    "content": "## Send approved messages\nEvery minute, asks the API for check-in messages a coach has approved. Emails each member from the gym's Gmail (Gmail SMTP credential) with the coach as reply-to, then reports sent or failed back to the API. Nothing is sent without coach approval, and the API never has to reach n8n, so this also works when n8n runs on a laptop.",
+    "content": "## Send approved messages\nEvery minute, asks the API for check-in messages a coach has approved, emails each one through the API (the gym's Gmail, with the coach as reply-to) and reports sent or failed. Nothing is sent without coach approval, and the API never has to reach n8n, so this also works when n8n runs on a laptop.",
     "height": 220,
     "width": 560
    }
@@ -223,14 +224,14 @@
    "main": [
     [
      {
-      "node": "Send with Gmail",
+      "node": "Send email",
       "type": "main",
       "index": 0
      }
     ]
    ]
   },
-  "Send with Gmail": {
+  "Send email": {
    "main": [
     [
      {
