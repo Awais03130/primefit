@@ -177,9 +177,9 @@ let transporter;
 function transport() {
   if (!transporter) {
     transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      port: 465,
-      secure: true,
+      host: env.mail.host,
+      port: env.mail.port,
+      secure: env.mail.secure,
       auth: { user: env.mail.user, pass: env.mail.appPassword },
       connectionTimeout: 15000,
       greetingTimeout: 10000,
@@ -194,14 +194,16 @@ export const isDemoAddress = (to) => /\.demo$/i.test(String(to || '').trim());
 
 export const mailConfigured = () => Boolean(env.mail.user && env.mail.appPassword);
 
-export async function sendEmail({ to, toName, type, subject, html, replyTo }) {
+// via: who asked for the email ('n8n' when a workflow composed it). Everything goes out
+// through the gym's Gmail login set on the API.
+export async function sendEmail({ to, toName, type, subject, html, replyTo, via = 'backend' }) {
   if (!env.mail.user || !env.mail.appPassword) {
-    await EmailLog.create({ to, type, status: 'skipped', error: 'Gmail is not configured' });
-    return { status: 'skipped' };
+    await EmailLog.create({ to, type, via, status: 'skipped', error: 'Gmail is not configured' });
+    return { status: 'skipped', reason: 'not-configured', error: 'Gmail is not configured on the API' };
   }
   if (isDemoAddress(to)) {
-    await EmailLog.create({ to, type, status: 'skipped', error: 'Demo address, no inbox' });
-    return { status: 'skipped' };
+    await EmailLog.create({ to, type, via, status: 'skipped', error: 'Demo address, no inbox' });
+    return { status: 'skipped', reason: 'demo' };
   }
   try {
     await transport().sendMail({
@@ -212,10 +214,10 @@ export async function sendEmail({ to, toName, type, subject, html, replyTo }) {
       html,
       text: toText(html),
     });
-    await EmailLog.create({ to, type, status: 'sent' });
+    await EmailLog.create({ to, type, via, status: 'sent' });
     return { status: 'sent' };
   } catch (e) {
-    await EmailLog.create({ to, type, status: 'failed', error: String(e.message).slice(0, 300) });
+    await EmailLog.create({ to, type, via, status: 'failed', error: String(e.message).slice(0, 300) });
     console.error('[mail] failed', type, e.message);
     return { status: 'failed', error: e.message };
   }
