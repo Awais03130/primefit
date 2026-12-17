@@ -217,7 +217,7 @@ Follow the current official Chatwoot and WAHA Docker documentation if their imag
 1. In n8n: Workflows > Import from File, once for each file in `infra/n8n-workflows/`.
 2. Open each workflow and publish it (n8n 2.x calls this Publish; older versions have an Active switch).
 3. Workflows 02 to 06 send email through the API, so they need no credential. Only the optional support hub needs one: Credentials > Add "IMAP" named **Gmail IMAP** (host `imap.gmail.com`, port 993, SSL on, the gym's Gmail and its app password), picked in workflow 08.
-4. Run "MyPrimeFit: nightly membership status and risk scores" once with Test workflow and check it returns `ok: true`.
+4. Run "MyPrimeFit: membership status and risk scores" once with Test workflow and check it returns `ok: true`.
 
 Workflows 01 to 06 were imported into n8n 2.50 and run against the local API while building: the nightly job and the four email workflows (including the failure branch, which logs a failed email). On 17 December 2026 workflow 06 was run end to end through `infra/n8n-local/start.mjs`: a message approved in the API was picked up within a minute, sent by the API through a test mail server and marked sent. Run each email workflow once with Test workflow after you add the Gmail credential.
 
