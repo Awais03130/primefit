@@ -10,6 +10,7 @@ import { refreshMembershipStatuses } from '../services/membership.js';
 import { recomputeAll } from '../services/risk.js';
 import { draftOutreachText } from './coach.js';
 import { env } from '../config/env.js';
+import { sendEmail } from '../services/mailer.js';
 
 const router = Router();
 router.use(requireApiKey);
@@ -161,8 +162,30 @@ router.post(
     msg.error = sent ? undefined : req.body.error || 'The email could not be sent';
     msg.claimedAt = undefined;
     await msg.save();
-    await EmailLog.create({ to: msg.memberId?.email || '', type: 'outreach', status: msg.status, error: msg.error, via: 'n8n' });
     res.json({ ok: true, status: msg.status });
+  }),
+);
+
+// n8n composes an email and the API sends it with the gym's Gmail login it already has, so
+// n8n needs no email password of its own. Demo addresses are skipped; a send that fails
+// answers 502 so the workflow takes its failure branch. Every email is logged.
+router.post(
+  '/send-email',
+  validate(
+    z.object({
+      to: z.string().trim().email(),
+      toName: z.string().max(120).optional(),
+      subject: z.string().trim().min(1).max(200),
+      html: z.string().min(1).max(300000),
+      replyTo: z.union([z.string().trim().email(), z.literal('')]).optional(),
+      type: z.string().max(40),
+    }),
+  ),
+  asyncHandler(async (req, res) => {
+    const r = await sendEmail({ ...req.body, replyTo: req.body.replyTo || undefined, via: 'n8n' });
+    if (r.status === 'failed') return res.status(502).json(r);
+    if (r.reason === 'not-configured') return res.status(503).json(r);
+    res.json(r);
   }),
 );
 
