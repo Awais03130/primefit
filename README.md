@@ -16,7 +16,7 @@ These were found in review and fixed while building. Everything else follows the
 
 | # | Requirement | Problem | What was built instead |
 |---|---|---|---|
-| 1 | MAIL-1: email through Brevo | The team chose the gym's own Gmail instead of a Brevo account and domain verification. Hostinger keeps outbound ports 465 and 587 open, so SMTP works there. | The backend sends with Nodemailer over Gmail SMTP (`GMAIL_USER`, `GMAIL_APP_PASSWORD`, an app password that needs 2-Step Verification). n8n uses its own Send Email node with a "Gmail SMTP" credential, and reads incoming support email with a "Gmail IMAP" credential. Personal Gmail allows about 500 emails a day; check Google's current limit. |
+| 1 | MAIL-1: email through Brevo | The team chose the gym's own Gmail instead of a Brevo account and domain verification. Hostinger keeps outbound ports 465 and 587 open, so SMTP works there. | The backend sends with Nodemailer over Gmail SMTP (`GMAIL_USER`, `GMAIL_APP_PASSWORD`, an app password that needs 2-Step Verification). n8n hands its emails to the API (`POST /api/automation/send-email`), so the app password lives only in the backend; the optional support hub reads incoming email with a "Gmail IMAP" credential. Personal Gmail allows about 500 emails a day; check Google's current limit. |
 | 2 | MEM-2 midnight status update, RISK-3 daily recompute with node-cron | A backend that sleeps when idle (Render free, and Hostinger Web Apps too) never runs an in-process cron. | n8n (always on, on the VM) calls `POST /api/automation/nightly` at 00:05 Asia/Karachi. It expires memberships and recomputes all risk scores. Membership status is also computed from dates on every read and check-in, so nothing is wrong between runs. |
 | 3 | HUB-1 to HUB-5 marked [Must] | Chatwoot, WAHA, a paid-size VM, a domain with MX records and a spare WhatsApp number are all outside the core app and can block delivery. | Treated as [Should]. All files are delivered (compose, Caddy, three hub workflows) but the core app does not depend on them. |
 | 4 | "MongoDB Atlas only" and "do not add services" | Chatwoot needs its own Postgres and Redis. | Postgres and Redis run on the VM for Chatwoot only. The app uses only MongoDB Atlas. |
@@ -53,12 +53,9 @@ From the project folder:
 node infra/n8n-local/start.mjs
 ```
 
-The first run installs n8n 2.50.7 (a few minutes), creates `infra/n8n-local/.env` with a new `PRIMEFIT_API_KEY`, imports workflows 01 to 06 and switches them on. Then open http://localhost:5678 and create the n8n owner account. Later runs start in a few seconds. Press Ctrl+C to stop.
+The first run installs n8n 2.50.7 (a few minutes), creates `infra/n8n-local/.env` with a new `PRIMEFIT_API_KEY` (and copies it to the clipboard on a Mac), imports workflows 01 to 06 and switches them on. Then open http://localhost:5678 and create the n8n owner account. Later runs start in a few seconds. Press Ctrl+C to stop.
 
-Once, after the first run:
-
-1. Copy `PRIMEFIT_API_KEY` from `infra/n8n-local/.env` into `N8N_API_KEY` of the API (Hostinger > api.myprimefit.online > Environment variables) and redeploy the API.
-2. Put the gym Gmail's app password in `GMAIL_APP_PASSWORD` in the same `.env` and run the command again. The email workflows (02 to 06) switch on when it is set; the script saves it in n8n as the **Gmail SMTP** credential.
+Once, after the first run: paste that key as `N8N_API_KEY` in the API's settings (Hostinger > api.myprimefit.online > Environment variables) and redeploy the API. n8n needs no Gmail password: the workflows hand each email to `POST /api/automation/send-email`, and the API sends it with the Gmail login it already has.
 
 n8n needs Node 24 or newer. With an older Node the script runs itself with Node 24 through `npx` (downloaded once). It talks to the live API by default (`PRIMEFIT_API_URL` in `.env`; use `http://localhost:5000` for a fully local setup). The live site never has to reach the laptop: workflow 06 asks the API for approved messages every minute, so check-in messages go out while the laptop is on and wait in the queue while it is off. Schedules (nightly job, weekly emails) run only while n8n is running. Workflows 07 to 09 (support hub) need the server setup below.
 
@@ -219,10 +216,10 @@ Follow the current official Chatwoot and WAHA Docker documentation if their imag
 
 1. In n8n: Workflows > Import from File, once for each file in `infra/n8n-workflows/`.
 2. Open each workflow and publish it (n8n 2.x calls this Publish; older versions have an Active switch).
-3. Credentials > Add: "SMTP" named **Gmail SMTP** (host `smtp.gmail.com`, port 465, SSL on, user `GMAIL_USER`, password the app password) and "IMAP" named **Gmail IMAP** (host `imap.gmail.com`, port 993, SSL on, same user and app password). Open workflows 02 to 06 and 08 and pick these credentials in the Gmail nodes.
+3. Workflows 02 to 06 send email through the API, so they need no credential. Only the optional support hub needs one: Credentials > Add "IMAP" named **Gmail IMAP** (host `imap.gmail.com`, port 993, SSL on, the gym's Gmail and its app password), picked in workflow 08.
 4. Run "MyPrimeFit: nightly membership status and risk scores" once with Test workflow and check it returns `ok: true`.
 
-Workflows 01 to 06 were imported into n8n 2.50 and run against the local API while building: the nightly job and the four email workflows (including the failure branch, which logs a failed email). On 17 December 2026 workflow 06 was run end to end through `infra/n8n-local/start.mjs`: a message approved in the API was picked up within a minute, emailed through a test mail server and marked sent. Run each email workflow once with Test workflow after you add the Gmail credential.
+Workflows 01 to 06 were imported into n8n 2.50 and run against the local API while building: the nightly job and the four email workflows (including the failure branch, which logs a failed email). On 17 December 2026 workflow 06 was run end to end through `infra/n8n-local/start.mjs`: a message approved in the API was picked up within a minute, sent by the API through a test mail server and marked sent. Run each email workflow once with Test workflow after you add the Gmail credential.
 
 | File | Schedule or trigger | What it does |
 |---|---|---|
@@ -236,7 +233,7 @@ Workflows 01 to 06 were imported into n8n 2.50 and run against the local API whi
 | 08-hub-email-in | Gmail inbox (IMAP, new unread emails) | HUB-3, HUB-4 |
 | 09-hub-agent-reply | Webhook `chatwoot-events` | HUB-5 |
 
-Every email the workflows send is recorded through `POST /api/automation/email-log` (06 through `POST /api/automation/outreach/:id/result`). Every backend automation endpoint requires the `x-api-key` header (AUTO-6). When a coach approves a message the API only queues it; each queue read claims what it returns, so two runs never send the same message, and a claim older than 10 minutes is offered again.
+The workflows compose each email and the API sends it (`POST /api/automation/send-email`) with the gym's Gmail and records it in the email log; demo addresses are skipped and a failed send answers 502, which sends the workflow down its failure branch. Workflow 06 then reports each message with `POST /api/automation/outreach/:id/result`. Every backend automation endpoint requires the `x-api-key` header (AUTO-6). When a coach approves a message the API only queues it; each queue read claims what it returns, so two runs never send the same message, and a claim older than 10 minutes is offered again.
 
 ### 9. Support hub (optional, [Should])
 
