@@ -113,7 +113,7 @@ function main() {
     WAHA_API_KEY: file.WAHA_API_KEY || '',
     WAHA_SESSION: file.WAHA_SESSION || 'default',
     HUB_WEBHOOK_TOKEN: file.HUB_WEBHOOK_TOKEN || '',
-    HUB_AUTO_REPLY: file.HUB_AUTO_REPLY || 'true', // false: no automatic answers, coaches answer everything
+    HUB_AUTO_REPLY: file.HUB_AUTO_REPLY || 'true', // false: no automatic messages, coaches answer everything
   };
   const hubReady = HUB_KEYS.every((k) => env[k]);
   const WORKFLOWS = hubReady ? [...CORE, ...HUB] : CORE;
