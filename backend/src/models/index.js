@@ -348,7 +348,7 @@ const emailLogSchema = new Schema(
 const aiCallLogSchema = new Schema(
   {
     userId: ref('User'),
-    kind: { type: String, enum: ['parse', 'chat'] },
+    kind: { type: String, enum: ['parse', 'chat', 'support'] },
     success: Boolean,
     tokens: Number,
     error: String,
