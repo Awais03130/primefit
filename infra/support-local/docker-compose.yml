@@ -1,0 +1,105 @@
+# MyPrimeFit support hub on one computer: Chatwoot (web, worker, Postgres, Redis) and WAHA (WhatsApp).
+# On a Mac the starter (start-mac.command / "Start support.command") does everything. Elsewhere, from this folder:
+#   cp .env.example .env   and fill each secret with: openssl rand -hex 32
+#   docker compose --env-file .env up -d postgres redis
+#   docker compose --env-file .env run --rm chatwoot-rails bundle exec rails db:chatwoot_prepare   (first time only)
+#   docker compose --env-file .env up -d
+# Every port is bound to 127.0.0.1, so nothing here is reachable from the network or the internet.
+# n8n runs outside Docker (infra/n8n-local) and is reached as host.docker.internal:5678.
+
+name: myprimefit-support
+
+x-chatwoot-env: &chatwoot_env
+  RAILS_ENV: production
+  NODE_ENV: production
+  INSTALLATION_ENV: docker
+  SECRET_KEY_BASE: ${CHATWOOT_SECRET_KEY_BASE}
+  FRONTEND_URL: http://localhost:3000
+  FORCE_SSL: "false"
+  ENABLE_ACCOUNT_SIGNUP: "false"
+  DEFAULT_LOCALE: en
+  POSTGRES_HOST: postgres
+  POSTGRES_DATABASE: chatwoot
+  POSTGRES_USERNAME: chatwoot
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  REDIS_URL: redis://redis:6379
+  REDIS_PASSWORD: ${REDIS_PASSWORD}
+  ACTIVE_STORAGE_SERVICE: local
+  RAILS_LOG_TO_STDOUT: "true"
+  # Chatwoot refuses webhooks to private addresses by default. Here the only webhook is n8n on this
+  # same computer (host.docker.internal), so private addresses are allowed for this local install.
+  SAFE_FETCH_ALLOW_PRIVATE_NETWORK: "true"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: chatwoot
+      POSTGRES_USER: chatwoot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["sh", "-c", "redis-server --requirepass \"$$REDIS_PASSWORD\""]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+
+  chatwoot-rails:
+    image: chatwoot/chatwoot:v4.21.0
+    restart: unless-stopped
+    depends_on: [postgres, redis]
+    environment: *chatwoot_env
+    entrypoint: docker/entrypoints/rails.sh
+    command: ["bundle", "exec", "rails", "s", "-p", "3000", "-b", "0.0.0.0"]
+    ports:
+      - "127.0.0.1:3000:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - chatwoot_storage:/app/storage
+      - ./setup.rb:/setup/setup.rb:ro
+
+  chatwoot-sidekiq:
+    image: chatwoot/chatwoot:v4.21.0
+    restart: unless-stopped
+    depends_on: [postgres, redis]
+    environment: *chatwoot_env
+    command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - chatwoot_storage:/app/storage
+
+  waha:
+    image: ${WAHA_IMAGE}
+    restart: unless-stopped
+    environment:
+      WAHA_API_KEY: ${WAHA_API_KEY}
+      WAHA_DASHBOARD_USERNAME: admin
+      WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
+      WHATSAPP_SWAGGER_USERNAME: admin
+      WHATSAPP_SWAGGER_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
+      WHATSAPP_DEFAULT_ENGINE: GOWS
+      WHATSAPP_HOOK_URL: http://host.docker.internal:5678/webhook/waha-incoming?token=${HUB_WEBHOOK_TOKEN}
+      WHATSAPP_HOOK_EVENTS: message
+      TZ: Asia/Karachi
+    ports:
+      - "127.0.0.1:3001:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - waha_sessions:/app/.sessions
+      - waha_media:/app/.media
+
+volumes:
+  postgres_data:
+  redis_data:
+  chatwoot_storage:
+  waha_sessions:
+  waha_media:
