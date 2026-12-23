@@ -64,11 +64,13 @@ n8n needs Node 24 or newer. With an older Node the script runs itself with Node 
 Needs Docker Desktop. On a Mac, double-click `infra/support-local/start-mac.command` (after a fresh clone, run `chmod +x infra/support-local/start-mac.command` once, or start it with `bash infra/support-local/start-mac.command`). It:
 
 1. makes `infra/support-local/.env` with random secrets, downloads and starts Chatwoot 4.21 (with its own Postgres and Redis) and WAHA, all bound to 127.0.0.1;
-2. opens Chatwoot at http://localhost:3000, where you create the admin account;
+2. opens Chatwoot at http://localhost:3000 (the next free port if 3000 is taken), where you create the admin account;
 3. creates an API inbox named "WhatsApp" whose replies go to n8n, and writes the Chatwoot and WAHA settings into `infra/n8n-local/.env`;
-4. opens a QR code: on the gym phone, WhatsApp > Settings > Linked devices > Link a device.
+4. links the gym's WhatsApp: type the gym's number to get a code for the phone (WhatsApp > Settings > Linked devices > Link a device > Link with phone number instead), or press Return to open a page with a QR code that updates by itself.
 
-Then restart n8n so it adds workflows 07 and 09. A member's WhatsApp message goes WAHA > workflow 07 > the Chatwoot "WhatsApp" inbox; a coach's reply goes Chatwoot > workflow 09 > WAHA > the member. Private notes are never sent. Chatwoot normally refuses webhooks to private addresses; this local install allows them (`SAFE_FETCH_ALLOW_PRIVATE_NETWORK`) because its only webhook is n8n on the same computer.
+Then restart n8n so it adds workflows 07 and 09. A member's WhatsApp message goes WAHA > workflow 07 > the Chatwoot "WhatsApp" inbox; a coach's reply goes Chatwoot > workflow 09 > WAHA > the member. Private notes are never sent. n8n reaches Chatwoot and WAHA at 127.0.0.1, not localhost, because Node may try IPv6 first and the ports listen on IPv4 only. Chatwoot normally refuses webhooks to private addresses; this local install allows them (`SAFE_FETCH_ALLOW_PRIVATE_NETWORK`) because its only webhook is n8n on the same computer.
+
+Automatic messages: workflow 07 sends each text message to `POST /api/automation/support-answer`. Common questions (timings, fees, location, joining, check-in, password help, a greeting) are answered at once from `backend/src/config/gymInfo.js` and the active membership plans; the answer is posted in Chatwoot and workflow 09 sends it like a coach's reply. Everything else, and every photo or file, waits for a coach, and the member gets one thank-you saying a coach will reply (at most once in two hours per conversation, not while a coach is replying, and "when the gym opens" outside opening hours). Each automatic message has a private note under it in Chatwoot. `HUB_AUTO_REPLY=false` in `infra/n8n-local/.env` turns both off.
 
 Other systems: see the commands at the top of `infra/support-local/docker-compose.yml`, then run `infra/support-local/setup.rb` inside the Chatwoot container as described in that file.
 
@@ -136,6 +138,7 @@ All numbers from section 6 live in `backend/src/config/rules.js`: activity multi
 - Nutrition numbers come only from the food list. Gemini returns food names, quantities and units only, and the backend validates that JSON with a schema and retries once.
 - The diet plan generator is rule-based and deterministic for a given seed. It never calls an LLM.
 - Risk scores and plan adjustments are rule-based and labelled that way in the interface.
+- Automatic WhatsApp answers use only `backend/src/config/gymInfo.js` and the membership plans. Gemini decides whether a message is a common question and words the answer; the backend holds back any answer that mentions nutrition or has a number that is not in that info, and a coach answers instead.
 
 ## Environment variables
 
@@ -155,9 +158,9 @@ Backend (Hostinger Web App and local), see `backend/.env.example`:
 
 Frontend (built on your computer, then uploaded): `VITE_API_URL` (for example `https://api.myprimefit.online`). It is built into the files, so set it before `npm run build`. Optionally `VITE_CHATWOOT_URL` and `VITE_CHATWOOT_WEBSITE_TOKEN` for the live chat widget.
 
-n8n (`infra/n8n-local/.env`, made by the starter): `PRIMEFIT_API_KEY` (same value as `N8N_API_KEY`), `PRIMEFIT_API_URL`, `APP_URL`, `N8N_PORT`, and for the support hub `CHATWOOT_URL`, `CHATWOOT_API_TOKEN`, `CHATWOOT_ACCOUNT_ID`, `CHATWOOT_WHATSAPP_INBOX_ID`, `WAHA_URL`, `WAHA_API_KEY`, `WAHA_SESSION` and `HUB_WEBHOOK_TOKEN`. n8n reads them through `$env`, so no credentials are created inside n8n, and no email password is needed.
+n8n (`infra/n8n-local/.env`, made by the starter): `PRIMEFIT_API_KEY` (same value as `N8N_API_KEY`), `PRIMEFIT_API_URL`, `APP_URL`, `N8N_PORT`, and for the support hub `CHATWOOT_URL`, `CHATWOOT_API_TOKEN`, `CHATWOOT_ACCOUNT_ID`, `CHATWOOT_WHATSAPP_INBOX_ID`, `WAHA_URL`, `WAHA_API_KEY`, `WAHA_SESSION`, `HUB_WEBHOOK_TOKEN` and `HUB_AUTO_REPLY` (`true` by default). n8n reads them through `$env`, so no credentials are created inside n8n, and no email password is needed.
 
-Support hub (`infra/support-local/.env`, random values made by the Mac starter): `CHATWOOT_SECRET_KEY_BASE`, `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `WAHA_API_KEY`, `WAHA_DASHBOARD_PASSWORD`, `HUB_WEBHOOK_TOKEN` and `WAHA_IMAGE` (Apple silicon or Intel image).
+Support hub (`infra/support-local/.env`, random values made by the Mac starter): `CHATWOOT_SECRET_KEY_BASE`, `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `WAHA_API_KEY`, `WAHA_DASHBOARD_PASSWORD`, `HUB_WEBHOOK_TOKEN`, `WAHA_IMAGE` (Apple silicon or Intel image), and `CHATWOOT_PORT` and `WAHA_PORT` (3000 and 3001, or the next free ports).
 
 Only `.env.example` files are committed. Never paste keys into chat or into the repository.
 
@@ -229,14 +232,14 @@ Workflows 01 to 06 were imported into n8n 2.50 and run against the local API whi
 | 04-renewal-reminder | 10:00 daily | AUTO-3 email 3 days before a membership ends |
 | 05-weekly-progress-report | Sunday 19:00 | AUTO-4 weekly summary email |
 | 06-outreach-send | Every minute | AUTO-5 picks up coach-approved messages from `GET /api/automation/outreach-queue`, emails them and reports sent or failed |
-| 07-hub-whatsapp-in | Webhook `waha-incoming` | HUB-2, HUB-3: WhatsApp message into the sender's Chatwoot conversation |
+| 07-hub-whatsapp-in | Webhook `waha-incoming` | HUB-2, HUB-3: WhatsApp message into the sender's Chatwoot conversation; common questions answered at once, a thank-you for the rest |
 | 09-hub-agent-reply | Webhook `chatwoot-events` | HUB-5: coach's Chatwoot reply back on WhatsApp |
 
 The workflows compose each email and the API sends it (`POST /api/automation/send-email`) with the gym's Gmail and records it in the email log; demo addresses are skipped and a failed send answers 502, which sends the workflow down its failure branch. Workflow 06 then reports each message with `POST /api/automation/outreach/:id/result`. Every backend automation endpoint requires the `x-api-key` header (AUTO-6). When a coach approves a message the API only queues it; each queue read claims what it returns, so two runs never send the same message, and a claim older than 10 minutes is offered again.
 
 ### 9. Support hub (optional, [Should])
 
-The support hub runs on the same computer as n8n, see "Support hub on the same computer" above. WAHA is never exposed publicly (HUB-7): every port is bound to 127.0.0.1. Link the gym's WhatsApp by scanning the QR code; WAHA is an unofficial connection, so keep its use light. Email into Chatwoot (HUB-4) uses Chatwoot's own email inbox if needed (Chatwoot > Inboxes > Email, with the gym's Gmail and its app password); there is no separate workflow for it.
+The support hub runs on the same computer as n8n, see "Support hub on the same computer" above. WAHA is never exposed publicly (HUB-7): every port is bound to 127.0.0.1. Link the gym's WhatsApp with the phone-number code or the QR code; WAHA is an unofficial connection, so keep its use light. Email into Chatwoot (HUB-4) uses Chatwoot's own email inbox if needed (Chatwoot > Inboxes > Email, with the gym's Gmail and its app password); there is no separate workflow for it.
 
 ## Assumptions
 
@@ -254,7 +257,7 @@ The support hub runs on the same computer as n8n, see "Support hub on the same c
 ## Not built, or built with limits
 
 - DIET-10 [Should], export of the approved plan as a PDF in Cloudinary: not built.
-- Support hub, tested on 23 December 2026 with Chatwoot 4.21 and WAHA (GOWS engine) in Docker and n8n 2.50: a WhatsApp message posted to workflow 07 opened a conversation in the Chatwoot "WhatsApp" inbox, a second message joined it, a message with a wrong token was ignored, and a coach's reply reached WAHA's send endpoint through workflow 09. Sending to a real phone needs the gym's WhatsApp linked by QR on the computer.
+- Support hub, tested on 23 December 2026 with Chatwoot 4.21 and WAHA (GOWS engine) in Docker and n8n 2.50: a WhatsApp message posted to workflow 07 opened a conversation in the Chatwoot "WhatsApp" inbox, a second message joined it, a message with a wrong token was ignored, and a coach's reply reached WAHA's send endpoint through workflow 09. The same day, on a Mac with the gym's WhatsApp linked, a real message from another phone arrived in the Chatwoot inbox. Automatic messages were tested locally with `GEMINI_MOCK=true` and a stand-in for WAHA: timings and fees questions were answered and sent once, a diet question and a photo got one thank-you, a second message within two hours and a message after a coach's reply got none, and with the API stopped the message still reached Chatwoot.
 - Photos and files sent on WhatsApp show in Chatwoot as a note; the coach opens them on the gym phone. Files a coach attaches in Chatwoot are not forwarded; the member gets a note to ask at the front desk.
 - The Chatwoot chat bubble is not on the live website: Chatwoot runs only on the local computer.
 - The 248 seed foods were drafted by AI and then checked (see Food numbers). Cooked dishes vary by recipe and PKR prices by area; adjust them in the owner's Food list screen for a real gym.
@@ -265,4 +268,4 @@ The support hub runs on the same computer as n8n, see "Support hub on the same c
 - The support hub and the schedules work only while the computer, Docker Desktop and n8n are on. Chatwoot and WAHA need several GB of memory.
 - WAHA uses an unofficial WhatsApp connection; WhatsApp can restrict a number that sends a lot, so keep its use light.
 - Personal Gmail has a daily sending limit (about 500 emails), and Google may block sign-ins from unusual servers. If emails stop, check the Gmail account's security alerts and Google's current limits.
-- Gemini free-tier quotas can run out. Meal parsing then falls back to manual search, and the chatbot says it cannot answer right now.
+- Gemini free-tier quotas can run out. Meal parsing then falls back to manual search, and the chatbot says it cannot answer right now. Every WhatsApp text message also uses one Gemini call; when the quota is out, the message waits for a coach with the thank-you.
