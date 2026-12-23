@@ -2,12 +2,12 @@
 
 AI-assisted gym and nutrition management for gyms in Pakistan. Members check in with a QR code, log meals in plain words, follow diet and workout plans that a coach approves, and ask a food assistant that only answers from their own data. Coaches see who is slipping and approve every plan and message. Owners see memberships, attendance, retention and progress.
 
-Stack: MongoDB Atlas, Express, React (Vite), Node, Gemini API, n8n, Chatwoot and WAHA. Hosting: Hostinger (Business plan) for the website, the backend, the domain and DNS; MongoDB Atlas and Cloudinary; email through the gym's Gmail with an app password; one VM with Docker for n8n.
+Stack: MongoDB Atlas, Express, React (Vite), Node, Gemini API, n8n, Chatwoot and WAHA. Hosting: Hostinger (Business plan) for the website, the backend, the domain and DNS; MongoDB Atlas and Cloudinary; email through the gym's Gmail with an app password; n8n on a laptop with one command; Chatwoot and WAHA in Docker on the same computer.
 
 ```
 backend/    Express REST API, Mongoose models, rule engine, seed data, tests
 frontend/   React + Vite + Tailwind app for members, coaches and owners
-infra/      VM Docker Compose (Caddy, n8n, Chatwoot, WAHA), Caddyfile, n8n workflow exports
+infra/      n8n-local (one-command n8n), n8n-workflows (exports), support-local (Chatwoot and WAHA in Docker)
 ```
 
 ## Changes from the requirements document
@@ -16,13 +16,13 @@ These were found in review and fixed while building. Everything else follows the
 
 | # | Requirement | Problem | What was built instead |
 |---|---|---|---|
-| 1 | MAIL-1: email through Brevo | The team chose the gym's own Gmail instead of a Brevo account and domain verification. Hostinger keeps outbound ports 465 and 587 open, so SMTP works there. | The backend sends with Nodemailer over Gmail SMTP (`GMAIL_USER`, `GMAIL_APP_PASSWORD`, an app password that needs 2-Step Verification). n8n hands its emails to the API (`POST /api/automation/send-email`), so the app password lives only in the backend; the optional support hub reads incoming email with a "Gmail IMAP" credential. Personal Gmail allows about 500 emails a day; check Google's current limit. |
-| 2 | MEM-2 midnight status update, RISK-3 daily recompute with node-cron | A backend that sleeps when idle (Render free, and Hostinger Web Apps too) never runs an in-process cron. | n8n (always on, on the VM) calls `POST /api/automation/nightly` at 00:05 Asia/Karachi. It expires memberships and recomputes all risk scores. Membership status is also computed from dates on every read and check-in, so nothing is wrong between runs. |
-| 3 | HUB-1 to HUB-5 marked [Must] | Chatwoot, WAHA, a paid-size VM, a domain with MX records and a spare WhatsApp number are all outside the core app and can block delivery. | Treated as [Should]. All files are delivered (compose, Caddy, three hub workflows) but the core app does not depend on them. |
-| 4 | "MongoDB Atlas only" and "do not add services" | Chatwoot needs its own Postgres and Redis. | Postgres and Redis run on the VM for Chatwoot only. The app uses only MongoDB Atlas. |
+| 1 | MAIL-1: email through Brevo | The team chose the gym's own Gmail instead of a Brevo account and domain verification. Hostinger keeps outbound ports 465 and 587 open, so SMTP works there. | The backend sends with Nodemailer over Gmail SMTP (`GMAIL_USER`, `GMAIL_APP_PASSWORD`, an app password that needs 2-Step Verification). n8n hands its emails to the API (`POST /api/automation/send-email`), so the app password lives only in the backend. Personal Gmail allows about 500 emails a day; check Google's current limit. |
+| 2 | MEM-2 midnight status update, RISK-3 daily recompute with node-cron | A backend that sleeps when idle (Render free, and Hostinger Web Apps too) never runs an in-process cron. | n8n calls `POST /api/automation/nightly` at 00:05 Asia/Karachi while it is running. It expires memberships and recomputes all risk scores. Membership status is also computed from dates on every read and check-in, so nothing is wrong between runs. |
+| 3 | HUB-1 to HUB-5 marked [Must] | Chatwoot, WAHA, a paid-size VM, a domain with MX records and a spare WhatsApp number are all outside the core app and can block delivery. | Treated as [Should]. Chatwoot and WAHA run in Docker on the same computer as n8n (`infra/support-local`), so no VM, domain or MX records are needed. Workflows 07 and 09 connect WhatsApp and Chatwoot. The core app does not depend on them. |
+| 4 | "MongoDB Atlas only" and "do not add services" | Chatwoot needs its own Postgres and Redis. | Postgres and Redis run in Docker for Chatwoot only. The app uses only MongoDB Atlas. |
 | 5 | MAIL-1 "Remove all Gmail SMTP code" | Replaced by change 1: the team decided to send from the gym's Gmail. | Gmail SMTP with an app password is the only email path. Demo accounts (`.demo` addresses) are never emailed. |
 | 6 | Demo data | Only long-standing members would never show the "not scored" state. | The seed includes three members who joined 4, 9 and 12 days ago. |
-| 7 | Hosting on Vercel, Render and Cloudflare | The team already has a Hostinger Business plan with the domain on it. | The website (static build) and the backend (Node.js Web App) run on Hostinger, and DNS and SSL are managed there too. n8n still needs a machine that is always on, so it stays on a Docker VM. |
+| 7 | Hosting on Vercel, Render and Cloudflare | The team already has a Hostinger Business plan with the domain on it. | The website (static build) and the backend (Node.js Web App) run on Hostinger, and DNS and SSL are managed there too. n8n runs on a laptop with one command (`infra/n8n-local`); it does not need to be reachable from the internet. |
 
 ## Run it locally
 
@@ -57,7 +57,20 @@ The first run installs n8n 2.50.7 (a few minutes), creates `infra/n8n-local/.env
 
 Once, after the first run: paste that key as `N8N_API_KEY` in the API's settings (Hostinger > api.myprimefit.online > Environment variables) and redeploy the API. n8n needs no Gmail password: the workflows hand each email to `POST /api/automation/send-email`, and the API sends it with the Gmail login it already has.
 
-n8n needs Node 24 or newer. With an older Node the script runs itself with Node 24 through `npx` (downloaded once). It talks to the live API by default (`PRIMEFIT_API_URL` in `.env`; use `http://localhost:5000` for a fully local setup). The live site never has to reach the laptop: workflow 06 asks the API for approved messages every minute, so check-in messages go out while the laptop is on and wait in the queue while it is off. Schedules (nightly job, weekly emails) run only while n8n is running. Workflows 07 to 09 (support hub) need the server setup below.
+n8n needs Node 24 or newer. With an older Node the script runs itself with Node 24 through `npx` (downloaded once). It talks to the live API by default (`PRIMEFIT_API_URL` in `.env`; use `http://localhost:5000` for a fully local setup). The live site never has to reach the laptop: workflow 06 asks the API for approved messages every minute, so check-in messages go out while the laptop is on and wait in the queue while it is off. Schedules (nightly job, weekly emails) run only while n8n is running. Workflows 07 and 09 (support hub) are added once the support hub below is set up.
+
+### Support hub on the same computer (Chatwoot and WhatsApp)
+
+Needs Docker Desktop. On a Mac, double-click `infra/support-local/start-mac.command` (after a fresh clone, run `chmod +x infra/support-local/start-mac.command` once, or start it with `bash infra/support-local/start-mac.command`). It:
+
+1. makes `infra/support-local/.env` with random secrets, downloads and starts Chatwoot 4.21 (with its own Postgres and Redis) and WAHA, all bound to 127.0.0.1;
+2. opens Chatwoot at http://localhost:3000, where you create the admin account;
+3. creates an API inbox named "WhatsApp" whose replies go to n8n, and writes the Chatwoot and WAHA settings into `infra/n8n-local/.env`;
+4. opens a QR code: on the gym phone, WhatsApp > Settings > Linked devices > Link a device.
+
+Then restart n8n so it adds workflows 07 and 09. A member's WhatsApp message goes WAHA > workflow 07 > the Chatwoot "WhatsApp" inbox; a coach's reply goes Chatwoot > workflow 09 > WAHA > the member. Private notes are never sent. Chatwoot normally refuses webhooks to private addresses; this local install allows them (`SAFE_FETCH_ALLOW_PRIVATE_NETWORK`) because its only webhook is n8n on the same computer.
+
+Other systems: see the commands at the top of `infra/support-local/docker-compose.yml`, then run `infra/support-local/setup.rb` inside the Chatwoot container as described in that file.
 
 ### Demo accounts
 
@@ -142,7 +155,9 @@ Backend (Hostinger Web App and local), see `backend/.env.example`:
 
 Frontend (built on your computer, then uploaded): `VITE_API_URL` (for example `https://api.myprimefit.online`). It is built into the files, so set it before `npm run build`. Optionally `VITE_CHATWOOT_URL` and `VITE_CHATWOOT_WEBSITE_TOKEN` for the live chat widget.
 
-VM (`infra/.env`), see `infra/.env.example`. Besides the variables in the requirements it adds `PRIMEFIT_API_URL`, `PRIMEFIT_API_KEY` (same value as `N8N_API_KEY`), `APP_URL`, `GMAIL_USER`, `MAIL_FROM_NAME`, `HUB_WEBHOOK_TOKEN`, `CHATWOOT_ACCOUNT_ID` and the two Chatwoot inbox ids. n8n reads them through `$env`. The Gmail app password is not in `.env`: it goes into two n8n credentials (step 8).
+n8n (`infra/n8n-local/.env`, made by the starter): `PRIMEFIT_API_KEY` (same value as `N8N_API_KEY`), `PRIMEFIT_API_URL`, `APP_URL`, `N8N_PORT`, and for the support hub `CHATWOOT_URL`, `CHATWOOT_API_TOKEN`, `CHATWOOT_ACCOUNT_ID`, `CHATWOOT_WHATSAPP_INBOX_ID`, `WAHA_URL`, `WAHA_API_KEY`, `WAHA_SESSION` and `HUB_WEBHOOK_TOKEN`. n8n reads them through `$env`, so no credentials are created inside n8n, and no email password is needed.
+
+Support hub (`infra/support-local/.env`, random values made by the Mac starter): `CHATWOOT_SECRET_KEY_BASE`, `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `WAHA_API_KEY`, `WAHA_DASHBOARD_PASSWORD`, `HUB_WEBHOOK_TOKEN` and `WAHA_IMAGE` (Apple silicon or Intel image).
 
 Only `.env.example` files are committed. Never paste keys into chat or into the repository.
 
@@ -150,11 +165,11 @@ Only `.env.example` files are committed. Never paste keys into chat or into the 
 
 Free tier limits and prices change. Check each provider's current pricing page before you rely on a limit.
 
-Our live addresses: `myprimefit.online` (website), `api.myprimefit.online` (backend) and `n8n.myprimefit.online` (n8n). Replace them with yours. hPanel menu names can differ slightly from the ones below.
+Our live addresses: `myprimefit.online` (website) and `api.myprimefit.online` (backend). Replace them with yours. hPanel menu names can differ slightly from the ones below.
 
 ### 1. Accounts (human step)
 
-Create accounts for MongoDB Atlas, Cloudinary and Google AI Studio, and a Gmail account for the gym. You also need a Hostinger plan that supports Node.js Web Apps (Business or Cloud), a domain connected to it, and a machine with Docker for n8n.
+Create accounts for MongoDB Atlas, Cloudinary and Google AI Studio, and a Gmail account for the gym. You also need a Hostinger plan that supports Node.js Web Apps (Business or Cloud), and a domain connected to it. Docker Desktop is needed only for the optional support hub.
 
 ### 2. MongoDB Atlas
 
@@ -184,7 +199,6 @@ Create accounts for MongoDB Atlas, Cloudinary and Google AI Studio, and a Gmail 
 The domain uses Hostinger's nameservers, so every record is added in Hostinger's DNS zone.
 - `@` and `www` point to the website (Hostinger adds these when the domain is connected).
 - `api` points to the backend Web App (added when you connect the subdomain).
-- `n8n` (and `chat` for the optional hub): A record to the n8n machine's public IP.
 
 ### 6. Gmail (human step)
 
@@ -195,29 +209,15 @@ The domain uses Hostinger's nameservers, so every record is added in Hostinger's
 
 Every email uses one layout that matches the app. Its pictures load from `https://myprimefit.online/email/`, so upload the website first.
 
-### 7. n8n machine (Docker)
+### 7. n8n
 
-n8n runs schedules all day, so it needs a machine that stays on: a Google Cloud VM (e2-medium, 4 GB, at minimum; e2-standard-2 if you also run Chatwoot) or any Ubuntu VPS with a static IP.
-1. Firewall: allow only HTTP (80), HTTPS (443) and SSH (22).
-2. Install Docker Engine and the compose plugin by following Docker's current instructions for Ubuntu.
-3. Copy the `infra` folder to the machine, then:
-   ```bash
-   cd infra
-   cp .env.example .env        # fill in every value; generate secrets with: openssl rand -hex 32
-   docker compose pull
-   docker compose up -d
-   ```
-   If you use the optional Chatwoot hub, run `docker compose run --rm chatwoot-rails bundle exec rails db:chatwoot_prepare` once before `up -d`.
-4. Open `https://n8n.myprimefit.online` and create the n8n owner account.
-
-Follow the current official Chatwoot and WAHA Docker documentation if their image names or start commands have changed since this was written.
+n8n runs on a laptop with `node infra/n8n-local/start.mjs` (see "n8n on your laptop"). The live API never calls n8n; n8n calls the API, so the laptop needs no public address. Schedules run while the laptop and n8n are on, and approved messages wait in the queue while it is off.
 
 ### 8. n8n workflows
 
-1. In n8n: Workflows > Import from File, once for each file in `infra/n8n-workflows/`.
-2. Open each workflow and publish it (n8n 2.x calls this Publish; older versions have an Active switch).
-3. Workflows 02 to 06 send email through the API, so they need no credential. Only the optional support hub needs one: Credentials > Add "IMAP" named **Gmail IMAP** (host `imap.gmail.com`, port 993, SSL on, the gym's Gmail and its app password), picked in workflow 08.
-4. Run "MyPrimeFit: membership status and risk scores" once with Test workflow and check it returns `ok: true`.
+1. The starter imports and publishes the workflows by itself (01 to 06, plus 07 and 09 once the support hub is set up), again whenever a file in `infra/n8n-workflows/` changes.
+2. Workflows 02 to 06 send email through the API, so they need no credential.
+3. Run "MyPrimeFit: membership status and risk scores" once with Test workflow and check it returns `ok: true`.
 
 Workflows 01 to 06 were imported into n8n 2.50 and run against the local API while building: the nightly job and the four email workflows (including the failure branch, which logs a failed email). On 17 December 2026 workflow 06 was run end to end through `infra/n8n-local/start.mjs`: a message approved in the API was picked up within a minute, sent by the API through a test mail server and marked sent. Run each email workflow once with Test workflow after you add the Gmail credential.
 
@@ -229,23 +229,14 @@ Workflows 01 to 06 were imported into n8n 2.50 and run against the local API whi
 | 04-renewal-reminder | 10:00 daily | AUTO-3 email 3 days before a membership ends |
 | 05-weekly-progress-report | Sunday 19:00 | AUTO-4 weekly summary email |
 | 06-outreach-send | Every minute | AUTO-5 picks up coach-approved messages from `GET /api/automation/outreach-queue`, emails them and reports sent or failed |
-| 07-hub-whatsapp-in | Webhook `waha-incoming` | HUB-2, HUB-3 |
-| 08-hub-email-in | Gmail inbox (IMAP, new unread emails) | HUB-3, HUB-4 |
-| 09-hub-agent-reply | Webhook `chatwoot-events` | HUB-5 |
+| 07-hub-whatsapp-in | Webhook `waha-incoming` | HUB-2, HUB-3: WhatsApp message into the sender's Chatwoot conversation |
+| 09-hub-agent-reply | Webhook `chatwoot-events` | HUB-5: coach's Chatwoot reply back on WhatsApp |
 
 The workflows compose each email and the API sends it (`POST /api/automation/send-email`) with the gym's Gmail and records it in the email log; demo addresses are skipped and a failed send answers 502, which sends the workflow down its failure branch. Workflow 06 then reports each message with `POST /api/automation/outreach/:id/result`. Every backend automation endpoint requires the `x-api-key` header (AUTO-6). When a coach approves a message the API only queues it; each queue read claims what it returns, so two runs never send the same message, and a claim older than 10 minutes is offered again.
 
 ### 9. Support hub (optional, [Should])
 
-1. Chatwoot at `https://chat.myprimefit.online`: create the admin account. Create two inboxes of type API named "MyPrimeFit WhatsApp" and "MyPrimeFit Email". Put their ids (from the URL) and your account id into `infra/.env`. Create an access token under Profile settings and set `CHATWOOT_API_TOKEN`. Run `docker compose up -d` again.
-2. Chatwoot > Settings > Integrations > Webhooks: add `https://n8n.myprimefit.online/webhook/chatwoot-events?token=HUB_WEBHOOK_TOKEN` for "Message created".
-3. WAHA is never exposed publicly (HUB-7). Open an SSH tunnel and use the dashboard:
-   ```bash
-   ssh -L 3000:localhost:3000 USER@N8N_MACHINE_IP
-   # then open http://localhost:3000 and sign in with WAHA_DASHBOARD_USERNAME and WAHA_DASHBOARD_PASSWORD
-   ```
-   Start the `default` session and scan the QR code with a spare WhatsApp number. WAHA is unofficial, so the number can be banned.
-4. Incoming email: members write to the gym's Gmail. Workflow 08 reads new unread emails through the Gmail IMAP credential, marks them read and posts them in the MyPrimeFit Email inbox. No MX or DNS changes are needed.
+The support hub runs on the same computer as n8n, see "Support hub on the same computer" above. WAHA is never exposed publicly (HUB-7): every port is bound to 127.0.0.1. Link the gym's WhatsApp by scanning the QR code; WAHA is an unofficial connection, so keep its use light. Email into Chatwoot (HUB-4) uses Chatwoot's own email inbox if needed (Chatwoot > Inboxes > Email, with the gym's Gmail and its app password); there is no separate workflow for it.
 
 ## Assumptions
 
@@ -263,14 +254,15 @@ The workflows compose each email and the API sends it (`POST /api/automation/sen
 ## Not built, or built with limits
 
 - DIET-10 [Should], export of the approved plan as a PDF in Cloudinary: not built.
-- The three support-hub workflows (07, 08, 09) import cleanly but could not be run here against live Chatwoot, WAHA and a Gmail inbox. Test them on the VM before relying on them.
-- The free WAHA edition may not support media or more than one session. Check the current WAHA docs.
+- Support hub, tested on 23 December 2026 with Chatwoot 4.21 and WAHA (GOWS engine) in Docker and n8n 2.50: a WhatsApp message posted to workflow 07 opened a conversation in the Chatwoot "WhatsApp" inbox, a second message joined it, a message with a wrong token was ignored, and a coach's reply reached WAHA's send endpoint through workflow 09. Sending to a real phone needs the gym's WhatsApp linked by QR on the computer.
+- Photos and files sent on WhatsApp show in Chatwoot as a note; the coach opens them on the gym phone. Files a coach attaches in Chatwoot are not forwarded; the member gets a note to ask at the front desk.
+- The Chatwoot chat bubble is not on the live website: Chatwoot runs only on the local computer.
 - The 248 seed foods were drafted by AI and then checked (see Food numbers). Cooked dishes vary by recipe and PKR prices by area; adjust them in the owner's Food list screen for a real gym.
 
 ## Known risks
 
 - Hostinger stops a Node.js Web App after a while without traffic and starts it again on the next request, so the first request can be slow. The interface shows a clear message if a request times out.
-- Chatwoot, n8n and WAHA together may run out of memory on a 4 GB VM.
-- WAHA uses an unofficial WhatsApp connection; use a spare number.
+- The support hub and the schedules work only while the computer, Docker Desktop and n8n are on. Chatwoot and WAHA need several GB of memory.
+- WAHA uses an unofficial WhatsApp connection; WhatsApp can restrict a number that sends a lot, so keep its use light.
 - Personal Gmail has a daily sending limit (about 500 emails), and Google may block sign-ins from unusual servers. If emails stop, check the Gmail account's security alerts and Google's current limits.
 - Gemini free-tier quotas can run out. Meal parsing then falls back to manual search, and the chatbot says it cannot answer right now.
