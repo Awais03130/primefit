@@ -46,7 +46,13 @@ WAHA_IMAGE=$img
 EOF
   umask 022
 fi
+# Ports: 3000 for Chatwoot and 3001 for WhatsApp, or the next free ones if another program uses them.
+free_port() { p="$1"; while nc -z 127.0.0.1 "$p" >/dev/null 2>&1 || [ "$p" = "$2" ]; do p=$((p + 1)); done; echo "$p"; }
+grep -q '^CHATWOOT_PORT=' .env || echo "CHATWOOT_PORT=$(free_port 3000)" >> .env
+grep -q '^WAHA_PORT=' .env || echo "WAHA_PORT=$(free_port 3001 "$(grep '^CHATWOOT_PORT=' .env | cut -d= -f2)")" >> .env
 set -a; . ./.env; set +a
+CW="http://localhost:$CHATWOOT_PORT"
+WAHA="http://localhost:$WAHA_PORT"
 
 # --- Start Chatwoot and WAHA --------------------------------------------------------------------
 say "Downloading Chatwoot and WhatsApp if needed (about 3 GB the first time)..."
@@ -60,13 +66,13 @@ if [ ! -f .chatwoot-ready ]; then
 fi
 dc up -d || stop "Could not start Chatwoot and WhatsApp."
 
-say "Waiting for Chatwoot at http://localhost:3000 ..."
-for _ in $(seq 1 100); do curl -s -o /dev/null http://localhost:3000/ && break; sleep 3; done
-curl -s -o /dev/null http://localhost:3000/ || stop "Chatwoot did not answer. Double-click again in a minute."
+say "Waiting for Chatwoot at $CW ..."
+for _ in $(seq 1 100); do curl -s -o /dev/null "$CW/" && break; sleep 3; done
+curl -s -o /dev/null "$CW/" || stop "Chatwoot did not answer. Double-click again in a minute."
 
 has_admin() { dc exec -T chatwoot-rails bundle exec rails runner 'exit(User.exists? ? 0 : 1)' >/dev/null 2>&1; }
 if ! has_admin; then
-  open "http://localhost:3000"
+  open "$CW"
   say "Chatwoot is open in the browser. Create the admin account there:
   your name, company MyPrimeFit, your email and a password you choose.
   This window carries on by itself once the account exists."
@@ -82,8 +88,8 @@ OUT="$(dc exec -T -e HOOK_URL="$HOOK" chatwoot-rails bundle exec rails runner /s
 if [ -d "$N8N_LOCAL" ]; then
   setkv() { touch "$N8N_ENV"; grep -v "^$1=" "$N8N_ENV" > "$N8N_ENV.tmp"; printf '%s=%s\n' "$1" "$2" >> "$N8N_ENV.tmp"; mv "$N8N_ENV.tmp" "$N8N_ENV"; chmod 600 "$N8N_ENV"; }
   while IFS='=' read -r k v; do setkv "$k" "$v"; done <<< "$OUT"
-  setkv CHATWOOT_URL http://localhost:3000
-  setkv WAHA_URL http://localhost:3001
+  setkv CHATWOOT_URL "$CW"
+  setkv WAHA_URL "$WAHA"
   setkv WAHA_API_KEY "$WAHA_API_KEY"
   setkv WAHA_SESSION default
   setkv HUB_WEBHOOK_TOKEN "$HUB_WEBHOOK_TOKEN"
@@ -99,7 +105,6 @@ else
 fi
 
 # --- WhatsApp login (QR code) -------------------------------------------------------------------
-WAHA="http://localhost:3001"
 api() { curl -s -H "X-Api-Key: $WAHA_API_KEY" -H 'Content-Type: application/json' "$@"; }
 for _ in $(seq 1 60); do api -o /dev/null -f "$WAHA/api/server/version" && break; sleep 2; done
 status() { api "$WAHA/api/sessions/default" | grep -o '"status":"[A-Z_]*"' | head -1 | cut -d'"' -f4; }
@@ -125,7 +130,7 @@ fi
 [ "$(status)" = "WORKING" ] && say "WhatsApp is linked." || say "WhatsApp is not linked yet. Double-click this file again to get a new QR code."
 
 say "Support hub is running:
-  Chatwoot  http://localhost:3000
+  Chatwoot  $CW
   WhatsApp  linked through WAHA on this Mac
 Last step: close the n8n window and double-click 'Start n8n.command' again,
 so n8n picks up the WhatsApp workflows. Chatwoot keeps running while Docker Desktop is open."
