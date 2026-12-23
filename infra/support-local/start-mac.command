@@ -88,8 +88,9 @@ OUT="$(dc exec -T -e HOOK_URL="$HOOK" chatwoot-rails bundle exec rails runner /s
 if [ -d "$N8N_LOCAL" ]; then
   setkv() { touch "$N8N_ENV"; grep -v "^$1=" "$N8N_ENV" > "$N8N_ENV.tmp"; printf '%s=%s\n' "$1" "$2" >> "$N8N_ENV.tmp"; mv "$N8N_ENV.tmp" "$N8N_ENV"; chmod 600 "$N8N_ENV"; }
   while IFS='=' read -r k v; do setkv "$k" "$v"; done <<< "$OUT"
-  setkv CHATWOOT_URL "$CW"
-  setkv WAHA_URL "$WAHA"
+  # 127.0.0.1, not localhost: Node may try IPv6 (::1) first, and the ports listen on IPv4 only.
+  setkv CHATWOOT_URL "http://127.0.0.1:$CHATWOOT_PORT"
+  setkv WAHA_URL "http://127.0.0.1:$WAHA_PORT"
   setkv WAHA_API_KEY "$WAHA_API_KEY"
   setkv WAHA_SESSION default
   setkv HUB_WEBHOOK_TOKEN "$HUB_WEBHOOK_TOKEN"
@@ -104,7 +105,7 @@ else
   Put MyPrimeFit-support and MyPrimeFit-n8n side by side in Downloads and double-click again."
 fi
 
-# --- WhatsApp login (QR code) -------------------------------------------------------------------
+# --- WhatsApp login: QR code or a code sent for the phone number ----------------------------------
 api() { curl -s -H "X-Api-Key: $WAHA_API_KEY" -H 'Content-Type: application/json' "$@"; }
 for _ in $(seq 1 60); do api -o /dev/null -f "$WAHA/api/server/version" && break; sleep 2; done
 status() { api "$WAHA/api/sessions/default" | grep -o '"status":"[A-Z_]*"' | head -1 | cut -d'"' -f4; }
@@ -112,20 +113,52 @@ st="$(status)"
 if [ -z "$st" ]; then api -X POST "$WAHA/api/sessions" -d '{"name":"default","start":true}' >/dev/null; sleep 3; st="$(status)"; fi
 if [ "$st" = "STOPPED" ] || [ "$st" = "FAILED" ]; then api -X POST "$WAHA/api/sessions/default/start" >/dev/null; sleep 3; st="$(status)"; fi
 if [ "$st" != "WORKING" ]; then
-  say "Link WhatsApp: on the gym phone open WhatsApp > Settings > Linked devices > Link a device,
-  and scan the QR code that opens now. It refreshes every 20 seconds until the phone is linked."
+  say "Link the gym's WhatsApp. Two ways:
+  1. QR code: just press Return, then scan the code in the browser page that opens.
+  2. Code instead of QR: type the gym's WhatsApp number with country code
+     (for example 923001234567) and press Return."
+  read -r -p "WhatsApp number (or Return for the QR code): " phone
+  phone="$(printf '%s' "$phone" | tr -cd '0-9')"
+  code=""
+  if [ -n "$phone" ]; then
+    for _ in $(seq 1 20); do
+      st="$(status)"; [ "$st" = "SCAN_QR_CODE" ] && break
+      if [ "$st" = "FAILED" ] || [ "$st" = "STOPPED" ]; then api -X POST "$WAHA/api/sessions/default/restart" >/dev/null; fi
+      sleep 3
+    done
+    code="$(api -X POST "$WAHA/api/default/auth/request-code" -d "{\"phoneNumber\":\"$phone\"}" | grep -o '"code":"[^"]*"' | head -1 | cut -d'"' -f4)"
+    if [ -n "$code" ]; then
+      say "On the gym phone: WhatsApp > Settings > Linked devices > Link a device >
+  Link with phone number instead, then type this code:
+
+        $code
+"
+    else
+      say "WhatsApp did not give a code. Showing the QR code instead."
+    fi
+  fi
+  if [ -z "$code" ]; then
+    # A small page that always shows the newest QR code (WhatsApp changes it every 20 seconds).
+    cat > whatsapp-qr.html <<'HTML'
+<!doctype html><html><head><meta charset="utf-8"><title>Link WhatsApp - MyPrimeFit</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f6f2;font:16px -apple-system,Helvetica,sans-serif;color:#14161f}main{text-align:center}img{width:360px;height:360px;image-rendering:pixelated;background:#fff;padding:16px;border-radius:16px}p{max-width:420px}</style></head>
+<body><main><h2>Link WhatsApp</h2><img id="qr" alt="WhatsApp QR code"><p>On the gym phone: WhatsApp &gt; Settings &gt; Linked devices &gt; Link a device, then scan this code. It updates by itself.</p></main>
+<script>const i=document.getElementById('qr');const l=()=>{i.src='whatsapp-qr.png?t='+Date.now()};l();setInterval(l,3000);</script></body></html>
+HTML
+    say "Scan the QR code in the browser page that opens now. It updates by itself until the phone is linked."
+  fi
   shown=0
   for _ in $(seq 1 45); do
     st="$(status)"
     [ "$st" = "WORKING" ] && break
     if [ "$st" = "FAILED" ] || [ "$st" = "STOPPED" ]; then api -X POST "$WAHA/api/sessions/default/restart" >/dev/null; sleep 5; st="$(status)"; fi
-    if [ "$st" = "SCAN_QR_CODE" ]; then
+    if [ -z "$code" ] && [ "$st" = "SCAN_QR_CODE" ]; then
       api -H 'Accept: image/png' "$WAHA/api/default/auth/qr?format=image" -o whatsapp-qr.png
-      if [ "$shown" = 0 ]; then open whatsapp-qr.png; shown=1; else open -g whatsapp-qr.png; fi
+      if [ "$shown" = 0 ]; then open whatsapp-qr.html; shown=1; fi
     fi
     sleep 20
   done
-  rm -f whatsapp-qr.png
+  rm -f whatsapp-qr.png whatsapp-qr.html
 fi
 [ "$(status)" = "WORKING" ] && say "WhatsApp is linked." || say "WhatsApp is not linked yet. Double-click this file again to get a new QR code."
 
