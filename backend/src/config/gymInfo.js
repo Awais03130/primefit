@@ -13,3 +13,13 @@ export const GYM_INFO = {
   coaching: 'Every member has a coach who approves their diet and workout plans.',
   passwordHelp: 'Use "Forgot password?" on the sign-in page at https://myprimefit.online.',
 };
+
+// Opening hours in Asia/Karachi time: weekdays 1 (Monday) to 6 (Saturday), from 6:00 until 23:00.
+export const OPEN_HOURS = { days: [1, 2, 3, 4, 5, 6], fromHour: 6, toHour: 23 };
+
+// Sent when a message waits for a coach (at most once in two hours per conversation, see workflow 07).
+export const HANDOFF_REPLY = {
+  open: 'Thanks for reaching out to MyPrimeFit! A member of our team will reply to you shortly regarding this.',
+  closed:
+    'Thanks for reaching out to MyPrimeFit! A member of our team will reply to you regarding this when the gym opens (Monday to Saturday, 6:00 am to 11:00 pm).',
+};
