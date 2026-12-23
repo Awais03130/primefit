@@ -1,17 +1,17 @@
 {
  "id": "mpf09HubAgentRep",
- "name": "MyPrimeFit hub: agent reply to WhatsApp",
+ "name": "MyPrimeFit: Chatwoot replies to WhatsApp",
  "nodes": [
   {
-   "id": "b8ff3362-3397-4e48-a5f9-4658e7874b7f",
-   "name": "Chatwoot event",
+   "id": "mpf09HubAgentRep-hook",
+   "name": "Chatwoot message",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
    "position": [
     0,
     0
    ],
-   "webhookId": "4b17325b-98d8-4913-89e9-df04008e52fe",
+   "webhookId": "mpf09HubAgentRep-hook",
    "parameters": {
     "httpMethod": "POST",
     "path": "chatwoot-events",
@@ -20,8 +20,8 @@
    }
   },
   {
-   "id": "a7959398-0c26-4432-8618-942870482cc5",
-   "name": "Send through WAHA",
+   "id": "mpf09HubAgentRep-code",
+   "name": "Send on WhatsApp",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
@@ -29,11 +29,11 @@
     0
    ],
    "parameters": {
-    "jsCode": "\nconst env = $env;\nconst out = [];\nfor (const item of $input.all()) {\n  if ((item.json.query || {}).token !== env.HUB_WEBHOOK_TOKEN) continue;\n  const e = item.json.body || {};\n  if (e.event !== 'message_created' || e.message_type !== 'outgoing' || e.private) continue;\n  if (String(e.conversation?.inbox_id) !== String(env.CHATWOOT_WHATSAPP_INBOX_ID)) continue;\n  const phone = e.conversation?.meta?.sender?.phone_number;\n  if (!phone) continue;\n  const files = (e.attachments || []).map((a) => a.data_url).filter(Boolean);\n  const text = [e.content, ...files].filter(Boolean).join('\\n');\n  if (!text) continue;\n  await this.helpers.httpRequest({\n    method: 'POST',\n    url: 'http://waha:3000/api/sendText',\n    headers: { 'X-Api-Key': env.WAHA_API_KEY, 'Content-Type': 'application/json' },\n    json: true,\n    body: { session: 'default', chatId: `${phone.replace(/[^0-9]/g, '')}@c.us`, text },\n  });\n  out.push({ json: { phone, sent: true } });\n}\nreturn out;\n"
+    "jsCode": "// Chatwoot sends every message of the \"WhatsApp\" inbox here (the inbox's webhook URL, with ?token=).\n// A coach's public reply goes to the member's WhatsApp through WAHA. Private notes stay in Chatwoot.\nconst env = $env;\nconst wahaBase = String(env.WAHA_URL || 'http://localhost:3001').replace(/\\/$/, '');\nconst out = [];\nfor (const item of $input.all()) {\n  if ((item.json.query || {}).token !== env.HUB_WEBHOOK_TOKEN) continue;\n  const e = item.json.body || {};\n  if (e.event !== 'message_created' || e.message_type !== 'outgoing' || e.private) continue;\n  const sender = e.conversation?.meta?.sender || {};\n  const digits = String(sender.phone_number || '').replace(/[^0-9]/g, '');\n  const chatId = sender.identifier || (digits ? `${digits}@c.us` : '');\n  if (!chatId) continue;\n  const files = (e.attachments || []).length;\n  const text = [e.content, files ? '(The coach also attached a file. Ask at the front desk to get it.)' : ''].filter(Boolean).join('\\n');\n  if (!text) continue;\n  await this.helpers.httpRequest({\n    method: 'POST',\n    url: `${wahaBase}/api/sendText`,\n    headers: { 'X-Api-Key': env.WAHA_API_KEY },\n    json: true,\n    body: { session: env.WAHA_SESSION || 'default', chatId, text },\n  });\n  out.push({ json: { chatId, sent: true } });\n}\nreturn out;\n"
    }
   },
   {
-   "id": "4f8a0ff4-b894-4657-af3f-0c10576a1a78",
+   "id": "mpf09HubAgentRep-note",
    "name": "About",
    "type": "n8n-nodes-base.stickyNote",
    "typeVersion": 1,
@@ -42,18 +42,18 @@
     -260
    ],
    "parameters": {
-    "content": "## Agent reply to WhatsApp\nChatwoot account webhook (event: message created) posts here with ?token=HUB_WEBHOOK_TOKEN. Public replies in the WhatsApp inbox are sent to the member through WAHA.",
-    "height": 200,
-    "width": 520
+    "content": "## Chatwoot reply to WhatsApp\nThe Chatwoot \"WhatsApp\" inbox posts its messages here (?token=HUB_WEBHOOK_TOKEN). A coach's public reply is sent to the member through WAHA. Private notes are never sent.",
+    "height": 220,
+    "width": 560
    }
   }
  ],
  "connections": {
-  "Chatwoot event": {
+  "Chatwoot message": {
    "main": [
     [
      {
-      "node": "Send through WAHA",
+      "node": "Send on WhatsApp",
       "type": "main",
       "index": 0
      }
@@ -63,7 +63,8 @@
  },
  "settings": {
   "executionOrder": "v1",
-  "timezone": "Asia/Karachi"
+  "timezone": "Asia/Karachi",
+  "saveDataSuccessExecution": "none"
  },
  "pinData": {},
  "active": false,
