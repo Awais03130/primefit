@@ -13,6 +13,7 @@ import { env } from '../config/env.js';
 import { sendEmail } from '../services/mailer.js';
 import { answerSupportQuestion } from '../services/gemini.js';
 import { GYM_INFO } from '../config/gymInfo.js';
+import { handoffReply } from '../services/supportGuard.js';
 
 const router = Router();
 router.use(requireApiKey);
@@ -86,14 +87,18 @@ router.post(
 
 // n8n calls this for each WhatsApp message that reaches Chatwoot (workflow 07). Common questions
 // (timings, fees, location, joining) get an answer from the gym info and the active membership
-// plans; everything else answers { handoff: true } and a coach replies in Chatwoot.
+// plans. Everything else answers { handoff: true, reply } and a coach replies in Chatwoot; reply is
+// the "a coach will reply" message. Photos and files always go to a coach.
 router.post(
   '/support-answer',
-  validate(z.object({ question: z.string().trim().min(1).max(1000) })),
+  validate(z.object({ question: z.string().trim().max(1000).default(''), hasMedia: z.boolean().default(false) })),
   asyncHandler(async (req, res) => {
+    const { question, hasMedia } = req.body;
+    if (!question || hasMedia) return res.json({ handoff: true, reason: hasMedia ? 'A photo or file: a coach looks at it.' : 'Empty message.', reply: handoffReply() });
     const plans = await MembershipPlan.find({ active: true }).sort({ durationDays: 1 }).select('name durationDays pricePKR').lean();
     const facts = { ...GYM_INFO, membershipPlans: plans.map((p) => ({ name: p.name, days: p.durationDays, pricePKR: p.pricePKR })) };
-    res.json(await answerSupportQuestion(req.body.question, facts));
+    const result = await answerSupportQuestion(question, facts);
+    return res.json(result.handoff ? { ...result, reply: handoffReply() } : result);
   }),
 );
 
