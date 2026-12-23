@@ -1,17 +1,17 @@
 {
  "id": "mpf07HubWhatsApp",
- "name": "MyPrimeFit hub: WhatsApp to Chatwoot",
+ "name": "MyPrimeFit: WhatsApp messages to Chatwoot",
  "nodes": [
   {
-   "id": "18739325-97ba-4363-9677-bb270acd2209",
-   "name": "WAHA message",
+   "id": "mpf07HubWhatsApp-hook",
+   "name": "WhatsApp message",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
    "position": [
     0,
     0
    ],
-   "webhookId": "7c650ce8-c6c9-4ac2-a703-d6dd1d780712",
+   "webhookId": "mpf07HubWhatsApp-hook",
    "parameters": {
     "httpMethod": "POST",
     "path": "waha-incoming",
@@ -20,8 +20,8 @@
    }
   },
   {
-   "id": "e4300212-2fe9-49a3-97de-a2059919d739",
-   "name": "Relay to Chatwoot",
+   "id": "mpf07HubWhatsApp-code",
+   "name": "Put it in Chatwoot",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
@@ -29,11 +29,11 @@
     0
    ],
    "parameters": {
-    "jsCode": "\nconst crypto = require('crypto');\nconst env = $env;\nconst cwBase = `http://chatwoot-rails:3000/api/v1/accounts/${env.CHATWOOT_ACCOUNT_ID}`;\nconst cw = (opts) => this.helpers.httpRequest({ json: true, ...opts, url: cwBase + opts.url, headers: { api_access_token: env.CHATWOOT_API_TOKEN, 'Content-Type': 'application/json' } });\n\n// Signed upload of a file buffer to Cloudinary. Returns the secure URL.\nasync function toCloudinary(buffer, mimetype, helpers) {\n  const timestamp = Math.floor(Date.now() / 1000);\n  const folder = 'PrimeFit/support';\n  const resourceType = (mimetype || '').startsWith('image/') ? 'image' : (mimetype || '').startsWith('audio/') || (mimetype || '').startsWith('video/') ? 'video' : 'raw';\n  const signature = crypto.createHash('sha1').update(`folder=${folder}&timestamp=${timestamp}${env.CLOUDINARY_API_SECRET}`).digest('hex');\n  const res = await helpers.httpRequest({\n    method: 'POST',\n    url: `https://api.cloudinary.com/v1_1/${env.CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`,\n    json: true,\n    body: { file: `data:${mimetype || 'application/octet-stream'};base64,${Buffer.from(buffer).toString('base64')}`, api_key: env.CLOUDINARY_API_KEY, timestamp, folder, signature },\n  });\n  return res.secure_url;\n}\n\n// Find or create the contact in an inbox, then reuse its open conversation or start one.\nasync function conversationFor({ inboxId, phone, email, name }) {\n  const q = encodeURIComponent(phone || email);\n  const found = await cw({ method: 'GET', url: `/contacts/search?q=${q}` });\n  let contact = (found.payload || []).find((c) => (phone && c.phone_number === phone) || (email && c.email === email));\n  let sourceId;\n  if (!contact) {\n    const created = await cw({ method: 'POST', url: '/contacts', body: { inbox_id: Number(inboxId), name, ...(phone ? { phone_number: phone } : {}), ...(email ? { email } : {}) } });\n    contact = created.payload?.contact || created.payload || created;\n    sourceId = created.payload?.contact_inbox?.source_id || contact.contact_inboxes?.find((ci) => String(ci.inbox?.id) === String(inboxId))?.source_id;\n  } else {\n    sourceId = (contact.contact_inboxes || []).find((ci) => String(ci.inbox?.id) === String(inboxId))?.source_id;\n  }\n  if (!sourceId) {\n    const ci = await cw({ method: 'POST', url: `/contacts/${contact.id}/contact_inboxes`, body: { inbox_id: Number(inboxId) } });\n    sourceId = ci.source_id;\n  }\n  const convs = await cw({ method: 'GET', url: `/contacts/${contact.id}/conversations` });\n  let conv = (convs.payload || []).find((c) => String(c.inbox_id) === String(inboxId) && c.status !== 'resolved');\n  if (!conv) conv = await cw({ method: 'POST', url: '/conversations', body: { source_id: sourceId, inbox_id: Number(inboxId), contact_id: contact.id } });\n  return conv.id;\n}\n\nconst out = [];\nfor (const item of $input.all()) {\n  if ((item.json.query || {}).token !== env.HUB_WEBHOOK_TOKEN) continue; // shared secret from WAHA's hook URL\n  const body = item.json.body || {};\n  if (body.event !== 'message') continue;\n  const p = body.payload || {};\n  if (p.fromMe || String(p.from || '').endsWith('@g.us')) continue; // ignore our own and group messages\n  const phone = '+' + String(p.from).split('@')[0];\n  const name = p._data?.notifyName || phone;\n  let content = p.body || '';\n  if (p.hasMedia && p.media?.url) {\n    const file = await this.helpers.httpRequest({ method: 'GET', url: p.media.url, headers: { 'X-Api-Key': env.WAHA_API_KEY }, encoding: 'arraybuffer' });\n    const link = await toCloudinary(file, p.media.mimetype, this.helpers);\n    content = `${content}\\n${link}`.trim();\n  }\n  if (!content) content = '(empty message)';\n  const conversationId = await conversationFor({ inboxId: env.CHATWOOT_WHATSAPP_INBOX_ID, phone, name });\n  await cw({ method: 'POST', url: `/conversations/${conversationId}/messages`, body: { content, message_type: 'incoming' } });\n  out.push({ json: { phone, conversationId } });\n}\nreturn out;\n"
+    "jsCode": "// WAHA posts every incoming WhatsApp message here. Each one lands in the Chatwoot \"WhatsApp\" inbox,\n// in the sender's open conversation (a new one if none is open). The sender's WhatsApp chat id is kept\n// as the contact's identifier, so workflow 09 knows where to send the coach's reply.\nconst env = $env;\nconst cwBase = `${String(env.CHATWOOT_URL || 'http://localhost:3000').replace(/\\/$/, '')}/api/v1/accounts/${env.CHATWOOT_ACCOUNT_ID}`;\nconst wahaBase = String(env.WAHA_URL || 'http://localhost:3001').replace(/\\/$/, '');\nconst inboxId = Number(env.CHATWOOT_WHATSAPP_INBOX_ID);\nconst cw = (opts) => this.helpers.httpRequest({ json: true, ...opts, url: cwBase + opts.url, headers: { api_access_token: env.CHATWOOT_API_TOKEN, ...(opts.headers || {}) } });\n\nasync function conversationFor(chatId, name, phone) {\n  const found = await cw({ method: 'GET', url: `/contacts/search?q=${encodeURIComponent(phone || chatId)}` });\n  let contact = (found.payload || []).find((c) => c.identifier === chatId || (phone && c.phone_number === phone));\n  let sourceId;\n  if (!contact) {\n    const created = await cw({ method: 'POST', url: '/contacts', body: { inbox_id: inboxId, name, identifier: chatId, ...(phone ? { phone_number: phone } : {}) } });\n    contact = created.payload?.contact || created.payload || created;\n    sourceId = created.payload?.contact_inbox?.source_id;\n  } else if (contact.identifier !== chatId) {\n    await cw({ method: 'PUT', url: `/contacts/${contact.id}`, body: { identifier: chatId } });\n  }\n  if (!sourceId) sourceId = (contact.contact_inboxes || []).find((ci) => Number(ci.inbox?.id) === inboxId)?.source_id;\n  if (!sourceId) sourceId = (await cw({ method: 'POST', url: `/contacts/${contact.id}/contact_inboxes`, body: { inbox_id: inboxId } })).source_id;\n  const convs = await cw({ method: 'GET', url: `/contacts/${contact.id}/conversations` });\n  let conv = (convs.payload || []).find((c) => Number(c.inbox_id) === inboxId && c.status !== 'resolved');\n  if (!conv) conv = await cw({ method: 'POST', url: '/conversations', body: { source_id: sourceId, inbox_id: inboxId, contact_id: contact.id } });\n  return conv.id;\n}\n\nconst out = [];\nfor (const item of $input.all()) {\n  if ((item.json.query || {}).token !== env.HUB_WEBHOOK_TOKEN) continue; // shared secret in WAHA's hook URL\n  const body = item.json.body || {};\n  if (body.event !== 'message') continue;\n  const p = body.payload || {};\n  const chatId = String(p.from || '');\n  if (p.fromMe || !chatId || /@(g\\.us|broadcast|newsletter)$/.test(chatId)) continue; // own, group and status messages\n  const phone = chatId.endsWith('@c.us') ? '+' + chatId.split('@')[0] : null;\n  const name = p._data?.Info?.PushName || p._data?.notifyName || p.notifyName || phone || 'WhatsApp member';\n  let content = p.body || '';\n  if (p.hasMedia) content = `${content}\\n[${(p.media?.mimetype || 'file').split('/')[0]} sent on WhatsApp]`.trim();\n  if (!content) content = '(empty message)';\n  const conversationId = await conversationFor(chatId, name, phone);\n  await cw({ method: 'POST', url: `/conversations/${conversationId}/messages`, body: { content, message_type: 'incoming' } });\n  out.push({ json: { chatId, conversationId } });\n}\nreturn out;\n"
    }
   },
   {
-   "id": "57e80972-466b-42d4-8571-2ac50f9314fe",
+   "id": "mpf07HubWhatsApp-note",
    "name": "About",
    "type": "n8n-nodes-base.stickyNote",
    "typeVersion": 1,
@@ -42,18 +42,18 @@
     -260
    ],
    "parameters": {
-    "content": "## WhatsApp to Chatwoot\nWAHA posts each incoming WhatsApp message here (URL includes ?token=HUB_WEBHOOK_TOKEN). Media is downloaded from WAHA, uploaded to Cloudinary, and the link is posted into the contact's conversation in the MyPrimeFit WhatsApp inbox.",
-    "height": 200,
-    "width": 520
+    "content": "## WhatsApp to Chatwoot\nWAHA (Docker, this computer only) posts each incoming WhatsApp message here; the URL carries ?token=HUB_WEBHOOK_TOKEN. The message goes into the member's open conversation in the Chatwoot \"WhatsApp\" inbox. Photos and files show as a note; the coach opens them on the gym phone.",
+    "height": 220,
+    "width": 560
    }
   }
  ],
  "connections": {
-  "WAHA message": {
+  "WhatsApp message": {
    "main": [
     [
      {
-      "node": "Relay to Chatwoot",
+      "node": "Put it in Chatwoot",
       "type": "main",
       "index": 0
      }
@@ -63,7 +63,8 @@
  },
  "settings": {
   "executionOrder": "v1",
-  "timezone": "Asia/Karachi"
+  "timezone": "Asia/Karachi",
+  "saveDataSuccessExecution": "none"
  },
  "pinData": {},
  "active": false,
