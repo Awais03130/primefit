@@ -14,7 +14,7 @@ x-chatwoot-env: &chatwoot_env
   NODE_ENV: production
   INSTALLATION_ENV: docker
   SECRET_KEY_BASE: ${CHATWOOT_SECRET_KEY_BASE}
-  FRONTEND_URL: http://localhost:3000
+  FRONTEND_URL: http://localhost:${CHATWOOT_PORT:-3000}
   FORCE_SSL: "false"
   ENABLE_ACCOUNT_SIGNUP: "false"
   DEFAULT_LOCALE: en
@@ -58,7 +58,7 @@ services:
     entrypoint: docker/entrypoints/rails.sh
     command: ["bundle", "exec", "rails", "s", "-p", "3000", "-b", "0.0.0.0"]
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:${CHATWOOT_PORT:-3000}:3000"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
@@ -90,7 +90,7 @@ services:
       WHATSAPP_HOOK_EVENTS: message
       TZ: Asia/Karachi
     ports:
-      - "127.0.0.1:3001:3000"
+      - "127.0.0.1:${WAHA_PORT:-3001}:3000"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
