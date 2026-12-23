@@ -4,7 +4,17 @@
 # adds every agent to it, and prints the ids and the first admin's access token for n8n.
 # The launcher writes these lines straight into the n8n .env file; they are never shown.
 
+require 'resolv'
+require 'uri'
+
 hook = ENV.fetch('HOOK_URL')
+# Docker Desktop also gives host.docker.internal an IPv6 address that containers cannot reach, and Chatwoot
+# may send a webhook to either address. The IPv4 address goes in the URL so every reply reaches n8n.
+uri = URI(hook)
+ipv4 = Resolv.getaddresses(uri.host).find { |a| a.match?(/\A\d{1,3}(\.\d{1,3}){3}\z/) }
+uri.host = ipv4 if ipv4
+hook = uri.to_s
+
 account = Account.order(:id).first
 user = User.order(:id).first
 abort('NO_ACCOUNT') unless account && user
