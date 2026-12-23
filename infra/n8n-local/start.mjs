@@ -105,11 +105,11 @@ function main() {
     PRIMEFIT_API_KEY: file.PRIMEFIT_API_KEY || '',
     APP_URL: file.APP_URL || 'https://myprimefit.online',
     // Support hub (filled in by infra/support-local when Chatwoot and WhatsApp are set up).
-    CHATWOOT_URL: (file.CHATWOOT_URL || 'http://localhost:3000').replace(/\/$/, ''),
+    CHATWOOT_URL: (file.CHATWOOT_URL || 'http://127.0.0.1:3000').replace(/\/$/, ''),
     CHATWOOT_API_TOKEN: file.CHATWOOT_API_TOKEN || '',
     CHATWOOT_ACCOUNT_ID: file.CHATWOOT_ACCOUNT_ID || '',
     CHATWOOT_WHATSAPP_INBOX_ID: file.CHATWOOT_WHATSAPP_INBOX_ID || '',
-    WAHA_URL: (file.WAHA_URL || 'http://localhost:3001').replace(/\/$/, ''),
+    WAHA_URL: (file.WAHA_URL || 'http://127.0.0.1:3001').replace(/\/$/, ''),
     WAHA_API_KEY: file.WAHA_API_KEY || '',
     WAHA_SESSION: file.WAHA_SESSION || 'default',
     HUB_WEBHOOK_TOKEN: file.HUB_WEBHOOK_TOKEN || '',
