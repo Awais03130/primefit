@@ -4,13 +4,15 @@ import { z } from 'zod';
 import { requireApiKey } from '../middleware/auth.js';
 import { validate } from '../middleware/common.js';
 import { asyncHandler } from '../utils/http.js';
-import { Attendance, DietPlan, EmailLog, MealLog, Membership, OutreachMessage, RiskScore, User, WeightEntry, WorkoutLog } from '../models/index.js';
+import { Attendance, DietPlan, EmailLog, MealLog, Membership, MembershipPlan, OutreachMessage, RiskScore, User, WeightEntry, WorkoutLog } from '../models/index.js';
 import { addDays, karachiDay, lastNDays } from '../utils/time.js';
 import { refreshMembershipStatuses } from '../services/membership.js';
 import { recomputeAll } from '../services/risk.js';
 import { draftOutreachText } from './coach.js';
 import { env } from '../config/env.js';
 import { sendEmail } from '../services/mailer.js';
+import { answerSupportQuestion } from '../services/gemini.js';
+import { GYM_INFO } from '../config/gymInfo.js';
 
 const router = Router();
 router.use(requireApiKey);
@@ -79,6 +81,19 @@ router.post(
       byCoach[key].drafts.push(c);
     }
     res.status(201).json({ created: created.length, coaches: Object.values(byCoach).filter((c) => c.coachEmail), queueUrl: `${appUrl()}/coach/outreach` });
+  }),
+);
+
+// n8n calls this for each WhatsApp message that reaches Chatwoot (workflow 07). Common questions
+// (timings, fees, location, joining) get an answer from the gym info and the active membership
+// plans; everything else answers { handoff: true } and a coach replies in Chatwoot.
+router.post(
+  '/support-answer',
+  validate(z.object({ question: z.string().trim().min(1).max(1000) })),
+  asyncHandler(async (req, res) => {
+    const plans = await MembershipPlan.find({ active: true }).sort({ durationDays: 1 }).select('name durationDays pricePKR').lean();
+    const facts = { ...GYM_INFO, membershipPlans: plans.map((p) => ({ name: p.name, days: p.durationDays, pricePKR: p.pricePKR })) };
+    res.json(await answerSupportQuestion(req.body.question, facts));
   }),
 );
 
