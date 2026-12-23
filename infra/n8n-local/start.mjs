@@ -4,7 +4,8 @@
 //   node infra/n8n-local/start.mjs
 //
 // First run: installs n8n, creates infra/n8n-local/.env with a new key, imports workflows 01-06
-// and switches them on. Later runs start in a few seconds.
+// and switches them on. Later runs start in a few seconds. Once the support hub is set up
+// (infra/support-local, Chatwoot and WhatsApp in Docker), workflows 07 and 09 are added too.
 // n8n then runs at http://localhost:5678 until you press Ctrl+C.
 //
 // It talks to the live API (https://api.myprimefit.online) by default. Emails go out through the
@@ -22,8 +23,11 @@ const workflowsDir = path.join(here, '..', 'n8n-workflows');
 const dataDir = path.join(here, '.n8n');
 const envFile = path.join(here, '.env');
 const n8nBin = path.join(here, 'node_modules', 'n8n', 'bin', 'n8n');
-// Workflows 07-09 belong to the support hub (Chatwoot and WhatsApp) and need a server.
-const WORKFLOWS = ['01-nightly-jobs.json', '02-weekly-checkin.json', '03-at-risk-alert.json', '04-renewal-reminder.json', '05-weekly-progress-report.json', '06-outreach-send.json'];
+const CORE = ['01-nightly-jobs.json', '02-weekly-checkin.json', '03-at-risk-alert.json', '04-renewal-reminder.json', '05-weekly-progress-report.json', '06-outreach-send.json'];
+// Support hub: WhatsApp (WAHA) to Chatwoot and Chatwoot replies back. Added once its settings are in .env.
+// Workflow 08 (email to Chatwoot) is not used here: Chatwoot can read the gym's Gmail inbox by itself.
+const HUB = ['07-hub-whatsapp-in.json', '09-hub-agent-reply.json'];
+const HUB_KEYS = ['CHATWOOT_API_TOKEN', 'CHATWOOT_ACCOUNT_ID', 'CHATWOOT_WHATSAPP_INBOX_ID', 'WAHA_API_KEY', 'HUB_WEBHOOK_TOKEN'];
 
 const say = (msg) => console.log(`\n[MyPrimeFit] ${msg}`);
 const fail = (msg) => {
@@ -100,7 +104,18 @@ function main() {
     PRIMEFIT_API_URL: (file.PRIMEFIT_API_URL || 'https://api.myprimefit.online').replace(/\/$/, ''),
     PRIMEFIT_API_KEY: file.PRIMEFIT_API_KEY || '',
     APP_URL: file.APP_URL || 'https://myprimefit.online',
+    // Support hub (filled in by infra/support-local when Chatwoot and WhatsApp are set up).
+    CHATWOOT_URL: (file.CHATWOOT_URL || 'http://localhost:3000').replace(/\/$/, ''),
+    CHATWOOT_API_TOKEN: file.CHATWOOT_API_TOKEN || '',
+    CHATWOOT_ACCOUNT_ID: file.CHATWOOT_ACCOUNT_ID || '',
+    CHATWOOT_WHATSAPP_INBOX_ID: file.CHATWOOT_WHATSAPP_INBOX_ID || '',
+    WAHA_URL: (file.WAHA_URL || 'http://localhost:3001').replace(/\/$/, ''),
+    WAHA_API_KEY: file.WAHA_API_KEY || '',
+    WAHA_SESSION: file.WAHA_SESSION || 'default',
+    HUB_WEBHOOK_TOKEN: file.HUB_WEBHOOK_TOKEN || '',
   };
+  const hubReady = HUB_KEYS.every((k) => env[k]);
+  const WORKFLOWS = hubReady ? [...CORE, ...HUB] : CORE;
   if (created) {
     const copied = copyToClipboard(created);
     say(`Created infra/n8n-local/.env with a new PRIMEFIT_API_KEY${copied ? ' and copied it to the clipboard' : ''}.
@@ -110,13 +125,13 @@ function main() {
   }
   if (!env.PRIMEFIT_API_KEY) fail('PRIMEFIT_API_KEY is empty in infra/n8n-local/.env. Put the same value as the API\'s N8N_API_KEY there.');
 
-  // 3. Workflows 01-06, imported again whenever the files in infra/n8n-workflows change.
+  // 3. Workflows 01-06 (and 07, 09 with the support hub), imported again whenever the files change.
   const files = WORKFLOWS.map((f) => readFileSync(path.join(workflowsDir, f), 'utf8'));
   const flowSum = fingerprint(files);
   if (changed('workflows', flowSum)) {
     const tmp = mkdtempSync(path.join(os.tmpdir(), 'primefit-wf-'));
     WORKFLOWS.forEach((f) => copyFileSync(path.join(workflowsDir, f), path.join(tmp, f)));
-    say('Importing workflows 01-06');
+    say(`Importing workflows ${WORKFLOWS.map((f) => f.slice(0, 2)).join(', ')}`);
     const imported = n8n(['import:workflow', '--separate', `--input=${tmp}`], env, { quiet: true });
     rmSync(tmp, { recursive: true, force: true });
     if (!imported) fail('n8n could not import the workflows.');
@@ -130,7 +145,7 @@ function main() {
 
   // 4. Start n8n and keep it running.
   say(`Starting n8n. Open http://localhost:${env.N8N_PORT} (the first time, create the n8n owner account there).
-  Workflows use the API at ${env.PRIMEFIT_API_URL}. Press Ctrl+C to stop.`);
+  Workflows use the API at ${env.PRIMEFIT_API_URL}.${hubReady ? `\n  Support hub: WhatsApp messages go to Chatwoot at ${env.CHATWOOT_URL}.` : ''} Press Ctrl+C to stop.`);
   const child = spawn(process.execPath, [n8nBin, 'start'], { env, cwd: here, stdio: 'inherit' });
   const stop = (sig) => child.kill(sig);
   process.on('SIGINT', () => stop('SIGINT'));
