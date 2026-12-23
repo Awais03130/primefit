@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkSupportAnswer, numbersIn } from '../src/services/supportGuard.js';
-import { GYM_INFO } from '../src/config/gymInfo.js';
+import { checkSupportAnswer, handoffReply, numbersIn } from '../src/services/supportGuard.js';
+import { GYM_INFO, HANDOFF_REPLY } from '../src/config/gymInfo.js';
 
 const facts = { ...GYM_INFO, membershipPlans: [{ name: 'Monthly', days: 30, pricePKR: 3000 }, { name: 'Quarterly', days: 90, pricePKR: 8000 }] };
 
@@ -32,4 +32,14 @@ test('nutrition talk is never answered automatically', () => {
 test('empty and very long answers are held back', () => {
   assert.equal(checkSupportAnswer('', facts).ok, false);
   assert.equal(checkSupportAnswer('a'.repeat(601), facts).ok, false);
+});
+
+test('the coach-will-reply message follows the opening hours in Karachi time', () => {
+  // 23 December 2026 is a Wednesday; Karachi is UTC+5.
+  assert.equal(handoffReply(new Date('2026-12-23T05:00:00Z')), HANDOFF_REPLY.open); // Wed 10:00
+  assert.equal(handoffReply(new Date('2026-12-23T00:59:00Z')), HANDOFF_REPLY.closed); // Wed 05:59
+  assert.equal(handoffReply(new Date('2026-12-23T01:00:00Z')), HANDOFF_REPLY.open); // Wed 06:00
+  assert.equal(handoffReply(new Date('2026-12-23T18:00:00Z')), HANDOFF_REPLY.closed); // Wed 23:00
+  assert.equal(handoffReply(new Date('2026-12-27T07:00:00Z')), HANDOFF_REPLY.closed); // Sun 12:00
+  assert.equal(handoffReply(new Date('2026-12-26T17:30:00Z')), HANDOFF_REPLY.open); // Sat 22:30
 });
