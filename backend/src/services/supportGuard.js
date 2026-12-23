@@ -1,4 +1,7 @@
-// Checks an automatic WhatsApp answer before it is sent. Anything doubtful goes to a coach instead.
+// Checks an automatic WhatsApp answer before it is sent (anything doubtful goes to a coach instead),
+// and picks the message that tells a member a coach will reply.
+import { HANDOFF_REPLY, OPEN_HOURS } from '../config/gymInfo.js';
+import { TZ } from '../utils/time.js';
 
 // Nutrition numbers come only from the food database, so an automatic answer never talks about them.
 const NUTRITION_WORDS = /\b(k?cals?|calories?|protein|carbs?|carbohydrates?|fats?|macros?|sugar|grams?)\b/i;
@@ -24,4 +27,15 @@ export function checkSupportAnswer(answer, facts) {
   const unknown = numbersIn(text).find((n) => !known.has(n));
   if (unknown) return { ok: false, why: `number ${unknown} is not in the gym info` };
   return { ok: true };
+}
+
+// The "a coach will reply" message: "shortly" while the gym is open, "when the gym opens" otherwise.
+export function handoffReply(now = new Date()) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(now).map((p) => [p.type, p.value]),
+  );
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
+  const hour = Number(parts.hour);
+  const open = OPEN_HOURS.days.includes(day) && hour >= OPEN_HOURS.fromHour && hour < OPEN_HOURS.toHour;
+  return open ? HANDOFF_REPLY.open : HANDOFF_REPLY.closed;
 }
